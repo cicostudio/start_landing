@@ -436,11 +436,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 <script>
 (function () {
   // ===== 課程資料：報名連結與各階段價格（改這裡就好）=====
-  var EVENTS = 'https://s.cicostudio.com/m/events/';
   var LV = {
-    L1: { id: 'e45f6407-1fab-4846-ae8b-950a3d4dae22', list: 4980,  stages: [[3680, 7000, 10170], [3980, 7560, 10980]] },
-    L2: { id: '0800aee0-7c79-48ee-862e-314acba179a8', list: 10800, stages: [[8080, 15360, 22290], [8580, 16300, 23670]] },
-    L3: { id: 'e08cd72b-a307-4f6f-ad08-bb79c688ab39', list: 39800, stages: [[29800, 56620, 82260], [31800, 60420, 87780]] }
+    L1: { url: 'https://s.cicostudio.com/a/2e3d4a', list: 4980,  stages: [[3680, 7000, 10170], [3980, 7560, 10980]] },
+    L2: { url: 'https://s.cicostudio.com/a/w2zjas', list: 10800, stages: [[8080, 15360, 22290], [8580, 16300, 23670]] },
+    L3: { url: 'https://s.cicostudio.com/a/jtnvsw', list: 39800, stages: [[29800, 56620, 82260], [31800, 60420, 87780]] }
   };
   // 各階段截止（台灣時間）；超過最後一個截止就停止倒數，價格以報名系統為準
   var STAGES = [
@@ -458,7 +457,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     var p = new URLSearchParams();
     p.set('lp', 'yuanli'); p.set('utm_content', cta);
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (attr[k]) p.set(k, attr[k]); });
-    return EVENTS + LV[lv].id + '?' + p.toString();
+    return LV[lv].url + '?' + p.toString();
   }
   $$('.js-book').forEach(function (a) {
     var cta = a.getAttribute('data-cta');
