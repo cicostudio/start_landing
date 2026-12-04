@@ -111,29 +111,32 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 .lv-price .grp{text-align:right;font-size:12px;color:var(--mute);line-height:1.6}
 .lv-card .btn{margin-top:16px}
 /* 價格階梯 */
-.save-hero{margin-top:18px;border-radius:26px;background:var(--ink);color:var(--paper);padding:22px 22px 20px}
-.save-hero small{display:block;font-size:14px;opacity:.75}
-.save-hero b{display:block;margin-top:4px;font-size:40px;font-weight:900;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
-.stairs{margin-top:14px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:22px 16px 16px}
-.st-row{display:flex;align-items:flex-end;gap:6px;height:96px}
-.st-bar{position:relative;flex:1;border-radius:10px 10px 4px 4px;background:var(--bl)}
-.st-bar[data-st="0"]{height:30%}.st-bar[data-st="1"]{height:42%}.st-bar[data-st="2"]{height:54%}.st-bar[data-st="3"]{height:66%}.st-bar[data-st="4"]{height:80%}.st-bar[data-st="5"]{height:100%;background:#D9CDBA}
-.st-bar.on{background:var(--bronze)}
-.st-bar.past{background:#EDE8E0}
-.st-bar i{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12px;font-weight:700;color:var(--paper);background:var(--bronze-d);padding:2px 8px;border-radius:999px}
-.st-lab{display:flex;gap:6px;margin-top:8px}
-.st-lab span{flex:1;text-align:center;font-size:12px;color:var(--mute);white-space:nowrap}
-.st-lab span.on{color:var(--bronze-d);font-weight:900}
-.stairs p{margin:14px 0 0;font-size:14px;color:var(--mute);line-height:1.7}
-.saves{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.saves li{border-radius:20px;background:var(--sand);padding:14px 8px;text-align:center}
-.saves li>span{display:block;font-size:12px;color:var(--mute)}
-.saves b{display:block;margin-top:2px;font-size:17px;font-weight:900;color:var(--bronze-d);font-variant-numeric:tabular-nums}
-.buddy{margin-top:14px;border-radius:24px;border:1.5px dashed var(--bl);padding:18px 20px}
-.buddy b{font-size:16px}
-.buddy p{margin:6px 0 0;font-size:15px;line-height:1.7}
-.buddy strong{color:var(--bronze-d)}
-.buddy small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.why div{border-radius:22px;background:var(--sand);padding:16px 8px;text-align:center}
+.why b{display:block;font-size:15px;font-weight:900}
+.why small{display:block;margin-top:4px;font-size:12px;color:var(--mute);line-height:1.5}
+.pp{margin-top:14px;border-radius:26px;background:#fff;border:1px solid var(--line);padding:6px 0 4px;overflow:hidden}
+.pp-h,.pp-r{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;align-items:center;font-variant-numeric:tabular-nums}
+.pp-h span{padding:10px 6px;font-size:12px;font-weight:700;color:var(--mute);text-align:right}
+.pp-r span{padding:12px 6px;font-size:15px;text-align:right;border-top:1px solid var(--line)}
+.pp-h span:first-child,.pp-r span:first-child{text-align:left;padding-left:16px;font-size:13px;color:var(--mute)}
+.pp-h span:last-child,.pp-r span:last-child{padding-right:14px}
+.pp i{font-style:normal}
+.pp .hot{background:#F6EFE3;color:var(--bronze-d);font-weight:900}
+.pp-h .hot{color:var(--bronze-d)}
+.pp-note{margin:0;padding:10px 16px 8px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.flow-t{font-size:20px;margin-top:32px}
+.flow{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.flow li{position:relative;display:flex;gap:14px;padding-bottom:18px}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--bl)}
+.flow .fn{flex:0 0 36px;height:36px;border-radius:18px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;position:relative;z-index:1}
+.flow li.end .fn{background:var(--bronze)}
+.flow b{display:block;font-size:16px;line-height:1.5;padding-top:6px}
+.flow p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.65}
+.tk{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tk span{padding:4px 12px;border-radius:999px;border:1px solid var(--bl);font-size:13px;font-weight:700;background:var(--card)}
+.tk .hot{background:var(--bronze);border-color:var(--bronze);color:var(--paper)}
+#group .btn.ghost{margin-top:12px}
 /* 流程 */
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
 .steps li{position:relative;padding:0 0 18px 44px;font-size:15px}
@@ -170,9 +173,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(245,244,241,.95);backdrop-filter:blur(8px);border-top:1px solid var(--bl);transform:translateY(110%);transition:transform .4s}
 .sticky.on{transform:none}
 .sticky .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.sticky .meta{flex:1;font-size:12px;line-height:1.4;color:var(--mute)}
+.sticky .meta{flex:1;min-width:0;white-space:nowrap;font-size:12px;line-height:1.4;color:var(--mute)}
 .sticky .meta b{color:var(--ink);font-size:15px}
-.sticky .btn{width:auto;margin:0;min-height:50px;padding:0 20px;background:var(--ink);color:var(--paper)!important;font-size:16px}
+.sticky .btn{width:auto;margin:0;min-height:50px;padding:0 18px;white-space:nowrap;background:var(--ink);color:var(--paper)!important;font-size:16px}
 .sticky .line{flex:0 0 50px;height:50px;border-radius:25px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-decoration:none}
 @media (min-width:720px){.hero h1{font-size:44px}}
 </style>
@@ -345,42 +348,35 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     </article>
   </section>
 
-  <!-- 6. 價格 -->
-  <section class="w sec" data-section="price">
-    <span class="eb">Pricing</span>
-    <h2>越早報，省越多</h2>
-    <div class="save-hero">
-      <small id="saveLabel">三階都在超早鳥報名，比牌價省下</small>
-      <b>NT$<span id="saveTotal">14,020</span></b>
+  <!-- 6. 揪團＋報名流程 -->
+  <section class="w sec" data-section="group" id="group">
+    <span class="eb">Better together</span>
+    <h2>找同事、朋友一起來，<br>每個人都更划算</h2>
+    <p class="lead">結構原力學的是一輩子用得到的身體使用方式。身邊有人一起學，課後才有人互相提醒、一起練。</p>
+    <div class="why">
+      <div><b>每人再省</b><small>2 人 95 折<br>3 人 92 折</small></div>
+      <div><b>同梯上課</b><small>一次報名，<br>保留同一梯位置</small></div>
+      <div><b>課後互相提醒</b><small>一起練，<br>姿勢不跑掉</small></div>
     </div>
-    <div class="stairs" aria-label="價格隨開課日接近分階段調漲">
-      <div class="st-row">
-        <span class="st-bar" data-st="0"><i>現在</i></span><span class="st-bar" data-st="1"></span><span class="st-bar" data-st="2"></span><span class="st-bar" data-st="3"></span><span class="st-bar" data-st="4"></span><span class="st-bar" data-st="5"></span>
-      </div>
-      <div class="st-lab"><span>超早鳥</span><span>早早鳥</span><span>早鳥</span><span>晚鳥</span><span>晚晚鳥</span><span>牌價</span></div>
-      <p>離開課越近，價格一階一階往上調，只漲不降；開課前最後一週回到牌價。</p>
-    </div>
-    <ul class="saves">
-      <li><span>Level 1</span><b>省 $<span data-save="L1">1,300</span></b></li>
-      <li><span>Level 2</span><b>省 $<span data-save="L2">2,720</span></b></li>
-      <li><span>Level 3</span><b>省 $<span data-save="L3">10,000</span></b></li>
-    </ul>
-    <div class="buddy">
-      <b>找朋友一起報，再多省一點</b>
-      <p>2 人團報 95 折、3 人團報 92 折。<br>3 人一起報 L1，每人只要 <strong>$<span id="buddyL1">3,390</span></strong>。</p>
-      <small>團報為整組價格，由一人報名、一次付款。</small>
-    </div>
-  </section>
 
-  <!-- 7. 報名流程 -->
-  <section class="w sec" data-section="how">
-    <span class="eb">How to join</span>
-    <h2>三步完成報名</h2>
-    <ol class="steps">
-      <li>選好 Level，點「報名」</li>
-      <li>選票種：單人／雙人／三人團報<br><small>多天的課一次報名全部天數，付款後自動排入</small></li>
-      <li>完成付款，就保留你的位置</li>
+    <div class="pp">
+      <div class="pp-h"><span></span><span>自己報</span><span>2 人團報</span><span class="hot">3 人團報</span></div>
+      <div class="pp-r"><span>Level 1</span><span>$<i data-pp="L1-1">3,680</i></span><span>$<i data-pp="L1-2">3,500</i></span><span class="hot">$<i data-pp="L1-3">3,390</i></span></div>
+      <div class="pp-r"><span>Level 2</span><span>$<i data-pp="L2-1">8,080</i></span><span>$<i data-pp="L2-2">7,680</i></span><span class="hot">$<i data-pp="L2-3">7,430</i></span></div>
+      <div class="pp-r"><span>Level 3</span><span>$<i data-pp="L3-1">29,800</i></span><span>$<i data-pp="L3-2">28,310</i></span><span class="hot">$<i data-pp="L3-3">27,420</i></span></div>
+      <p class="pp-note">每人平均價格（<span class="js-stage-name">超早鳥</span>）。團報是整組價格，由一人代表付款。</p>
+    </div>
+
+    <h3 class="flow-t">報名流程</h3>
+    <ol class="flow">
+      <li><span class="fn">1</span><div><b>選好要上的 Level</b><p>第一次接觸建議從 L1 開始；已有不錯的身體覺察，可以直接報 L3。</p></div></li>
+      <li><span class="fn">2</span><div><b>點「報名」，選擇票種</b>
+        <div class="tk"><span>單人報名</span><span>雙人團報</span><span class="hot">三人團報</span></div>
+        <p>要團報的話，先跟同伴確認好同一梯，再由一個人代表報名。</p></div></li>
+      <li><span class="fn">3</span><div><b>一次付清，位置就保留</b><p>多天的課一次報名全部天數，付款後自動排入，不用再自己選場次。</p></div></li>
+      <li class="end"><span class="fn">✓</span><div><b>上課當天，一起到台北旗艦店</b><p>11:00 開始，含一小時休息，完成後頒發證書。</p></div></li>
     </ol>
+    <a class="btn dark js-book" data-lv="L1" data-cta="group" href="#">揪好了，報名 L1 →</a>
     <a class="btn ghost js-line" href="https://lin.ee/Z3YM7gV" target="_blank" rel="noopener">不確定從哪一階開始？LINE 問我們</a>
   </section>
 
@@ -433,7 +429,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
   <div class="in">
     <a class="line js-line" href="https://lin.ee/Z3YM7gV" target="_blank" rel="noopener" aria-label="LINE 諮詢">LINE</a>
     <div class="meta" id="stickyMeta"><b>L1 超早鳥 $3,680</b><br>12/13 截止・每梯 12 位</div>
-    <a class="btn js-book" id="stickyBtn" data-lv="L1" data-cta="sticky" href="#">立即報名</a>
+    <a class="btn" id="stickyBtn" href="#levels">點我看超早鳥方案</a>
   </div>
 </div>
 
@@ -499,24 +495,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       $$('[data-g3="' + k + '"]').forEach(function (e) { e.textContent = '$' + fmt(pr[2]); });
     });
     $$('.js-stage').forEach(function (e) { e.textContent = st.name + '價'; });
-    // 價格區：目前階段、各階省多少、三階合計、三人團報每人價
-    var tot = 0;
+    // 揪團區：每人平均價
     Object.keys(LV).forEach(function (k) {
-      var pr = LV[k].stages[Math.min(i, LV[k].stages.length - 1)][0], sv = LV[k].list - pr; tot += sv;
-      $$('[data-save="' + k + '"]').forEach(function (e) { e.textContent = fmt(sv); });
+      var pr = LV[k].stages[Math.min(i, LV[k].stages.length - 1)];
+      [[1, pr[0]], [2, pr[1] / 2], [3, pr[2] / 3]].forEach(function (x) { $$('[data-pp="' + k + '-' + x[0] + '"]').forEach(function (e) { e.textContent = fmt(Math.round(x[1])); }); });
     });
-    $('#saveTotal').textContent = fmt(tot);
-    $('#saveLabel').textContent = '三階都在' + st.name + '報名，比牌價省下';
-    $('#buddyL1').textContent = fmt(Math.round(LV.L1.stages[Math.min(i, LV.L1.stages.length - 1)][2] / 3));
-    $$('.st-bar').forEach(function (b, n) { b.classList.toggle('on', n === i); b.classList.toggle('past', n < i); b.innerHTML = n === i ? '<i>現在</i>' : ''; });
-    $$('.st-lab span').forEach(function (l, n) { l.classList.toggle('on', n === i); });
+    $$('.js-stage-name').forEach(function (e) { e.textContent = st.name; });
+    if (typeof stickyLv !== 'undefined') setSticky(stickyLv);
     if (i > 0) {
       $('#stageTag').textContent = st.name + '優惠中';
       $('#stageTitle').innerHTML = '超早鳥已結束，<br>現在報名仍比牌價省。';
       $('#cd').hidden = true;
       $('#cdNote').textContent = '價格會分階段調漲，以報名頁顯示為準';
       $('#closingNote').textContent = '價格只會往上走，每梯 12 位。';
-      $('#stickyMeta').innerHTML = '<b>L1 ' + st.short + ' $' + fmt(LV.L1.stages[Math.min(i, 1)][0]) + '</b><br>每梯 12 位・台北旗艦店';
     }
   }
   function tick() {
@@ -528,7 +519,30 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
     $$('#cd [data-u]').forEach(function (b) { b.textContent = String(v[b.getAttribute('data-u')]).padStart(2, '0'); });
   }
-  applyStage(currentStage()); tick(); setInterval(tick, 1000);
+  // 固定按鈕：在 L1–L3 介紹範圍內＝報名該階；範圍外＝回到方案區
+  var stickyLv = null;
+  function setSticky(lv) {
+    stickyLv = lv;
+    var sb = $('#stickyBtn');
+    if (lv) {
+      var pr = LV[lv].stages[Math.min(stage, LV[lv].stages.length - 1)][0];
+      sb.href = bookUrl(lv, 'sticky'); sb.removeAttribute('target'); sb.textContent = '報名 ' + lv;
+      $('#stickyMeta').innerHTML = '<b>' + lv + ' ' + STAGES[stage].short + ' $' + fmt(pr) + '</b><br>' + (STAGES[stage].end ? '12/13 截止・' : '') + '每梯 12 位';
+    } else {
+      sb.href = '#levels'; sb.textContent = '點我看' + STAGES[stage].short + '方案';
+      $('#stickyMeta').innerHTML = '<b>L1 $' + fmt(LV.L1.stages[Math.min(stage, LV.L1.stages.length - 1)][0]) + ' 起</b><br>' + STAGES[stage].short + (STAGES[stage].end ? '・12/13 截止' : '優惠中');
+    }
+  }
+  $('#stickyBtn').addEventListener('click', function (ev) {
+    if (stickyLv) {
+      if (window.track) track('booking_click', { cta_location: 'sticky', link_url: 'yuanli-' + stickyLv, level: stickyLv }, { meta: 'Lead', line: 'BookingClick' });
+      return;
+    }
+    ev.preventDefault();
+    $('#levels').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.track) track('sticky_plan_click', {});
+  });
+  applyStage(currentStage()); tick(); setInterval(tick, 1000); setSticky(null);
 
   // ===== 地圖：捲到附近才載入 =====
   var maps = $$('.map[data-map-src]');
@@ -554,16 +568,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 
     // Level 分頁籤：捲到哪一階就亮哪一個；固定按鈕跟著換成那一階
     var tabs = $$('[data-lvtab]');
+    var inView = {};
     var lo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = e.target.id, lv = 'L' + id.slice(2);
-        tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-lvtab') === id); });
-        var pr = LV[lv].stages[Math.min(stage, LV[lv].stages.length - 1)][0];
-        var sb = $('#stickyBtn');
-        sb.setAttribute('data-lv', lv); sb.href = bookUrl(lv, 'sticky'); sb.textContent = '報名 ' + lv;
-        $('#stickyMeta').innerHTML = '<b>' + lv + ' ' + STAGES[stage].short + ' $' + fmt(pr) + '</b><br>' + (STAGES[stage].end ? '12/13 截止・' : '') + '每梯 12 位';
-      });
+      es.forEach(function (e) { inView[e.target.id] = e.isIntersecting; });
+      var id = ['lv1', 'lv2', 'lv3'].filter(function (k) { return inView[k]; })[0];
+      tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-lvtab') === id); });
+      setSticky(id ? 'L' + id.slice(2) : null);
     }, { rootMargin: '-45% 0px -45% 0px' });
     $$('.lv-card').forEach(function (c) { lo.observe(c); });
 
