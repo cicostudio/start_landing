@@ -108,7 +108,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 .lv-price .st{font-size:12px;font-weight:700;color:var(--bronze-d)}
 .lv-price b{display:block;font-size:32px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
 .lv-price s{font-size:13px;color:var(--mute)}
-.lv-price .grp{text-align:right;font-size:12px;color:var(--mute);line-height:1.6}
+.grp{position:relative;margin-top:22px;border-radius:20px;background:#F6EFE3;border:1.5px solid var(--bl);padding:20px 12px 12px}
+.grp-tag{position:absolute;left:14px;top:-13px;padding:3px 12px;border-radius:999px;background:var(--bronze);color:var(--paper);font-size:13px;font-weight:900;letter-spacing:.04em}
+.grp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grp-row>div{border-radius:14px;background:#fff;padding:10px 12px}
+.grp-row>div.best{outline:2px solid var(--bronze)}
+.grp-row small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.grp-row b{display:block;font-size:22px;font-weight:900;color:var(--bronze-d);line-height:1.25;font-variant-numeric:tabular-nums}
+.grp-row i{font-style:normal}
+.grp-row em{display:block;font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .lv-card .btn{margin-top:16px}
 /* 價格階梯 */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
@@ -281,7 +289,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
         </dl>
         <div class="lv-price">
           <div><span class="st js-stage">超早鳥價</span><b data-p="L1">NT$3,680</b><s data-list="L1">牌價 NT$4,980</s></div>
-          <div class="grp">2 人 <span data-g2="L1">$7,000</span><br>3 人 <span data-g3="L1">$10,170</span></div>
+        </div>
+        <div class="grp">
+          <span class="grp-tag">團報更划算！</span>
+          <div class="grp-row">
+            <div><small>2 人團報・每人</small><b>$<i data-pp="L1-2">3,500</i></b><em>整組 <span data-g2="L1">$7,000</span></em></div>
+            <div class="best"><small>3 人團報・每人</small><b>$<i data-pp="L1-3">3,390</i></b><em>整組 <span data-g3="L1">$10,170</span></em></div>
+          </div>
         </div>
         <a class="btn dark js-book" data-lv="L1" data-cta="lv1" href="#">報名 Level 1</a>
       </div>
@@ -312,7 +326,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
         </dl>
         <div class="lv-price">
           <div><span class="st js-stage">超早鳥價</span><b data-p="L2">NT$8,080</b><s data-list="L2">牌價 NT$10,800</s></div>
-          <div class="grp">2 人 <span data-g2="L2">$15,360</span><br>3 人 <span data-g3="L2">$22,290</span></div>
+        </div>
+        <div class="grp">
+          <span class="grp-tag">團報更划算！</span>
+          <div class="grp-row">
+            <div><small>2 人團報・每人</small><b>$<i data-pp="L2-2">7,680</i></b><em>整組 <span data-g2="L2">$15,360</span></em></div>
+            <div class="best"><small>3 人團報・每人</small><b>$<i data-pp="L2-3">7,430</i></b><em>整組 <span data-g3="L2">$22,290</span></em></div>
+          </div>
         </div>
         <a class="btn dark js-book" data-lv="L2" data-cta="lv2" href="#">報名 Level 2</a>
       </div>
@@ -341,7 +361,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
         </dl>
         <div class="lv-price">
           <div><span class="st js-stage">超早鳥價</span><b data-p="L3">NT$29,800</b><s data-list="L3">牌價 NT$39,800</s></div>
-          <div class="grp">2 人 <span data-g2="L3">$56,620</span><br>3 人 <span data-g3="L3">$82,260</span></div>
+        </div>
+        <div class="grp">
+          <span class="grp-tag">團報更划算！</span>
+          <div class="grp-row">
+            <div><small>2 人團報・每人</small><b>$<i data-pp="L3-2">28,310</i></b><em>整組 <span data-g2="L3">$56,620</span></em></div>
+            <div class="best"><small>3 人團報・每人</small><b>$<i data-pp="L3-3">27,420</i></b><em>整組 <span data-g3="L3">$82,260</span></em></div>
+          </div>
         </div>
         <a class="btn dark js-book" data-lv="L3" data-cta="lv3" href="#">報名 Level 3</a>
       </div>
