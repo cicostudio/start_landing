@@ -10,7 +10,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="結構原力認證課｜2027 超早鳥 12/13 截止">
 <meta property="og:description" content="自己評估、自己放鬆、自己修正。L1 NT$3,680 起，每梯 12 位。">
-<meta property="og:image" content="https://cico.tw/one/assets/img/flow-1.jpg">
+<meta property="og:image" content="https://cico.tw/yuanli/img/yuanli-hero.webp">
 <meta name="theme-color" content="#2C2B28">
 <link rel="icon" href="/one/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 .lvtabs a{flex:1;text-align:center;padding:8px 0;border-radius:999px;border:1px solid var(--bl);font-size:14px;font-weight:700;text-decoration:none;color:var(--bronze-d);background:var(--card)}
 .lvtabs a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .lv-card{margin-top:16px;border-radius:30px;background:#FFFFFF;border:1px solid var(--line);box-shadow:0 10px 30px rgba(126,97,57,.08);overflow:hidden;scroll-margin-top:64px}
+.lv-pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--sand)}
 .lv-head{padding:22px 20px 18px;background:var(--sand)}
 .lv-head .k{display:flex;align-items:center;gap:10px}
 .lv-head .k span{font-family:var(--en);font-style:italic;font-size:22px;color:var(--bronze-d)}
@@ -146,7 +147,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
 .faq .a{padding:0 0 18px;font-size:15px;line-height:1.8;color:#45433E}
 .faq .a ul{margin:6px 0 0;padding-left:1.2em}
 /* 收尾 */
-.closing{background:var(--ink);color:var(--paper);border-radius:32px;padding:34px 22px;text-align:center;margin-top:8px}
+.closing{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);border-radius:32px;padding:34px 22px;text-align:center;margin-top:8px}
+.closing-pic{margin:-34px -22px 24px;aspect-ratio:16/10;position:relative}
+.closing-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.closing-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,43,40,0) 55%,var(--ink) 100%)}
 .closing h2{font-size:28px;line-height:1.45}
 .closing p{margin:12px 0 0;opacity:.75;font-size:15px}
 .foot{background:var(--ink);color:var(--paper);padding:28px 0;font-size:13px;margin-top:40px}
@@ -175,7 +179,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     <span class="series">2027 結構系列・第一門課</span>
     <h1>結構原力認證課<em>喚醒天生力量，先從認識自己開始。</em></h1>
     <p>久坐痠痛、按摩只鬆一下、<br>說不出哪裡不對——<br>是因為你還沒學會讀懂自己的結構。</p>
-    <figure class="pic"><img src="/one/assets/img/flow-1.jpg" alt="結構原力課堂：學員練習覺察自己的身體結構" width="800" height="500" fetchpriority="high"></figure>
+    <figure class="pic"><img src="img/yuanli-hero.webp" alt="結構原力課堂：學員躺在墊上，用滾筒與按摩球覺察身體" width="1600" height="1067" fetchpriority="high"></figure>
     <div class="facts">
       <div><b>3 階</b><small>L1・L2・L3</small></div>
       <div><b>12 位</b><small>每梯小班</small></div>
@@ -241,6 +245,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     </nav>
 
     <article class="lv-card" id="lv1">
+      <img class="lv-pic" src="img/yuanli-l1.webp" alt="學員躺在滾筒上放鬆背部" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 1</span><i>基礎能力・察覺</i></div>
         <h3>讓身體舒適自在</h3>
@@ -270,6 +275,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     </article>
 
     <article class="lv-card" id="lv2">
+      <img class="lv-pic" src="img/yuanli-l2.webp" alt="學員在教室中練習走路，覺察移動中的身體" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 2</span><i>進階整合・理解</i></div>
         <h3>讓動作流暢省力</h3>
@@ -300,6 +306,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     </article>
 
     <article class="lv-card" id="lv3">
+      <img class="lv-pic" src="img/yuanli-l3.webp" alt="訓練師引導跪坐的學員調整頭部與中軸" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 3</span><i>高階應用・判斷</i></div>
         <h3>讓結構強韌有勁</h3>
@@ -393,6 +400,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
   <!-- 10. 收尾 -->
   <section class="w" data-section="closing">
     <div class="closing">
+      <div class="closing-pic"><img src="img/yuanli-closing.webp" alt="結構原力學員完成認證，拿著證書合照" width="1600" height="1067" loading="lazy" decoding="async"></div>
       <h2>先讀懂自己，<br>再讓身體回到秩序。</h2>
       <p id="closingNote">超早鳥只到 12/13 23:59，每梯 12 位。</p>
       <a class="btn js-book" data-lv="L1" data-cta="closing" href="#">報名結構原力 L1 →</a>
