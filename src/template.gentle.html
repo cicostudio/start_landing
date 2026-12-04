@@ -1,0 +1,168 @@
+<!--@head-->
+<script>(function(){var v=new URLSearchParams(location.search).get('v');document.documentElement.classList.add('v-'+(['sport','desk','start'].indexOf(v)>-1?v:'def'))})()</script>
+<style>.vx{display:none}.v-def .vx-def,.v-sport .vx-sport,.v-desk .vx-desk,.v-start .vx-start{display:revert}.gain{display:flex;flex-direction:column;gap:12px}.gain li{display:flex;gap:14px;align-items:center;padding:16px;border-radius:22px;background:#FFFFFF;border:1px solid #E4E0D7;box-shadow:0 8px 24px rgba(126,97,57,.08)}.gain li>span:last-child b{display:block;font-size:18px;font-weight:900;line-height:1.35}.gain li>span:last-child span{display:block;font-size:14px;color:#5E5B55;margin-top:2px}.g-ico{flex:0 0 44px;height:44px;border-radius:22px;background:#EEF4F0;display:flex;align-items:center;justify-content:center}.g-ico svg{width:22px;height:22px;fill:none;stroke:#2F6B55;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.v-sport .g-sport,.v-desk .g-desk,.v-start .g-start{order:-1}details.what summary::-webkit-details-marker{display:none}details.what[open] .what-sign{transform:rotate(45deg)}.what-sign{transition:transform .3s ease}.cmp{gap:18px!important}.cmp-way{margin-top:24px!important}.hero-direct .hd-photo{height:calc(clamp(150px,26svh,260px) + 100px)!important}.v-sport h1,.v-desk h1,.v-start h1{font-size:28px!important;line-height:1.25!important}</style>
+<style>
+body{margin:0}
+
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes spreadL{0%,25%{transform:translateX(5px)}60%,100%{transform:translateX(0)}}
+@keyframes spreadR{0%,25%{transform:translateX(-5px)}60%,100%{transform:translateX(0)}}
+@keyframes arrows{0%,30%{opacity:0}60%,100%{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sq1{0%,25%{transform:translate(3px,-4px) rotate(14deg)}60%,100%{transform:none}}
+@keyframes sq3{0%,25%{transform:translate(-4px,3px) rotate(-12deg)}60%,100%{transform:none}}
+@keyframes sq5{0%,25%{transform:translate(4px,4px) rotate(18deg)}60%,100%{transform:none}}
+@keyframes sq7{0%,25%{transform:translate(2px,5px) rotate(-16deg)}60%,100%{transform:none}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+@media (prefers-reduced-motion: reduce){.kb{animation:none!important}}
+</style>
+<style>
+/* 直球痛點版（/two/）：首屏照片只佔上方一段，內容跟著往下排，手機一屏內看到標題、快選與預約 */
+section[data-section="hero"].hero-direct{height:auto!important;min-height:0}
+.hero-direct .hd-photo{position:relative;height:clamp(150px,26svh,260px);overflow:hidden}
+.hero-direct .hero-slides{position:absolute;inset:0}
+.hero-direct .hero-slide{object-position:50% 28%}
+.cmp{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.cmp-card{border-radius:22px;background:#FFFFFF;border:1px solid #E4E0D7;box-shadow:0 8px 24px rgba(126,97,57,.08);overflow:hidden}
+.cmp-top{display:flex;align-items:center;gap:12px;padding:16px 16px 14px}
+.cmp-ico{flex:0 0 44px;height:44px;border-radius:22px;background:#F3EEE6;display:flex;align-items:center;justify-content:center}
+.cmp-name{flex:1;min-width:0}
+.cmp-name small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A857B}
+.cmp-name b{display:block;font-size:20px;font-weight:900;line-height:1.25}
+.cmp-res{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#F9E7E0;color:#A44A33;font-size:13px;font-weight:700}
+.cmp-fix{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 16px;background:#EEF4F0;border-top:1px dashed #C9DDD1;font-size:15px;line-height:1.6;color:#2C2B28}
+.cmp-fix b{color:#2F6B55;margin-right:6px}
+.cmp-way{margin-top:16px;padding:24px 18px 20px;border-radius:24px;background:#1C1B19;color:#F5F4F1}
+.cmp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.cmp-step{position:relative;padding:12px 8px;border-radius:14px;background:rgba(245,244,241,.08);border:1px solid rgba(245,244,241,.16)}
+.cmp-step+.cmp-step::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:1.5px;background:#7FC3A1}
+</style>
+</head>
+<body>
+<div class="page" style="position: relative; box-sizing: border-box; background: #F5F4F1; color: #2C2B28; overflow: hidden">
+  <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; height: 56px; padding: 0 16px">
+    <img src="assets/img/logo-white.png" alt="凝聚運動顧問 CiCO STUDIO" width="141" height="26" style="display: block; height: 26px; width: auto; filter: drop-shadow(0 1px 2px rgba(28,27,25,0.35))">
+  </div>
+  <section data-section="hero" aria-label="開場" class="hero-direct" style="position: relative; background: #1C1B19; color: #F5F4F1">
+    <div class="hd-photo" aria-hidden="true"><div id="hero-slides" class="hero-slides"><!--@hero_slides--></div><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,0.5) 0%, rgba(28,27,25,0) 30%, rgba(28,27,25,0.2) 55%, #1C1B19 100%)"></div></div>
+    <div style="position: relative; margin-top: -40px; padding: 0 16px 24px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(245,244,241,0.16); border: 1px solid rgba(245,244,241,0.28); font-size: 12px; font-weight: 700"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: #F2A48F"></span>怕痛也可以・一對一</span>
+      <h1 style="margin: 12px 0 0; font-size: 34px; font-weight: 900; line-height: 1.12; letter-spacing: -0.01em">不用咬牙忍痛，<br><span style="color: #F2A48F">身體也能慢慢鬆開。</span></h1>
+      <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #E4E0D7">輕柔的結構手法，不靠力道硬壓 ——<br>120 分鐘一對一，順著你的感受，從源頭理順結構。</p>
+      <a href="<!--@booking_url-->" data-cta="hero" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60px; margin-top: 20px; border-radius: 30px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 17px; font-weight: 700">預約首次體驗 NT$<!--@price_first--></span><span style="font-size: 12px; color: #D6E4DC"><s>原價 NT$<!--@price_regular--></s>・120 分鐘・可刷卡</span></a>
+      <!--@trust-->
+    </div>
+  </section>
+  <section data-section="gain" style="padding: 80px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">結構順了，你會獲得</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">不用忍痛，<br>也感覺得到身體在改變。</h2>
+    <ul class="gain" style="list-style: none; margin: 24px 0 0; padding: 0">
+      <li><span class="g-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>全程輕柔，也能有感</b><span>不用咬牙撐，身體一樣會回應</span></span></li>
+      <li><span class="g-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>鬆得更深，也留得更久</b><span>不是當下舒服、隔天又緊回去</span></span></li>
+      <li><span class="g-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/></svg></span><span><b>練習時更容易到位</b><span>瑜珈、皮拉提斯的動作更穩、更好找到位置</span></span></li>
+      <li><span class="g-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><span><b>更聽得懂身體的訊號</b><span>知道哪裡卡、該怎麼動</span></span></li>
+      <li><span class="g-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v8M8 21l4-6 4 6M7 10h10"/></svg></span><span><b>站得更挺、坐得更穩</b><span>姿勢回到該在的位置</span></span></li>
+    </ul>
+  </section>
+  <section data-section="compare" style="padding: 56px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">你可能遇過的</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">不是你太怕痛，<br>是身體在保護自己。</h2>
+    <!--@compare-->
+  </section>
+  <section data-section="what" style="padding: 32px 16px 0">
+    <div style="padding: 20px 18px; border-radius: 22px; background: #EEF4F0; border: 1px solid #CFE0D6; margin-bottom: 16px">
+      <div style="font-size: 20px; font-weight: 900; color: #1F4A3B">為什麼不會痛？</div>
+      <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.75; color: #2C2B28">凝聚的柔性手法順應身體自然的排列，用不激起身體防衛的漸進方式，為結構撐開空間。不必硬壓、不用忍耐；力道會跟著你的感受調整，覺得太多隨時說一聲就好。</p>
+    </div>
+    <details class="what" style="border-radius: 22px; background: #FFFFFF; border: 1px solid #E4E0D7; overflow: hidden">
+      <summary style="display: flex; align-items: center; gap: 12px; padding: 18px; list-style: none; cursor: pointer">
+        <span style="flex: 1"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">想多了解一點？</span><span style="display: block; margin-top: 2px; font-size: 20px; font-weight: 900">什麼是結構調整</span></span>
+        <span class="what-sign" aria-hidden="true" style="flex: 0 0 36px; height: 36px; border-radius: 18px; background: #F3EEE6; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #7E6139">+</span>
+      </summary>
+      <div style="padding: 0 18px 20px">
+        <div style="border-radius: 18px; overflow: hidden"><svg viewBox="0 0 340 150" role="img" aria-label="骨骼、肌肉、筋膜由細胞外基質的網狀組織連結在一起" style="display: block; width: 100%; height: auto; background: #F3EEE6">
+        <g stroke="#CDBB9C" stroke-width="1" fill="none" opacity=".9"><path d="M0 30 Q60 10 120 34 T240 30 T340 34"/><path d="M0 75 Q70 55 140 78 T260 72 T340 76"/><path d="M0 120 Q60 100 130 122 T250 116 T340 120"/><path d="M40 0 Q24 75 46 150"/><path d="M120 0 Q140 75 116 150"/><path d="M200 0 Q182 75 206 150"/><path d="M290 0 Q306 75 284 150"/></g>
+        <text x="14" y="22" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700" fill="#7E6139">細胞外基質：連起一切的網</text>
+        <g font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+          <circle cx="78" cy="75" r="34" fill="#FFFFFF" stroke="#7E6139" stroke-width="1.5"/><text x="78" y="80" fill="#2C2B28">骨骼</text>
+          <circle cx="170" cy="75" r="34" fill="#FFFFFF" stroke="#7E6139" stroke-width="1.5"/><text x="170" y="80" fill="#2C2B28">肌肉</text>
+          <circle cx="262" cy="75" r="34" fill="#FFFFFF" stroke="#7E6139" stroke-width="1.5"/><text x="262" y="80" fill="#2C2B28">筋膜</text>
+          <line x1="112" y1="75" x2="136" y2="75" stroke="#2F6B55" stroke-width="2"/><line x1="204" y1="75" x2="228" y2="75" stroke="#2F6B55" stroke-width="2"/>
+        </g>
+      </svg></div>
+        <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: #5E5B55">骨骼、肌肉、筋膜之間，有一層像凝膠的網狀軟組織（細胞外基質）把它們連在一起、傳遞力量。這張網順了，發力就順暢；某處卡住，身體就開始代償——痠、緊、卡往往從這裡開始。</p>
+        <div style="margin-top: 20px; font-size: 13px; color: #7E6139; font-weight: 700">結構調整，我們做這三件事</div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+      <div style="display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E4E0D7"><span style="flex: 0 0 44px; height: 44px; border-radius: 22px; background: #F3EEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 12"/></svg></span><span><b style="display: block; font-size: 18px; font-weight: 900">徒手柔性手法</b><span style="font-size: 14px; color: #5E5B55">輕柔理順結構的張力與紊亂</span></span></div>
+      <div style="display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E4E0D7"><span style="flex: 0 0 44px; height: 44px; border-radius: 22px; background: #F3EEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2-6 4-9 8-9s6 3 8 9"/><circle cx="12" cy="5" r="2"/></svg></span><span><b style="display: block; font-size: 18px; font-weight: 900">功能整合訓練</b><span style="font-size: 14px; color: #5E5B55">透過關鍵練習，讓順暢留下來</span></span></div>
+      <div style="display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E4E0D7"><span style="flex: 0 0 44px; height: 44px; border-radius: 22px; background: #F3EEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 21h6M10 17v4M14 17v4M9 9h6"/></svg></span><span><b style="display: block; font-size: 18px; font-weight: 900">腦身覺知連結</b><span style="font-size: 14px; color: #5E5B55">找回覺察能力，有意識地動</span></span></div>
+    </div>
+      </div>
+    </details>
+  </section>
+  <section data-section="cases" style="padding: 80px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">真實案例</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">痠痛是一個點，<br>問題是一條線。</h2>
+    <div style="margin-top: 24px; border-radius: 26px; overflow: hidden">
+      <div class="anim" id="case-track" style="display: flex; transition: transform .6s ease">
+<!--@cases--></div>
+    </div>
+    <div id="case-dots" style="display: flex; gap: 6px">
+      <!--@case_dots-->
+      <script>(function(){var d=document.querySelector('details.what');if(d)d.addEventListener('toggle',function(){if(d.open&&window.track)window.track('what_expand',{})})})()</script>
+      <script>(function(){var tr=document.getElementById('case-track'),el=tr&&tr.querySelector('[data-case="case03"]');if(el)tr.insertBefore(el,tr.firstChild)})()</script>
+    </div>
+    <a href="<!--@booking_url-->" data-cta="cases" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; margin-top: 20px; border-radius: 28px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">我也想找出卡點</span><span style="font-size: 11px; color: #D6E4DC">首次體驗 120 分鐘・NT$<!--@price_first--></span></a>
+  </section>
+  <!--@testimonial_early-->
+  <section data-section="price" style="padding: 80px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">給第一次來的你</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">兩個小時，<br>把一直痛的原因找出來。</h2>
+    <div style="margin-top: 24px; border-radius: 26px; background: #FFFFFF; border: 1px solid #E4E0D7; box-shadow: 0 10px 30px rgba(126,97,57,0.10)">
+      <div style="padding: 26px 22px 24px; text-align: center">
+        <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #ECE4D3; font-size: 13px; color: #7E6139; font-weight: 700">首次體驗價</div>
+        <div style="font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; margin-top: 12px">NT$<!--@price_first--></div>
+        <div style="font-size: 13px; color: #8A857B; margin-top: 8px"><s>原價 NT$<!--@price_regular--></s></div>
+      </div>
+      <div style="position: relative; border-top: 1.5px dashed #D9D1C1"><span aria-hidden="true" style="position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 13px; background: #F5F4F1; border: 1px solid #E4E0D7; box-sizing: border-box; clip-path: inset(0 0 0 50%)"></span><span aria-hidden="true" style="position: absolute; right: -13px; top: -13px; width: 26px; height: 26px; border-radius: 13px; background: #F5F4F1; border: 1px solid #E4E0D7; box-sizing: border-box; clip-path: inset(0 50% 0 0)"></span></div>
+      <div style="padding: 22px 22px 24px">
+        <div style="font-size: 13px; color: #7E6139; font-weight: 700">這 120 分鐘包含</div>
+        <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+          <li style="display: flex; gap: 14px; align-items: center"><span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: #ECE4D3; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg></span><span><span style="display: block; font-size: 16px; font-weight: 700">姿態與動作錄影評估</span><span style="display: block; font-size: 13px; color: #8A857B; margin-top: 2px">錄影對照，看得到自己的力線</span></span></li>
+          <li style="display: flex; gap: 14px; align-items: center"><span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: #ECE4D3; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 12.5a1.5 1.5 0 012.5-1.5L8 13"></path></svg></span><span><span style="display: block; font-size: 16px; font-weight: 700">徒手結構調整</span><span style="display: block; font-size: 13px; color: #8A857B; margin-top: 2px">撐開緊的、排好亂的</span></span></li>
+          <li style="display: flex; gap: 14px; align-items: center"><span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: #ECE4D3; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2-6 4-9 8-9s6 3 8 9"></path><circle cx="12" cy="5" r="2"></circle></svg></span><span><span style="display: block; font-size: 16px; font-weight: 700">功能整合訓練</span><span style="display: block; font-size: 13px; color: #8A857B; margin-top: 2px">讓身體記住新位置</span></span></li>
+          <li style="display: flex; gap: 14px; align-items: center"><span style="flex: 0 0 40px; height: 40px; border-radius: 20px; background: #ECE4D3; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 11h6M9 15h6M9 7h3"></path></svg></span><span><span style="display: block; font-size: 16px; font-weight: 700">你的身體說明書</span><span style="display: block; font-size: 13px; color: #8A857B; margin-top: 2px">告訴你問題在哪、接下來怎麼安排</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <a href="<!--@booking_url-->" data-cta="price" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60px; margin-top: 24px; border-radius: 30px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">預約首次體驗</span><span style="font-size: 12px; color: #D6E4DC">線上選擇門市與時段</span></a>
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; font-size: 13px; color: #5E5B55"><span>全程一對一</span><span aria-hidden="true">·</span><span>台北／板橋可選</span><span aria-hidden="true">·</span><span>可刷卡</span><span aria-hidden="true">·</span><span><!--@reschedule--></span></div>
+  </section>
+  <section data-section="stores" style="padding: 80px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7E6139">台北・板橋</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">兩間門市，<br>都在捷運站旁。</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px"><span style="padding: 6px 12px; border-radius: 999px; background: #ECE4D3; color: #7E6139; font-size: 14px; font-weight: 700">台北｜善導寺站 6 號出口</span><span style="padding: 6px 12px; border-radius: 999px; background: #ECE4D3; color: #7E6139; font-size: 14px; font-weight: 700">板橋｜新埔站 3 號出口</span></div>
+    <!--@stores-->
+  </section>
+  <section data-section="faq" style="padding: 80px 16px 0">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7E6139">你提問，我解答</div>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">沒有不值得問的問題<br>只怕好奇心還沒覺醒</h2>
+    <!--@faq-->
+  </section>
+  <section data-section="closing" style="position: relative; margin-top: 80px; height: 844px; overflow: hidden; background: #2C2B28; color: #F5F4F1; text-align: center">
+    <div aria-hidden="true" style="position: absolute; inset: 0"><img src="assets/img/<!--@closing_image-->" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,0.55) 0%, rgba(28,27,25,0.72) 45%, rgba(28,27,25,0.92) 100%)"></div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%)">
+      <div style="font-size: 32px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em">不用忍痛，<br>也能讓身體好好鬆開。</div>
+      <div style="font-size: 22px; font-weight: 700; margin-top: 18px; color: #C9A97A">這次，先把卡點找出來。</div>
+    </div>
+    <div style="position: absolute; left: 16px; right: 16px; bottom: 120px; font-size: 12px; color: #A9A49A">© 凝聚運動顧問 · <a href="privacy.html" style="color: #D9D4CA; text-decoration: underline">隱私權政策</a></div>
+  </section>
+  <div class="sticky" style="display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(245,244,241,0.96); border-top: 1px solid #E4E0D7">
+    <a href="<!--@line_url-->" data-track="line_click" target="_blank" rel="noopener" aria-label="LINE 客服諮詢" style="display: flex; flex: 0 0 56px; height: 56px; border-radius: 28px; border: 1.5px solid #2C2B28; box-sizing: border-box; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">LINE</a>
+    <a href="<!--@booking_url-->" data-cta="sticky" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">預約首次體驗</span><span style="font-size: 11px">120 分鐘・NT$1,999</span></a>
+  </div>
+</div>
+<!--@foot-->

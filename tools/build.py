@@ -120,6 +120,7 @@ CMP_ICONS = {
     'rest': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>',
     'massage': '<path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 12.5a1.5 1.5 0 012.5-1.5L8 13"></path>',
     'stretch': '<circle cx="15" cy="4.5" r="2"></circle><path d="M14 8l-3.5 6 4 3v5M10.5 14L5 16M14 8l5.5 3"></path>',
+    'spine': '<rect x="8" y="2.5" width="8" height="5" rx="2"></rect><rect x="8" y="9.5" width="8" height="5" rx="2"></rect><rect x="8" y="16.5" width="8" height="5" rx="2"></rect>',
 }
 LOOP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A44A33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>'
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6B55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>'
