@@ -225,7 +225,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
         <li><span class="lv">L2</span><span class="nm"><b>流暢省力</b><small>1/16–17・2 天</small></span><span class="pr"><b data-p="L2">$8,080</b><s data-list="L2">$10,800</s></span></li>
         <li><span class="lv">L3</span><span class="nm"><b>強韌有勁</b><small>1/22–24・3 天</small></span><span class="pr"><b data-p="L3">$29,800</b><s data-list="L3">$39,800</s></span></li>
       </ul>
-      <a class="btn js-book" data-lv="L1" data-cta="offer" href="#">從 L1 開始報名 →</a>
+      <a class="btn js-plan" id="offerBtn" href="#levels">點我看超早鳥方案</a>
       <p class="fine">2 人團報 95 折・3 人團報 92 折｜每梯限 12 位</p>
     </div>
   </section>
@@ -526,6 +526,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       [[1, pr[0]], [2, pr[1] / 2], [3, pr[2] / 3]].forEach(function (x) { $$('[data-pp="' + k + '-' + x[0] + '"]').forEach(function (e) { e.textContent = fmt(Math.round(x[1])); }); });
     });
     $$('.js-stage-name').forEach(function (e) { e.textContent = st.name; });
+    $('#offerBtn').textContent = '點我看' + st.short + '方案';
     if (typeof stickyLv !== 'undefined') setSticky(stickyLv);
     if (i > 0) {
       $('#stageTag').textContent = st.name + '優惠中';
@@ -558,6 +559,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       $('#stickyMeta').innerHTML = '<b>L1 $' + fmt(LV.L1.stages[Math.min(stage, LV.L1.stages.length - 1)][0]) + ' 起</b><br>' + STAGES[stage].short + (STAGES[stage].end ? '・12/13 截止' : '優惠中');
     }
   }
+  $$('.js-plan').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      $('#levels').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.track) track('plan_click', { cta_location: 'offer' });
+    });
+  });
   $('#stickyBtn').addEventListener('click', function (ev) {
     if (stickyLv) {
       if (window.track) track('booking_click', { cta_location: 'sticky', link_url: 'yuanli-' + stickyLv, level: stickyLv }, { meta: 'Lead', line: 'BookingClick' });
