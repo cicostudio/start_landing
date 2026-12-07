@@ -273,7 +273,7 @@ function show(){let h=location.hash.slice(1)||'home',scroll=null;
   if(!views.some(v=>v.dataset.view===h))h='home';
   views.forEach(v=>v.hidden=v.dataset.view!==h);
   document.querySelectorAll('nav .tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
-  if(scroll)document.getElementById(scroll).scrollIntoView();else window.scrollTo(0,0);
+  if(scroll){const go=()=>{const t=document.getElementById(scroll);if(t)t.scrollIntoView()};go();requestAnimationFrame(go);setTimeout(go,350);setTimeout(go,1200);if(document.readyState!=='complete')addEventListener('load',go,{once:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)}else window.scrollTo(0,0);
   cur=h;
   document.title=(ID.indexOf(h)>=0?NAME[ID.indexOf(h)]+'認證課':'凝聚五大認證課')}
 function pick(k,v){if(k==='i')qi=v;else qg=v;
