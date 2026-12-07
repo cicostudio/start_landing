@@ -66,3 +66,9 @@ LIFF 端可讀取這些參數，於預約完成時回傳 Conversions API。
 ## 回流客喚醒活動（cico.tw/rejoin/）
 
 LINE 推播 → 活動頁（倒數＋剩餘名額）→ 預約系統回呼。操作手冊見 `docs/rejoin.md`。
+
+## 2027 五大認證課落地頁（cico.tw/certification/）
+
+- `site/certification/index.html`：單一 HTML（圖片內嵌），含選課分流、五門課、報名方式；用網址 `#yuanli`、`#anmo`、`#shunshi`、`#xunlian`、`#shoufa`、`#signup` 切換。
+- 追蹤：page_id 為 `cert-zh`（歸在「認證課」產品線）；報名連結會帶 `lp=cert`、`utm_*`、`utm_content`（按鈕位置）。
+- 價格、日期、報名連結由產生器寫入，不要手改這個檔；要更新請重新產生後整檔覆蓋。
