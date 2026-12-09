@@ -360,3 +360,6 @@ def build_all():
 
 if __name__ == '__main__':
     build_all()
+    # 後台「在哪裡跳出？」的區塊清單跟著頁面一起更新
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sections.py')], check=True)

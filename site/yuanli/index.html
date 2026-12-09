@@ -279,7 +279,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       <a href="#lv1" data-lvtab="lv1">Level 1</a><a href="#lv2" data-lvtab="lv2">Level 2</a><a href="#lv3" data-lvtab="lv3">Level 3</a>
     </nav>
 
-    <article class="lv-card" id="lv1">
+    <article class="lv-card" id="lv1" data-section="lv1" data-label="Level 1 卡片">
       <img class="lv-pic" style="object-position:50% 90%" src="img/yuanli-l1b.webp" alt="學員坐在地上，用滾筒放鬆腿部" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 1</span><i>基礎能力・察覺</i></div>
@@ -315,7 +315,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       </div>
     </article>
 
-    <article class="lv-card" id="lv2">
+    <article class="lv-card" id="lv2" data-section="lv2" data-label="Level 2 卡片">
       <img class="lv-pic" src="img/yuanli-l2.webp" alt="學員在教室中練習走路，覺察移動中的身體" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 2</span><i>進階整合・理解</i></div>
@@ -352,7 +352,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
       </div>
     </article>
 
-    <article class="lv-card" id="lv3">
+    <article class="lv-card" id="lv3" data-section="lv3" data-label="Level 3 卡片">
       <img class="lv-pic" src="img/yuanli-l3.webp" alt="訓練師引導跪坐的學員調整頭部與中軸" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="lv-head">
         <div class="k"><span>Level 3</span><i>高階應用・判斷</i></div>
@@ -609,11 +609,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
     var seen = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var k = e.target.getAttribute('data-section') || e.target.id;
+        var k = e.target.getAttribute('data-section');
         if (e.isIntersecting && !seen[k] && window.track) { seen[k] = 1; track('section_view', { section: k }); }
       });
-    }, { threshold: 0.35 });
-    $$('[data-section], .lv-card').forEach(function (s) { io.observe(s); });
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+    $$('section[data-section], article[data-section]').forEach(function (s) { io.observe(s); });
 
     // Level 分頁籤：捲到哪一階就亮哪一個；固定按鈕跟著換成那一階
     var tabs = $$('[data-lvtab]');

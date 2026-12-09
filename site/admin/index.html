@@ -108,6 +108,10 @@ main{padding:20px 0 64px}
 .rtrack em{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.88);border-radius:4px;padding:0 4px;line-height:17px}
 .rrow .ex{font-size:12px;color:var(--ink2);text-align:right;white-space:nowrap}
 .rrow .ex b{color:var(--down);font-weight:900}
+.fgroup{font-size:12px;font-weight:700;color:var(--gold);margin:14px 0 6px;letter-spacing:.04em}
+.fgroup:first-child{margin-top:0}
+.rrow.sub .nm{padding-left:12px;font-size:12px;color:var(--ink2)}
+.rrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rrow.worst .nm::after{content:"最大流失";margin-left:6px;font-size:10.5px;color:var(--down);background:#F6E7E2;border-radius:5px;padding:1px 5px;font-weight:700}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -299,12 +303,12 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   // ---------- 名稱對照 ----------
-  var SECTIONS = { hero: '首屏', pain_wall: '痛點牆', testimonials: '選手證言', cases: '真實案例', tight_tangled: '緊與卡', process: '體驗流程', price: '價格', stores: '門市', cross_sell: '其他課程', faq: '常見問題', closing: '結尾', compare: '方法對照' };
-  var ORDER = {
-    'one-on-one-zh': ['hero', 'pain_wall', 'cases', 'tight_tangled', 'process', 'price', 'testimonials', 'stores', 'cross_sell', 'faq', 'closing'],
-    'run-zh': ['hero', 'pain_wall', 'testimonials', 'cases', 'tight_tangled', 'process', 'price', 'stores', 'cross_sell', 'faq', 'closing'],
-    'run-direct-zh': ['hero', 'compare', 'cases', 'testimonials', 'price', 'stores', 'faq', 'closing']
-  };
+  // 每一頁的區塊順序與名稱：tools/sections.py 從頁面本身產生（改頁面後重建就會同步）
+  var SECMAP = null;
+  fetch('/admin/sections.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { SECMAP = j || {}; if (data) renderReach(data); }).catch(function () { SECMAP = {}; });
+  // 區塊到達的判斷在這天改過（見 renderReach 的說明）
+  var REACH_FIX_DAY = '2026-12-09';
   var CH = { meta_paid: 'Meta 廣告', meta_organic: 'FB／IG 自然', line: 'LINE', google: 'Google 自然', google_paid: 'Google 廣告', direct: '直接輸入', other: '其他網站' };
   var CTA = { hero: '首屏按鈕', price: '價格區按鈕', sticky: '底部常駐列', 'store-taipei': '台北店卡片', 'store-banqiao': '板橋店卡片', cases: '案例下方按鈕' };
   var DEV = { mobile: '手機', desktop: '電腦', tablet: '平板', '': '未知' };
@@ -378,7 +382,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     $$('#lineSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === state.line)); });
   }
   $$('#lineSeg button').forEach(function (b) { b.addEventListener('click', function () { state.line = b.getAttribute('data-l'); state.page = ''; state.camp = ''; save(); load(); }); });
-  var PAGE_NAMES = { 'one-on-one-zh': '一般版', 'run-zh': '跑者版', 'run-direct-zh': '跑者直球版' };
+  var PAGE_NAMES = { 'one-on-one-zh': '一般版', 'run-zh': '跑者版', 'run-direct-zh': '跑者直球版', 'three-zh': '圓角版', 'central-zh': '中央機關版', 'gentle-zh': '怕痛版', 'rejoin-zh': '回流客', 'yuanli-zh': '結構原力', 'cert-zh': '認證課總覽' };
   function pageOptions(D) {
     var L = D.lines && D.lines[D.line], sel = $('#page');
     var pages = L ? L.pages : [];
@@ -428,6 +432,20 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     (list || []).forEach(function (c) { if (!state.camp || c.id === state.camp) { t.impressions += c.impressions; t.reach += c.reach; t.clicks += c.clicks; t.spend += c.spend; } });
     return t;
   }
+  // 廣告歸頁：metaReport 給每支廣告的 page（照到達網址對應）。漏斗只算連到目前頁面的廣告。
+  function linePages(D) { var L = D.lines && D.lines[D.line]; return L ? L.pages.map(function (x) { return x.id; }) : []; }
+  function sumAds(list) { var t = { impressions: 0, reach: 0, clicks: 0, spend: 0, n: 0 }; (list || []).forEach(function (x) { t.impressions += x.impressions; t.reach += x.reach; t.clicks += x.clicks; t.spend += x.spend; t.n++; }); return t; }
+  function adsFor(meta, D) {
+    var pages = linePages(D);
+    var inScope = function (x) { return (state.page ? x.page === state.page : pages.indexOf(x.page) >= 0) && (!state.camp || x.camp === state.camp); };
+    var camp = function (x) { return !state.camp || x.camp === state.camp; };
+    return {
+      cur: sumAds((meta.ads || []).filter(inScope)), prev: sumAds((meta.ads_prev || []).filter(inScope)),
+      unmatched: sumAds((meta.ads || []).filter(function (x) { return !x.page && camp(x); })),
+      other: sumAds((meta.ads || []).filter(function (x) { return x.page && !inScope(x) && camp(x); }))
+    };
+  }
+  function metaBooked(D) { var r = 0; (D.cbook || []).forEach(function (x) { if (x.ch === 'meta_paid' && x.kind === 'booked') r += x.n; }); return r; }
   function metaPaidSessions(chs) { var r = 0; (chs || []).forEach(function (c) { if (c.ch === 'meta_paid') r = c.sessions; }); return r; }
 
   function render() {
@@ -435,13 +453,23 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     $('#loading').classList.add('hidden'); $('#content').classList.remove('hidden');
     var c = D.cur, p = D.prev;
     var meta = D.meta && D.meta.configured && !D.meta.error ? D.meta : null;
-    var ad = meta ? adTotals(meta.campaigns) : null, adp = meta ? adTotals(meta.prev) : null;
+    var hasPages = linePages(D).length > 0;
+    // 有頁面的產品線：只算連到頁面的廣告（A）；沒有頁面的產品線：看整個帳號
+    var att = meta && meta.ads && hasPages ? adsFor(meta, D) : null;
+    var ad = att ? (att.cur.n ? att.cur : null) : (meta ? adTotals(meta.campaigns) : null);
+    var adp = att ? att.prev : (meta ? adTotals(meta.prev) : null);
+    D._att = att;
     // 廣告活動選單
     var sel = $('#camp');
     if (meta && meta.campaigns.length) {
       sel.classList.remove('hidden');
       var cur = state.camp;
-      sel.innerHTML = '<option value="">全部廣告活動</option>' + meta.campaigns.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
+      var pg = linePages(D), seen = {}, opts = meta.campaigns;
+      if (meta.ads && pg.length) {
+        (meta.ads || []).forEach(function (x) { if (state.page ? x.page === state.page : pg.indexOf(x.page) >= 0) seen[x.camp] = 1; });
+        opts = meta.campaigns.filter(function (x) { return seen[x.id]; });
+      }
+      sel.innerHTML = '<option value="">' + (state.page ? '連到此頁的全部活動' : '全部廣告活動') + '</option>' + opts.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
       sel.value = cur; if (sel.value !== cur) { state.camp = ''; }
     } else sel.classList.add('hidden');
 
@@ -469,71 +497,109 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
   }
 
   // ---------- 漏斗 ----------
+  // 兩段：①廣告段＝連到這一頁的廣告「曝光 → 點擊 → Meta 廣告帶來的造訪」
+  //       ②頁面段＝目前流量篩選下的「造訪 → 互動 → 點預約 → 進預約頁 → 完成」
+  // 流量篩選是「Meta 廣告」時兩段接成一條；全部流量時兩段分開算，不拿廣告點擊去除全部造訪。
   function renderFunnel(c, ad, D) {
-    var paidOnly = state.channel === 'meta_paid';
-    var steps = [];
-    if (ad) {
-      steps.push({ stage: '曝光', name: '廣告曝光', v: ad.impressions, ad: true });
-      steps.push({ stage: '興趣', name: '廣告連結點擊', v: ad.clicks, ad: true });
+    var ch = state.channel, paidOnly = ch === 'meta_paid';
+    var showAds = !!ad && (!ch || paidOnly);
+    var mps = metaPaidSessions(D.channels);
+    var adSteps = [], siteSteps = [];
+    if (showAds) {
+      adSteps.push({ stage: '曝光', name: '廣告曝光', v: ad.impressions });
+      adSteps.push({ stage: '興趣', name: '廣告連結點擊', v: ad.clicks, rl: '點閱率' });
+      adSteps.push({ stage: '到站', name: 'Meta 廣告帶來的造訪', v: mps, rl: '到站率' });
     }
-    steps.push({ stage: '到站', name: paidOnly ? '廣告帶來的造訪' : '造訪', v: c.sessions });
-    steps.push({ stage: '考慮', name: '有互動（未跳出）', v: c.engaged });
-    steps.push({ stage: '意圖', name: '點了預約按鈕', v: c.bsessions });
-    steps.push({ stage: '行動', name: '進入預約頁', v: c.liff });
-    steps.push({ stage: '轉換', name: '完成預約', v: c.booked });
+    if (!paidOnly || !showAds) siteSteps.push({ stage: '到站', name: ch ? (CH[ch] || '') + '的造訪' : '造訪（全部來源）', v: c.sessions });
+    siteSteps.push({ stage: '考慮', name: '有互動（未跳出）', v: c.engaged });
+    siteSteps.push({ stage: '意圖', name: '點了預約按鈕', v: c.bsessions });
+    siteSteps.push({ stage: '行動', name: '進入預約頁', v: c.liff });
+    siteSteps.push({ stage: '轉換', name: '完成預約', v: c.booked });
+    // 一條線：Meta 廣告流量時，頁面段接在「Meta 廣告帶來的造訪」後面
+    var chain = paidOnly && showAds ? adSteps.concat(siteSteps) : null;
 
-    // 找出流失最多的一步（只看站內）
-    var worst = -1, worstRate = 2;
-    for (var i = 1; i < steps.length; i++) {
-      if (steps[i - 1].ad || !steps[i - 1].v) continue;
-      var rr = steps[i].v / steps[i - 1].v;
-      if (rr < worstRate) { worstRate = rr; worst = i; }
+    function bar(s, max, cls) {
+      var w = s.v > 0 ? Math.max(2, s.v / Math.max(max, 1) * 100) : 0;
+      return '<div class="fs"><div class="stage">' + s.stage + '<b>' + s.name + '</b></div>' +
+        '<div class="fbar' + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + s.name + ' ' + n0(s.v) + '"><i style="width:' + w + '%"></i><span class="num' + (w < 22 ? ' dark' : '') + '" style="' + (w < 22 ? 'left:calc(' + w + '% + 10px)' : '') + '">' + n0(s.v) + '</span></div></div>';
     }
-    var maxAd = ad ? Math.max(ad.impressions, 1) : 1, maxSite = Math.max(c.sessions, 1);
-    var h = '';
-    steps.forEach(function (s, i) {
-      if (i > 0) {
-        var prev = steps[i - 1];
-        var mixed = prev.ad && !s.ad && !paidOnly;
-        var rate = mixed ? null : div(s.v, prev.v);
-        var label = i === 1 && s.ad ? '點閱率' : (prev.ad && !s.ad ? '到站率' : '轉換');
-        h += '<div class="fconn"><span></span><div>' +
-          (mixed ? '<span class="loss">廣告點擊 → 造訪：切換「Meta 廣告」流量才可比較</span>'
-            : label + ' <b class="num">' + p1(rate == null ? null : rate * 100) + '</b>' +
-              (prev.v - s.v > 0 ? '<span class="loss num">流失 ' + n0(prev.v - s.v) + '</span>' : '') +
-              (i === worst ? '<span class="worst">流失最多</span>' : '')) +
-          '</div></div>';
+    function conn(prev, s, isWorst) {
+      var rate = div(s.v, prev.v);
+      return '<div class="fconn"><span></span><div>' + (s.rl || '轉換') + ' <b class="num">' + p1(rate == null ? null : rate * 100) + '</b>' +
+        (prev.v - s.v > 0 ? '<span class="loss num">流失 ' + n0(prev.v - s.v) + '</span>' : '') +
+        (isWorst ? '<span class="worst">流失最多</span>' : '') + '</div></div>';
+    }
+    function worstOf(list, from) {
+      var w = -1, wr = 2;
+      for (var i = Math.max(1, from); i < list.length; i++) {
+        if (!list[i - 1].v) continue;
+        // 預約系統沒回報時「進入預約頁」恆為 0，那是追蹤缺口，不是客人流失
+        if (list[i].name === '進入預約頁' && !list[i].v) continue;
+        var rr = list[i].v / list[i - 1].v; if (rr < wr) { wr = rr; w = i; }
       }
-      var max = s.ad ? maxAd : maxSite;
-      var w = s.v > 0 ? Math.max(2, s.v / max * 100) : 0;
-      h += '<div class="fs"><div class="stage">' + s.stage + '<b>' + s.name + '</b></div>' +
-        '<div class="fbar' + (s.ad ? ' ad' : '') + '" role="img" aria-label="' + s.name + ' ' + n0(s.v) + '"><i style="width:' + w + '%"></i><span class="num' + (w < 22 ? ' dark' : '') + '" style="' + (w < 22 ? 'left:calc(' + w + '% + 10px)' : '') + '">' + n0(s.v) + '</span></div></div>';
-    });
+      return w;
+    }
+    var h = '';
+    if (chain) {
+      var wi = worstOf(chain, adSteps.length);
+      chain.forEach(function (s, i) {
+        if (i) h += conn(chain[i - 1], s, i === wi);
+        h += bar(s, i < 2 ? ad.impressions : mps, i < 2 ? 'ad' : '');
+      });
+    } else {
+      if (adSteps.length) {
+        h += '<div class="fgroup">' + esc(scopeName()) + '的廣告</div>';
+        adSteps.forEach(function (s, i) { if (i) h += conn(adSteps[i - 1], s, false); h += bar(s, i < 2 ? ad.impressions : ad.clicks, 'ad'); });
+        h += '<div class="fgroup">' + (ch ? esc(CH[ch] || '') : '全部來源') + '的造訪（含自然流量、LINE 等）</div>';
+      }
+      var ws = worstOf(siteSteps, 1);
+      siteSteps.forEach(function (s, i) { if (i) h += conn(siteSteps[i - 1], s, i === ws); h += bar(s, c.sessions, ''); });
+    }
     $('#funnel').innerHTML = h;
-    var note = [];
-    if (!ad) note.push(D.meta && D.meta.error ? 'Meta 廣告數據讀取失敗：' + esc(D.meta.error) : '尚未串接 Meta 廣告，漏斗從「造訪」開始。串接方式見下方「Meta 廣告」。');
-    else if (!paidOnly) note.push('上方兩格是 Meta 廣告（全部活動或你選的活動）；下方是所有來源的造訪。想看「廣告 → 預約」一條線，把流量切成「Meta 廣告」。');
-    if (D.cur.liff === 0 && D.cur.bsessions > 0) note.push('「進入預約頁」需要預約頁回報；跑者版若改走 s.cicostudio.com，要等該系統把參數帶到 LIFF 才會有數字。');
+
+    var note = [], att = D._att;
+    if (!ad && !(att && att.unmatched.n)) note.push(D.meta && D.meta.error ? 'Meta 廣告數據讀取失敗：' + esc(D.meta.error) : (D.meta && D.meta.configured ? '這段期間沒有連到' + esc(scopeName()) + '的廣告，漏斗從「造訪」開始。' : '尚未串接 Meta 廣告，漏斗從「造訪」開始。串接方式見下方「Meta 廣告」。'));
+    if (ad && ch && !paidOnly) note.push('目前只看「' + esc(CH[ch] || ch) + '」流量，所以不顯示廣告段。');
+    if (showAds && !paidOnly) note.push('廣告段只算連到' + esc(scopeName()) + '的 ' + ad.n + ' 支廣告。想看「廣告 → 預約」一整條線，把流量切成「Meta 廣告」。');
+    if (att && att.unmatched.n) note.push('另有 ' + att.unmatched.n + ' 支廣告（花費 ' + money(att.unmatched.spend) + '）連到站外、短網址或讀不到網址，沒有算進任何頁面，見下方「Meta 廣告 → 廣告連到哪一頁」。');
+    if (D.cur.liff === 0 && D.cur.bsessions > 0) note.push('「進入預約頁／完成預約」要預約系統回報才有數字。連到 s.cicostudio.com 的預約按鈕目前沒有回報，這兩步會是 0，不代表真的沒人預約。');
     $('#funnelNote').innerHTML = note.join('<br>');
     $('#funnelNote').classList.toggle('hidden', !note.length);
   }
+  function scopeName() {
+    if (state.page) return PAGE_NAMES[state.page] || state.page;
+    var L = data && data.lines && data.lines[data.line];
+    return L ? L.name + '頁面' : '頁面';
+  }
 
   // ---------- 跳出位置 ----------
+  // 區塊順序與名稱來自 /admin/sections.json（頁面本身產生），每頁各自一份。
+  // 多個頁面合併時區塊不一樣，所以要選單一頁面才畫。
   function renderReach(D) {
-    var order = ORDER[state.page] || ORDER['one-on-one-zh'];
+    var el = $('#reach');
+    var pages = linePages(D);
+    var page = state.page || (pages.length === 1 ? pages[0] : '');
+    if (!page) { el.innerHTML = '<div class="empty">每一頁的區塊不同，請在上方選單選一個頁面。</div>'; return; }
+    if (!SECMAP) { el.innerHTML = '<div class="empty">讀取區塊清單…</div>'; return; }
+    var man = SECMAP[page];
+    var S = D.cur.sessions;
+    if (!S) { el.innerHTML = '<div class="empty">這段期間還沒有造訪</div>'; return; }
     var reach = {}, exits = {}, exitTotal = 0;
     D.reach.forEach(function (x) { reach[x.sec] = x.n; });
     D.exits.forEach(function (x) { exits[x.sec] = (exits[x.sec] || 0) + x.n; exitTotal += x.n; });
-    var S = D.cur.sessions;
-    if (!S) { $('#reach').innerHTML = '<div class="empty">這段期間還沒有造訪</div>'; return; }
+    var list = man ? man.sections.slice() : [];
+    // 頁面上已經拿掉、但這段期間還有數據的舊區塊，排在最後
+    var known = {}; list.forEach(function (x) { known[x.k] = 1; });
+    (D.order || []).concat(Object.keys(reach)).forEach(function (k) { if (k && !known[k] && reach[k]) { known[k] = 1; list.push({ k: k, label: k + '（已移除）', old: true }); } });
+    if (!list.length) { el.innerHTML = '<div class="empty">這一頁還沒有區塊清單，請跑 tools/sections.py。</div>'; return; }
     reach.hero = Math.max(reach.hero || 0, S);
     var worst = null, worstDrop = 0, prevR = null;
-    order.forEach(function (k) { var r = reach[k] || 0; if (prevR != null && prevR - r > worstDrop) { worstDrop = prevR - r; worst = k; } prevR = r; });
-    var hint = state.page ? '' : '<div class="note" style="margin:0 0 8px">兩個版本的區塊順序不同，選單一頁面看得更準。</div>';
-    $('#reach').innerHTML = hint + order.map(function (k) {
-      var r = reach[k] || 0, pr = r / S * 100, ex = exits[k] || 0;
-      return '<div class="rrow' + (k === worst && worstDrop > 0 ? ' worst' : '') + '"><div class="nm">' + SECTIONS[k] + '</div>' +
-        '<div class="rtrack" title="' + SECTIONS[k] + '：' + n0(r) + ' 人看到"><i style="width:' + pr + '%"></i><em class="num">' + p1(pr) + '</em></div>' +
+    list.forEach(function (x) { if (x.sub || x.old) return; var r = reach[x.k] || 0; if (prevR != null && prevR - r > worstDrop) { worstDrop = prevR - r; worst = x.k; } prevR = r; });
+    var hint = D.range.from < REACH_FIX_DAY ? '<div class="note" style="margin:0 0 8px">' + REACH_FIX_DAY + ' 前的資料，「看到」的判斷比較嚴（區塊要有 40% 在畫面內），比畫面長的區塊（案例、FAQ、方案）會被低估。看 ' + REACH_FIX_DAY + ' 之後的期間最準。</div>' : '';
+    el.innerHTML = hint + list.map(function (x) {
+      var r = reach[x.k] || 0, pr = Math.min(100, r / S * 100), ex = exits[x.k] || 0;
+      return '<div class="rrow' + (x.k === worst && worstDrop > 0 ? ' worst' : '') + (x.sub ? ' sub' : '') + '"><div class="nm" title="' + esc(x.title || x.label) + '">' + esc(x.label) + '</div>' +
+        '<div class="rtrack" title="' + esc(x.label) + '：' + n0(r) + ' 人看到"><i style="width:' + pr + '%"></i><em class="num">' + p1(pr) + '</em></div>' +
         '<div class="ex num">' + (ex ? '<b>' + n0(ex) + '</b>（' + p1(ex / exitTotal * 100) + '）' : '<span class="tag">—</span>') + '</div></div>';
     }).join('');
   }
@@ -558,9 +624,10 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     var raw = [], adsOnly = $('#content').classList.contains('adsonly');
     if (adsOnly) return renderAdTiles(ad, adp, D);
     if (ad) {
-      raw.push({ lab: '廣告曝光', val: n0(ad.impressions), d: delta(ad.impressions, adp.impressions), src: 'Meta' });
-      raw.push({ lab: '廣告連結點擊', val: n0(ad.clicks), d: delta(ad.clicks, adp.clicks), src: 'Meta' });
-      raw.push({ lab: '廣告花費', val: money(ad.spend), d: delta(ad.spend, adp.spend, { lowerBetter: true }), src: 'Meta' });
+      var sc = D._att ? scopeName() + '的' : '';
+      raw.push({ lab: sc + '廣告曝光', val: n0(ad.impressions), d: delta(ad.impressions, adp.impressions), src: 'Meta' });
+      raw.push({ lab: sc + '廣告連結點擊', val: n0(ad.clicks), d: delta(ad.clicks, adp.clicks), src: 'Meta' });
+      raw.push({ lab: sc + '廣告花費', val: money(ad.spend), d: delta(ad.spend, adp.spend, { lowerBetter: true }), src: 'Meta' });
     }
     raw.push({ lab: '造訪（工作階段）', val: n0(c.sessions), d: delta(c.sessions, p.sessions) });
     raw.push({ lab: '不重複訪客', val: n0(c.visitors), d: delta(c.visitors, p.visitors) });
@@ -584,7 +651,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     calc.push({ lab: '預約頁到達率', val: p1(rate(c.liff, c.bsessions)), d: delta(rate(c.liff, c.bsessions), rate(p.liff, p.bsessions), { pp: true }), f: '進入預約頁 ÷ 有點預約的造訪' });
     calc.push({ lab: '預約完成率', val: p1(rate(c.booked, c.liff)), d: delta(rate(c.booked, c.liff), rate(p.booked, p.liff), { pp: true }), f: '完成預約 ÷ 進入預約頁' });
     calc.push({ lab: '整體轉換率', val: p1(rate(c.booked, c.sessions)), d: delta(rate(c.booked, c.sessions), rate(p.booked, p.sessions), { pp: true }), f: '完成預約 ÷ 造訪' });
-    if (ad) calc.push({ lab: '每筆預約成本', val: money(div(ad.spend, c.booked)), d: delta(div(ad.spend, c.booked), div(adp.spend, p.booked), { lowerBetter: true }), f: '廣告花費 ÷ 完成預約', src: 'Meta' });
+    if (ad) { var mb = metaBooked(D); calc.push({ lab: '每筆預約成本', val: money(div(ad.spend, mb)), d: '<span class="tag">Meta 廣告來的預約 ' + n0(mb) + '</span>', f: '此範圍廣告花費 ÷ Meta 廣告帶來的完成預約', src: 'Meta' }); }
     $('#calcTiles').innerHTML = calc.map(function (t) { return tile(t, true); }).join('');
   }
 
@@ -714,10 +781,11 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     if (m.error) { el.innerHTML = '<h2>Meta 廣告讀取失敗</h2><p class="sub">' + esc(m.error) + '</p>'; return; }
     var rows = m.campaigns.slice().sort(function (a, b) { return b.spend - a.spend; });
     var t = adTotals(m.campaigns);
-    el.innerHTML = '<h2>廣告活動成效</h2><p class="sub">建議廣告網址加上 <code>utm_source=facebook&amp;utm_medium=paid&amp;utm_campaign={{campaign.name}}</code>，造訪與預約才分得出是哪個活動帶來的。</p><div class="tbl">' +
+    el.innerHTML = '<h2>整個廣告帳號：活動成效</h2><p class="sub">這張表是帳號裡所有活動，不分頁面；上方漏斗與數字卡只算連到目前頁面的廣告。廣告網址請加 <code>utm_source={{site_source_name}}&amp;utm_medium=paid&amp;utm_campaign={{campaign.id}}</code>。</p><div class="tbl">' +
       table(['廣告活動', '曝光', '觸及', '連結點擊', '點閱率', '花費', 'CPC'], rows.map(function (x) {
         return [esc(x.name), n0(x.impressions), n0(x.reach), n0(x.clicks), p1(pct(x.clicks, x.impressions)), money(x.spend), money(div(x.spend, x.clicks))];
       }).concat(rows.length ? [['<b>合計</b>', '<b>' + n0(t.impressions) + '</b>', '—', '<b>' + n0(t.clicks) + '</b>', '<b>' + p1(pct(t.clicks, t.impressions)) + '</b>', '<b>' + money(t.spend) + '</b>', '<b>' + money(div(t.spend, t.clicks)) + '</b>']] : []), '這段期間沒有廣告投放') + '</div>' +
+      adPageTable(m, D) +
       '<div class="grid three" style="margin-top:16px"><div><h2 style="font-size:14px">每日花費</h2><div class="chart" id="mch0"></div></div><div><h2 style="font-size:14px">每日連結點擊</h2><div class="chart" id="mch1"></div></div><div><h2 style="font-size:14px">每日點閱率</h2><div class="chart" id="mch2"></div></div></div>';
     var by = {};
     days(D.range.from, D.range.to).forEach(function (d) { by[d] = { d: d, spend: 0, clicks: 0, impressions: 0 }; });
@@ -726,6 +794,30 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     bars($('#mch0'), drows, { key: 'spend', title: '每日花費', fmt: money });
     bars($('#mch1'), drows, { key: 'clicks', title: '每日連結點擊', fmt: n0 });
     bars($('#mch2'), drows, { key: 'ctr', title: '每日點閱率', fmt: p1, pct: true });
+  }
+
+  function gaPaths(D) {
+    var L = D.lines && D.lines[D.line]; if (!L) return '—';
+    var ps = L.pages.filter(function (x) { return !state.page || x.id === state.page; }).map(function (x) { return x.path; });
+    return ps.join(' 或 ');
+  }
+  // 每支廣告連到哪一頁（C：對應不到的廣告獨立列出，不混進任何頁面）
+  function adPageTable(m, D) {
+    if (!m.ads) return '';
+    var pages = linePages(D);
+    var list = m.ads.filter(function (x) { return !state.camp || x.camp === state.camp; }).slice().sort(function (a, b) { return (a.page ? 1 : 0) - (b.page ? 1 : 0) || b.spend - a.spend; });
+    if (!list.length) return '';
+    var un = list.filter(function (x) { return !x.page; });
+    var where = function (x) {
+      if (x.page) return esc(PAGE_NAMES[x.page] || x.page) + (pages.indexOf(x.page) < 0 ? ' <span class="tag">其他產品線</span>' : '');
+      var why = x.urls > 1 ? '連到多個網址' : x.url ? '站外或短網址' : (x.err || '讀不到網址');
+      return '<b style="color:var(--down)">未對應</b> <span class="tag">' + esc(why) + '</span>' + (x.url ? '<br><span class="tag" style="white-space:normal;word-break:break-all">' + esc(x.url.slice(0, 80)) + '</span>' : '');
+    };
+    return '<h2 style="margin-top:22px">廣告連到哪一頁</h2><p class="sub">依每支廣告的到達網址自動對應。' +
+      (un.length ? '有 <b>' + un.length + '</b> 支未對應（花費 ' + money(sumAds(un).spend) + '），它們的數字不會算進任何頁面的漏斗；要算進去，把廣告網址改成 cico.tw 上的頁面網址（例如 https://cico.tw/gentle/）。' : '全部廣告都對應到頁面了。') +
+      '</p><div class="tbl">' + table(['廣告', '活動', '連到', '曝光', '連結點擊', '花費'], list.map(function (x) {
+        return [esc(x.name), esc(x.camp_name), where(x), n0(x.impressions), n0(x.clicks), money(x.spend)];
+      })) + '</div>';
   }
 
   // ---------- GA4 ----------
@@ -746,7 +838,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
       tile({ lab: 'GA4 平均工作階段時間', val: dur(t.avg_s * 1000), d: '<span class="tag">自家 ' + dur(D.cur.avg_ms) + '</span>', src: 'GA4' }, true) +
       '</div><div class="tbl" style="margin-top:14px">' +
       table(['來源 / 媒介（GA4）', '工作階段', '跳出率', '平均時間'], g.sources.map(function (x) { return [esc(x.sm), n0(x.sessions), p1(x.bounce * 100), dur(x.avg_s * 1000)]; })) + '</div>' +
-      '<p class="sub" style="margin-top:10px">GA4 篩選條件：到達網頁以 ' + (state.page === 'run-zh' ? '/run/' : state.page ? '/one/' : '/one/ 或 /run/') + ' 開頭。GA4 不套用上方的「流量來源」篩選。</p>';
+      '<p class="sub" style="margin-top:10px">GA4 篩選條件：到達網頁以 ' + gaPaths(D) + ' 開頭。GA4 不套用上方的「流量來源」篩選。</p>';
   }
 
   // ---------- 指標說明 ----------
@@ -758,7 +850,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     ['預約按鈕點擊', '客觀數據。所有「預約」按鈕被點的次數（首屏、價格、底部常駐列、門市卡片）。'],
     ['進入預約頁', '客觀數據。從介紹頁點進 LIFF 預約頁並成功開啟（同一人同一天只算一次）。'],
     ['完成預約', '客觀數據。在預約頁送出表單完成預約（同一筆只算一次）。'],
-    ['廣告曝光／連結點擊／花費', '客觀數據，來自 Meta 廣告管理員。連結點擊＝點了廣告連結，不含按讚、留言。'],
+    ['廣告曝光／連結點擊／花費', '客觀數據，來自 Meta 廣告管理員。連結點擊＝點了廣告連結，不含按讚、留言。選了頁面時，只算「到達網址是這一頁」的廣告；全部頁面時，算連到這條產品線任一頁的廣告。連到站外、短網址、多個頁面的廣告不算進任何頁面，另外列在「廣告連到哪一頁」。'],
     ['跳出率', '運算指標＝跳出的造訪 ÷ 造訪。越低越好；跟前期比的差值用「百分點」表示。'],
     ['平均停留時間', '運算指標。只算畫面在前景的時間（切到別的 App 不算），取有回報時間的造訪平均。'],
     ['預約點擊率', '運算指標＝有點預約按鈕的造訪 ÷ 造訪。代表頁面說服力。'],
@@ -767,8 +859,8 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     ['整體轉換率', '運算指標＝完成預約 ÷ 造訪。'],
     ['點閱率 CTR／每次點擊成本 CPC', '運算指標＝連結點擊 ÷ 曝光；花費 ÷ 連結點擊。'],
     ['到站率', '運算指標＝Meta 廣告帶來的造訪 ÷ 廣告連結點擊。偏低代表點了廣告但頁面沒載完就離開（太慢或誤觸）。'],
-    ['每筆預約成本', '運算指標＝廣告花費 ÷ 完成預約（所有來源的預約都算進分母，切成「Meta 廣告」流量會更準）。'],
-    ['在哪裡跳出', '「到達率」＝看過這一屏的造訪 ÷ 全部造訪。「在此離開」＝沒點預約就離開時，畫面中央是哪一屏。標「最大流失」的是到達率掉最多的那一屏。'],
+    ['每筆預約成本', '運算指標＝此範圍廣告花費 ÷ Meta 廣告帶來的完成預約（自然流量、LINE 來的預約不算）。'],
+    ['在哪裡跳出', '「到達率」＝看過這一屏的造訪 ÷ 全部造訪；區塊任何一部分捲進畫面上半部就算看過（' + REACH_FIX_DAY + ' 起）。「在此離開」＝沒點預約就離開時，畫面中央是哪一屏。標「最大流失」的是到達率掉最多的那一屏。區塊清單由頁面自動產生，改版後跑 tools/build.py 就會同步。'],
     ['為什麼和 GA4 不一樣', '自家收集是同網域送出，廣告攔截器通常不會擋；GA4 會被一部分瀏覽器擋掉，也有自己的工作階段規則，所以數字會有落差，看趨勢即可。']
   ];
   function renderDefs() { if ($('#defList').childNodes.length) return; $('#defList').innerHTML = DEFS.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd>' + d[1] + '</dd></div>'; }).join(''); }

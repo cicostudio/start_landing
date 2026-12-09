@@ -68,7 +68,7 @@ export default {
       // Claude 用的唯讀 MCP：網址裡帶 MCP_KEY 才能用（沒設 MCP_KEY 就關閉）
       const key = p.split('/')[2] || '';
       if (!env.MCP_KEY || !same(await hmac('mcp', key), await hmac('mcp', env.MCP_KEY))) return new Response('Not found', { status: 404 });
-      return handleMcp(req, env, { store, stats: (db, q) => db.stats(q), metaReport, ga4Report, linesInfo, LINES });
+      return handleMcp(req, env, { store, stats: (db, q) => db.stats(q), metaReport, ga4Report, linesInfo, LINES, sectionsManifest });
     }
     if (p.startsWith('/api/')) return json({ error: 'not found' }, 404);
     return env.ASSETS.fetch(req);
@@ -235,6 +235,12 @@ export class Analytics extends DurableObject {
     return r && Date.now() - r.t < maxAge ? JSON.parse(r.v) : null;
   }
   cacheSet(k, v) { this.sql.exec(`INSERT OR REPLACE INTO cache(k,t,v) VALUES(?,?,?)`, k, Date.now(), JSON.stringify(v)); }
+  cacheGetMany(keys, maxAge) {
+    const out = {};
+    for (const k of keys) { const v = this.cacheGet(k, maxAge); if (v) out[k] = v; }
+    return out;
+  }
+  cacheSetMany(obj) { for (const [k, v] of Object.entries(obj)) this.cacheSet(k, v); }
 
   dbAll(sql, ...args) { return this.sql.exec(sql, ...args).toArray(); }
   metaGet(k) {
@@ -375,27 +381,150 @@ async function metaReport(env, db, q) {
   const r = range(q);
   const acct = String(env[L.acct]).trim().replace(/^act_/, '');
   const v = env.META_API_VERSION || 'v21.0';
-  const key = `meta:${acct}:${r.from}:${r.to}`;
+  const key = `meta2:${acct}:${r.from}:${r.to}`;
   const hit = await db.cacheGet(key, 15 * 60e3);
   if (hit) return hit;
+  const tok = `access_token=${encodeURIComponent(env.META_ADS_TOKEN)}`;
   const base = `https://graph.facebook.com/${v}/act_${acct}/insights`;
-  const common = `fields=campaign_id,campaign_name,impressions,reach,inline_link_clicks,spend&access_token=${encodeURIComponent(env.META_ADS_TOKEN)}`;
-  const get = async (u) => {
+  const common = `fields=campaign_id,campaign_name,impressions,reach,inline_link_clicks,spend&${tok}`;
+  const adFields = `fields=ad_id,ad_name,campaign_id,campaign_name,impressions,reach,inline_link_clicks,spend&${tok}`;
+  const getJson = async (u) => {
     const res = await fetch(u);
     const j = await res.json();
     if (j.error) throw new Error('Meta：' + (j.error.message || res.status));
-    return j.data || [];
+    return j;
+  };
+  // 跟著 paging.next 讀完（最多 10 頁，避免帳號很大時拖太久）
+  const get = async (u) => {
+    let out = [], next = u;
+    for (let i = 0; next && i < 10; i++) {
+      const j = await getJson(next);
+      out = out.concat(j.data || []);
+      next = j.paging && j.paging.next;
+    }
+    return out;
   };
   const tr = (a, b) => encodeURIComponent(JSON.stringify({ since: a, until: b }));
-  const [camps, daily, prev] = await Promise.all([
+  const [camps, daily, prev, ads, adsPrev] = await Promise.all([
     get(`${base}?level=campaign&time_range=${tr(r.from, r.to)}&limit=200&${common}`),
     get(`${base}?level=campaign&time_range=${tr(r.from, r.to)}&time_increment=1&limit=500&${common}`),
     get(`${base}?level=campaign&time_range=${tr(r.pfrom, r.pto)}&limit=200&${common}`),
+    get(`${base}?level=ad&time_range=${tr(r.from, r.to)}&limit=500&${adFields}`),
+    get(`${base}?level=ad&time_range=${tr(r.pfrom, r.pto)}&limit=500&${adFields}`),
   ]);
   const num = (x) => Number(x || 0);
   const pick = (d) => ({ id: d.campaign_id, name: d.campaign_name, day: d.date_start, impressions: num(d.impressions), reach: num(d.reach), clicks: num(d.inline_link_clicks), spend: num(d.spend) });
-  const out = { configured: true, campaigns: camps.map(pick), daily: daily.map(pick), prev: prev.map(pick) };
+  // 每支廣告連到哪個網址 → 哪一頁（同一支廣告的網址會快取一天，廣告改網址隔天生效）
+  const ids = [...new Set(ads.concat(adsPrev).map((d) => d.ad_id))];
+  const dest = await adDestinations(ids, v, tok, db);
+  const pickAd = (d) => {
+    const x = dest[d.ad_id] || { urls: [] };
+    return {
+      id: d.ad_id, name: d.ad_name, camp: d.campaign_id, camp_name: d.campaign_name,
+      page: x.page || '', url: x.urls[0] || '', urls: x.urls.length, err: x.err || undefined,
+      impressions: num(d.impressions), reach: num(d.reach), clicks: num(d.inline_link_clicks), spend: num(d.spend),
+    };
+  };
+  const out = {
+    configured: true, campaigns: camps.map(pick), daily: daily.map(pick), prev: prev.map(pick),
+    ads: ads.map(pickAd), ads_prev: adsPrev.map(pickAd), pages: PAGES,
+  };
   await db.cacheSet(key, out);
+  return out;
+}
+
+// 後台「在哪裡跳出？」的區塊清單（tools/sections.py 從頁面產生的靜態檔）
+async function sectionsManifest(env) {
+  try {
+    const res = await env.ASSETS.fetch(new Request('https://cico.tw/admin/sections.json'));
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
+}
+
+// 從廣告素材裡找出所有可能的到達網址（單圖、影片、輪播、動態素材、範本）
+function creativeUrls(c) {
+  const out = [];
+  const add = (u) => { if (typeof u === 'string' && /^https?:/i.test(u)) out.push(u); };
+  if (!c) return out;
+  add(c.link_url); add(c.template_url); add(c.object_url);
+  const s = c.object_story_spec || {};
+  const ld = s.link_data || {}, vd = s.video_data || {}, td = s.template_data || {};
+  add(ld.link); add(ld.call_to_action && ld.call_to_action.value && ld.call_to_action.value.link);
+  (ld.child_attachments || []).forEach((a) => { add(a.link); add(a.call_to_action && a.call_to_action.value && a.call_to_action.value.link); });
+  add(vd.call_to_action && vd.call_to_action.value && vd.call_to_action.value.link);
+  add(td.link); add(td.call_to_action && td.call_to_action.value && td.call_to_action.value.link);
+  const af = c.asset_feed_spec || {};
+  (af.link_urls || []).forEach((l) => add(l.website_url));
+  return [...new Set(out)];
+}
+
+// 貼文附件的網址可能包在 l.facebook.com/l.php?u=… 裡
+function unwrapFbUrl(u) {
+  try { const x = new URL(u); if (/(^|\.)facebook\.com$/.test(x.hostname) && x.searchParams.get('u')) return x.searchParams.get('u'); } catch (e) { /* 照原樣 */ }
+  return u;
+}
+
+// 網址 → page_id：只認 cico.tw 上已登記的頁面路徑（PAGES）。轉址前的舊路徑也照 REDIRECTS 換算。
+export function pageOfUrl(u) {
+  let x;
+  try { x = new URL(u); } catch (e) { return ''; }
+  if (!/(^|\.)cico\.tw$/i.test(x.hostname)) return '';
+  let path = x.pathname.endsWith('/') ? x.pathname : x.pathname + '/';
+  if (REDIRECTS[path]) path = REDIRECTS[path];
+  let best = '', len = 0;
+  for (const [id, p] of Object.entries(PAGES)) if (path.startsWith(p) && p.length > len) { best = id; len = p.length; }
+  return best;
+}
+
+async function adDestinations(ids, v, tok, db) {
+  const out = {};
+  const hit = ids.length ? await db.cacheGetMany(ids.map((id) => 'adurl:' + id), 24 * 3600e3) : {};
+  const need = [];
+  for (const id of ids) { const c = hit['adurl:' + id]; if (c) out[id] = c; else need.push(id); }
+  const fresh = {};
+  const fields = 'creative{link_url,template_url,object_url,object_story_spec,asset_feed_spec,effective_object_story_id}';
+  for (let i = 0; i < need.length; i += 50) {
+    const chunk = need.slice(i, i + 50);
+    let j = {};
+    try {
+      const res = await fetch(`https://graph.facebook.com/${v}/?ids=${chunk.join(',')}&fields=${encodeURIComponent(fields)}&${tok}`);
+      j = await res.json();
+    } catch (e) { j = { error: { message: String(e.message || e) } }; }
+    // 用既有貼文建立的廣告，素材裡沒有網址，改讀那則貼文的按鈕／附件連結（權杖沒有粉專權限時會讀不到，就留空）
+    const posts = {};
+    const postIds = chunk.map((id) => j[id] && j[id].creative && !creativeUrls(j[id].creative).length && j[id].creative.effective_object_story_id).filter(Boolean);
+    for (let k = 0; k < postIds.length; k += 50) {
+      try {
+        const res = await fetch(`https://graph.facebook.com/${v}/?ids=${postIds.slice(k, k + 50).join(',')}&fields=${encodeURIComponent('call_to_action,attachments{unshimmed_url,url,subattachments{unshimmed_url,url}}')}&${tok}`);
+        const pj = await res.json();
+        if (!pj.error) Object.assign(posts, pj);
+      } catch (e) { /* 讀不到就算了 */ }
+    }
+    const postUrls = (pid) => {
+      const p = posts[pid]; if (!p) return [];
+      const u = [];
+      const cta = p.call_to_action && p.call_to_action.value && p.call_to_action.value.link;
+      if (cta) u.push(cta);
+      ((p.attachments && p.attachments.data) || []).forEach((a) => {
+        u.push(a.unshimmed_url || a.url);
+        ((a.subattachments && a.subattachments.data) || []).forEach((sa) => u.push(sa.unshimmed_url || sa.url));
+      });
+      return [...new Set(u.filter((x) => typeof x === 'string' && /^https?:/i.test(x)).map(unwrapFbUrl))];
+    };
+    for (const id of chunk) {
+      const ad = j[id];
+      if (!ad) { out[id] = { urls: [], err: j.error ? j.error.message : '讀不到廣告素材' }; continue; }
+      let urls = creativeUrls(ad.creative);
+      if (!urls.length && ad.creative && ad.creative.effective_object_story_id) urls = postUrls(ad.creative.effective_object_story_id);
+      const pages = [...new Set(urls.map(pageOfUrl))];
+      // 一支廣告只連到一頁才算得出歸屬；連到多頁或站外的，放「未對應頁面」
+      const page = pages.length === 1 ? pages[0] : '';
+      const x = { urls, page, ...(urls.length ? {} : { err: '素材裡找不到網址（可能是用既有貼文建立的廣告）' }) };
+      out[id] = x;
+      if (urls.length) fresh['adurl:' + id] = x;
+    }
+  }
+  if (Object.keys(fresh).length) await db.cacheSetMany(fresh);
   return out;
 }
 

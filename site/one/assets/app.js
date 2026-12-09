@@ -186,7 +186,9 @@
           track('section_view', { section: n, section_index: secs.indexOf(e.target) + 1 });
         }
       });
-    }, { threshold: 0.4 });
+    // 區塊任何一部分進到畫面上半部就算「看到」。舊版用 threshold 0.4（區塊 40% 在畫面內），
+    // 比畫面高 2.5 倍以上的長區塊（案例、FAQ、方案）永遠到不了，到達率會被低估成 0。
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
     secs.forEach(function (s) { io.observe(s); });
   }
 

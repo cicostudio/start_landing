@@ -1,0 +1,477 @@
+{
+ "central-zh": {
+  "path": "/central/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "痠痛是一個點，問題是一條線。球場衝鋒、痠痛難免。你值得更有效的身體恢復。工作再忙、也要休息。你值得更長效的身體放鬆。喜歡運動，卻常受傷？你值得更高效的身體狀態。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "華山大草皮旁，下班散步就到。"
+   },
+   {
+    "k": "gain",
+    "label": "好處",
+    "title": "不只是當下舒服，而是身體真的變好用。"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是方法沒用，只是那遠遠不夠用。"
+   },
+   {
+    "k": "what",
+    "label": "結構調整說明",
+    "title": "what"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把一直痛的原因找出來。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "cert-zh": {
+  "path": "/certification/",
+  "sections": [
+   {
+    "k": "view-home",
+    "label": "五大認證課找到你的起點"
+   },
+   {
+    "k": "view-yuanli",
+    "label": "結構原力"
+   },
+   {
+    "k": "view-anmo",
+    "label": "結構按摩"
+   },
+   {
+    "k": "view-shunshi",
+    "label": "順勢訓練"
+   },
+   {
+    "k": "view-xunlian",
+    "label": "結構訓練"
+   },
+   {
+    "k": "view-shoufa",
+    "label": "結構手法"
+   },
+   {
+    "k": "price",
+    "label": "方案區（任一課程）"
+   }
+  ]
+ },
+ "gentle-zh": {
+  "path": "/gentle/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "不用咬牙忍痛，身體也能慢慢鬆開。"
+   },
+   {
+    "k": "gain",
+    "label": "好處",
+    "title": "不用忍痛，也感覺得到身體在改變。"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是你太怕痛，是身體在保護自己。"
+   },
+   {
+    "k": "what",
+    "label": "結構調整說明",
+    "title": "what"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把一直痛的原因找出來。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "下班散步過來，找回順暢感受。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "你的疑問，我們解答。"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "one-on-one-zh": {
+  "path": "/one/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "痛會回來，是因為原因還在。"
+   },
+   {
+    "k": "pain_wall",
+    "label": "痛點牆",
+    "title": "按摩完舒服一天，過兩天又緊回來。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "tight_tangled",
+    "label": "緊與卡",
+    "title": "你的不舒服，多半是這兩種。"
+   },
+   {
+    "k": "process",
+    "label": "體驗流程",
+    "title": "先讓結構回到位，再練到它留得住。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，只專注在你身上。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "兩間都在捷運旁。"
+   },
+   {
+    "k": "cross_sell",
+    "label": "其他課程",
+    "title": "cross_sell"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "rejoin-zh": {
+  "path": "/rejoin/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "好久不見。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "首次體驗價，再一次。"
+   },
+   {
+    "k": "what",
+    "label": "這次回來"
+   },
+   {
+    "k": "how",
+    "label": "預約步驟",
+    "title": "三步完成預約"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "不只在板橋，還有台北店"
+   },
+   {
+    "k": "rules",
+    "label": "活動說明"
+   }
+  ]
+ },
+ "run-zh": {
+  "path": "/run/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "15K 就掉速？先找出卡住你的結構。"
+   },
+   {
+    "k": "pain_wall",
+    "label": "痛點牆",
+    "title": "備賽課表一增量，身體就先喊投降。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "鐵人國手、市民跑者都在凝聚找回順暢。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "tight_tangled",
+    "label": "緊與卡",
+    "title": "你的不舒服，多半是這兩種。"
+   },
+   {
+    "k": "process",
+    "label": "體驗流程",
+    "title": "先讓結構回到位，再練到它留得住。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時完整評估，陪你張開結構之眼。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "捷運站外步行可達，開車、騎車也方便。"
+   },
+   {
+    "k": "cross_sell",
+    "label": "其他課程",
+    "title": "cross_sell"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "three-zh": {
+  "path": "/three/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "pain",
+    "label": "痛點",
+    "title": "這些狀況，你是不是很熟悉？"
+   },
+   {
+    "k": "method",
+    "label": "方法",
+    "title": "不是哪裡痛處理哪裡，而是找出那條線。"
+   },
+   {
+    "k": "process",
+    "label": "體驗流程",
+    "title": "120 分鐘，從找到源頭到帶走方法。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "他們的那條線，在哪裡？"
+   },
+   {
+    "k": "team",
+    "label": "團隊",
+    "title": "不是按摩師，是受過系統認證的結構訓練師。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "來之前，準備這三件事就好。"
+   },
+   {
+    "k": "fit",
+    "label": "適合誰",
+    "title": "預約前，先確認一下。"
+   },
+   {
+    "k": "after",
+    "label": "體驗之後",
+    "title": "體驗完，要不要繼續由你決定。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把一直痛的原因找出來。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "預約前，最常被問的問題。"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "痠痛是一個點，問題是一條線。"
+   }
+  ]
+ },
+ "run-direct-zh": {
+  "path": "/two/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "休息、按摩、拉筋都試過了，還是一跑就痛？"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是方法沒用，只是那遠遠不夠用。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把一直痛的原因找出來。"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "捷運站外步行可達，開車、騎車也方便。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "yuanli-zh": {
+  "path": "/yuanli/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "結構原力認證課喚醒天生力量，先從認識自己開始。"
+   },
+   {
+    "k": "offer",
+    "label": "超早鳥方案",
+    "title": "一年一次的最低價，只開到 12/13 23:59。"
+   },
+   {
+    "k": "fit",
+    "label": "適合誰",
+    "title": "這堂課，寫給這樣的你"
+   },
+   {
+    "k": "outcome",
+    "label": "三階成果",
+    "title": "三階完成後，你擁有的是一套不依賴他人的能力"
+   },
+   {
+    "k": "levels",
+    "label": "L1–L3 介紹",
+    "title": "同一套系統，一階比一階更深"
+   },
+   {
+    "k": "lv1",
+    "label": "Level 1 卡片",
+    "sub": true
+   },
+   {
+    "k": "lv2",
+    "label": "Level 2 卡片",
+    "sub": true
+   },
+   {
+    "k": "lv3",
+    "label": "Level 3 卡片",
+    "sub": true
+   },
+   {
+    "k": "group",
+    "label": "團報與報名流程",
+    "title": "找同事、朋友一起來，每個人都更划算"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "台北旗艦店"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "先讀懂自己，再讓身體回到秩序。"
+   }
+  ]
+ }
+}

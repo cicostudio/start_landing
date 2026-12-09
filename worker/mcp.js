@@ -8,15 +8,11 @@
  *   get_marketing_report 指定產品線＋期間的漏斗、跳出位置、來源、裝置、互動，含前期比較與換算指標
  *   get_ad_campaigns     Meta 廣告活動明細與每日數字
  */
+import { adsForPage } from './ads.js';
+
 const PROTOCOL = '2025-06-18';
 const SUPPORTED = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
-const SECTIONS = { hero: '首屏', pain_wall: '痛點牆', testimonials: '選手證言', cases: '真實案例', tight_tangled: '緊與卡', process: '體驗流程', price: '價格', stores: '門市', cross_sell: '其他課程', faq: '常見問題', closing: '結尾', compare: '方法對照' };
-const ORDER = {
-  'one-on-one-zh': ['hero', 'pain_wall', 'cases', 'tight_tangled', 'process', 'price', 'testimonials', 'stores', 'cross_sell', 'faq', 'closing'],
-  'run-zh': ['hero', 'pain_wall', 'testimonials', 'cases', 'tight_tangled', 'process', 'price', 'stores', 'cross_sell', 'faq', 'closing'],
-  'run-direct-zh': ['hero', 'compare', 'cases', 'testimonials', 'price', 'stores', 'faq', 'closing'],
-};
 const CH = { meta_paid: 'Meta 廣告', meta_organic: 'FB／IG 自然', line: 'LINE', google: 'Google 自然', google_paid: 'Google 廣告', direct: '直接輸入', other: '其他網站' };
 const CTA = { hero: '首屏按鈕', price: '價格區按鈕', sticky: '底部常駐列', 'store-taipei': '台北店卡片', 'store-banqiao': '板橋店卡片', cases: '案例下方按鈕' };
 
@@ -73,7 +69,7 @@ function adCalc(t) {
 }
 
 export async function handleMcp(req, env, deps) {
-  const { store, stats, metaReport, ga4Report, linesInfo, LINES } = deps;
+  const { store, stats, metaReport, ga4Report, linesInfo, LINES, sectionsManifest } = deps;
   if (req.method === 'GET') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
   if (req.method === 'DELETE') return new Response(null, { status: 204 });
   if (req.method !== 'POST') return new Response(null, { status: 405 });
@@ -161,8 +157,11 @@ export async function handleMcp(req, env, deps) {
       const g = await ga4Report(env, db, q).catch((e) => ({ error: String(e.message || e) }));
       const L = LINES[q.line];
       const c = D.cur, p = D.prev;
-      const ad = m.configured && !m.error ? adSum(m.campaigns) : null, adp = ad ? adSum(m.prev) : null;
+      // 廣告只算「連到這一頁（或這條產品線的頁面）」的廣告，對應方式見 worker/ads.js
+      const att = m.configured && !m.error && m.ads ? adsForPage(m, L.pages, q.page, '') : null;
+      const ad = att ? att.cur : null, adp = att ? att.prev : null;
       const mps = (D.channels.find((x) => x.ch === 'meta_paid') || {}).sessions || 0;
+      const metaBooked = (D.cbook.find((x) => x.ch === 'meta_paid' && x.kind === 'booked') || {}).n || 0;
       const site = (x) => ({
         sessions: x.sessions, unique_visitors: x.visitors, bounced_sessions: x.bounced, engaged_sessions: x.engaged,
         sessions_clicked_booking: x.bsessions, booking_button_clicks: x.bclicks, opened_booking_page: x.liff, completed_bookings: x.booked,
@@ -172,10 +171,14 @@ export async function handleMcp(req, env, deps) {
       });
       const reach = {}; D.reach.forEach((x) => { reach[x.sec] = x.n; });
       const exitsBy = {}; let exitTotal = 0; D.exits.forEach((x) => { exitsBy[x.sec] = (exitsBy[x.sec] || 0) + x.n; exitTotal += x.n; });
-      const base = ORDER[q.page] || ORDER[L.pages[0]] || D.order;
+      const man = (await sectionsManifest(env)) || {};
+      const onePage = q.page || (L.pages.length === 1 ? L.pages[0] : '');
+      const list = onePage && man[onePage] ? man[onePage].sections : [];
+      const label = {}; list.forEach((x) => { label[x.k] = x.label; });
+      const base = list.length ? list.map((x) => x.k) : D.order;
       const secOrder = base.concat(Object.keys(reach).filter((k) => !base.includes(k)));
       const sections = secOrder.map((k) => ({
-        section: SECTIONS[k] || k, key: k, reached_sessions: k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0,
+        section: label[k] || k, key: k, reached_sessions: k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0,
         reach_pct: rate(k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0, c.sessions),
         exits_without_booking: exitsBy[k] || 0, share_of_exits_pct: rate(exitsBy[k] || 0, exitTotal),
       }));
@@ -189,21 +192,24 @@ export async function handleMcp(req, env, deps) {
         ...(D.today_excluded ? { note_today: '這次要求的結束日含今天，但沒有設 include_today，所以已截止到昨天。要看今天的即時數字請設 include_today=true。' } : {}),
         ...(D.backfill_pending ? { backfill_note: `較早的日期還在分批整理（約剩 ${D.backfill_pending} 天），這段期間的數字可能暫時偏少，稍後再查一次即可。` } : {}),
         first_party_data_since: D.first_day,
-        meta_ads: ad ? { totals: { ...ad, ...adCalc(ad) }, previous: { ...adp, ...adCalc(adp) },
-          landing_rate_pct: rate(mps, ad.clicks), meta_paid_sessions: mps,
-          cost_per_booking_twd: per(ad.spend, c.booked), cost_per_booking_page_open_twd: per(ad.spend, c.liff) }
+        meta_ads: ad ? { scope: q.page ? '連到這一頁的廣告' : '連到這條產品線頁面的廣告', ads_counted: ad.n,
+          totals: { ...ad, ...adCalc(ad) }, previous: { ...adp, ...adCalc(adp) },
+          landing_rate_pct: rate(mps, ad.clicks), meta_paid_sessions: mps, meta_paid_bookings: metaBooked,
+          cost_per_booking_twd: per(ad.spend, metaBooked),
+          unmatched_ads: { ...att.unmatched, note: '連到站外、短網址、多個頁面或讀不到網址的廣告，不算進任何頁面' } }
           : (m.error ? { error: m.error } : '尚未串接這條產品線的廣告帳號'),
       };
       if (L.pages.length) {
         Object.assign(out, {
           site: site(c), site_previous: site(p),
           funnel: [
-            ...(ad ? [{ step: '廣告曝光', value: ad.impressions }, { step: '廣告連結點擊', value: ad.clicks }] : []),
+            ...(ad ? [{ step: '廣告曝光（此頁的廣告）', value: ad.impressions }, { step: '廣告連結點擊', value: ad.clicks }, { step: 'Meta 廣告帶來的造訪', value: mps, note: '到站率＝此值 ÷ 廣告連結點擊；以下各步若沒篩選 channel=meta_paid，是全部來源' }] : []),
             { step: '造訪', value: c.sessions }, { step: '有互動（未跳出）', value: c.engaged }, { step: '點了預約按鈕', value: c.bsessions },
             { step: '進入預約頁', value: c.liff }, { step: '完成預約', value: c.booked },
           ],
           sections_in_page_order: sections,
-          ...(!q.page && L.pages.length > 1 ? { sections_note: '多個頁面合併計算，區塊順序以第一個頁面為準；兩個版本順序不同，要精準判斷請指定 page。' } : {}),
+          ...(!onePage ? { sections_note: '多個頁面合併計算，每頁的區塊不同，請指定 page 才看得準。' } : {}),
+          sections_tracking_note: '2026-12-09 起改成「區塊進到畫面上半部就算到達」；之前用「區塊 40% 在畫面內」，比畫面長很多的區塊會被低估。',
           channels: D.channels.map((x) => ({ channel: CH[x.ch] || x.ch, sessions: x.sessions, bounce_rate_pct: rate(x.bounced, x.sessions), booking_click_rate_pct: rate(x.bsessions, x.sessions), opened_booking_page: (book[x.ch] || {}).liff || 0, completed_bookings: (book[x.ch] || {}).booked || 0 })),
           top_sources: D.sources.slice(0, 10).map((x) => ({ source: x.src, medium: x.med, campaign: x.camp || null, sessions: x.sessions, bounce_rate_pct: rate(x.bounced, x.sessions), booking_click_rate_pct: rate(x.bsessions, x.sessions) })),
           devices: D.devices.map((x) => ({ device: x.dev, sessions: x.sessions, bounce_rate_pct: rate(x.bounced, x.sessions), booking_click_rate_pct: rate(x.bsessions, x.sessions), avg_engaged_seconds: x.avg_ms ? Math.round(x.avg_ms / 1000) : null })),

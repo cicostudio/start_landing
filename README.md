@@ -33,7 +33,7 @@ tools/build.py         ← template + content → site/index.html
 | booking_click（cta_location: hero / price / sticky） | 點預約按鈕 | Lead | BookingClick |
 | line_click | 點 LINE 客服 | Contact | LineClick |
 | store_map_click（store） | 點門市地圖 | FindLocation | — |
-| section_view（section, section_index） | 每一屏第一次出現 40% | — | — |
+| section_view（section, section_index） | 每一屏第一次捲進畫面上半部（2026-12-09 前是「40% 在畫面內」，長區塊會漏算） | — | — |
 | scroll_depth（percent: 25/50/75/90） | 捲動深度 | — | — |
 | case_view（case_id） | 手動切換案例 | — | — |
 | faq_open（question） | 展開常見問題 | — | — |
@@ -54,6 +54,14 @@ LIFF 端可讀取這些參數，於預約完成時回傳 Conversions API。
   - 祕密 `ADMIN_PASSWORD`（必填，後台密碼；更換後所有人需重新登入）
   - 選用：祕密 `META_ADS_TOKEN` ＋ 各產品線廣告帳號變數 `META_AD_ACCOUNT_ID`（一對一）、`META_AD_ACCOUNT_GROUP`（團班課）、`META_AD_ACCOUNT_CERT`（認證課／工作坊／講座）
   - 產品線與頁面的對應寫在 `worker/index.js` 的 `LINES`；新增頁面時把 page_id 加進對應產品線
+- 廣告怎麼歸到頁面：後台讀每支廣告的到達網址，網址是 cico.tw 上已登記的頁面（`PAGES`）就算給那一頁；
+  連到站外、短網址、同時連多頁或讀不到網址的廣告列在「廣告連到哪一頁」的「未對應」，不進任何頁面的漏斗。
+  要讓廣告算進某一頁，廣告網址直接用那一頁（例如 `https://cico.tw/gentle/?v=…`）。
+- 「在哪裡跳出？」的區塊順序與名稱：`site/admin/sections.json`，由 `tools/sections.py` 從頁面產生
+  （`tools/build.py` 結束時自動跑）。手寫的頁面（/yuanli/、/rejoin/）改完要自己跑一次 `python3 tools/sections.py`；
+  `python3 tools/sections.py --check` 會檢查清單有沒有跟頁面同步、每一頁有沒有區塊。
+  每個區塊用 `<section data-section="代號">`，想指定後台顯示的名稱就加 `data-label="名稱"`；
+  同一頁的代號不要重複，改版時盡量沿用舊代號，前後期才比得起來。
   - 選用：祕密 `GA_SA_KEY`（服務帳戶 JSON）＋ 變數 `GA4_PROPERTY_ID`（GA4 對照）
 - 本機測試：`.dev.vars` 放 `ADMIN_PASSWORD="..."`，執行 `npx wrangler dev`。
 
