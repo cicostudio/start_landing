@@ -69,7 +69,7 @@
   function engaged() { return acc + (shown ? Date.now() - shown : 0); }
   function currentSection() {
     var el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
-    var sec = el && el.closest && el.closest('section[data-section]');
+    var sec = el && el.closest && el.closest('section[data-section],[data-block]');
     return sec ? sec.getAttribute('data-section') : null;
   }
   function scrollPct() { var h = document.documentElement; return Math.min(100, Math.round((h.scrollTop + innerHeight) / h.scrollHeight * 100)); }
@@ -129,7 +129,7 @@
     if (opts.line && window._lt && S.lineTag) _lt('send', 'cv', { type: opts.line }, [S.lineTag]);
     try { var kk = KEYOF[name]; push({ n: name, k: kk ? params[kk] : (params.link_url || null) }, name === 'booking_click'); } catch (e) {}
     if (INTERACT[name]) engagedVisit('interaction');
-    if (name === 'section_view' && params.section === 'price') once('vp', function () {
+    if (name === 'section_view' && /^(price|signup|[a-z]+-price)$/.test(params.section || '')) once('vp', function () {
       metaCustom('ViewPrice');
       if (window.NJ_DEBUG) console.log('[track] ViewPrice');
     });

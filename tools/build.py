@@ -358,8 +358,26 @@ def build_all():
     open(os.path.join(ROOT, 'site', 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 
 
+def stamp_handwritten():
+    """手寫頁（/yuanli/、/rejoin/、/certification/…）引用的共用 JS 也加上 ?v=，
+    否則 /one/assets/* 有一年的瀏覽器快取，追蹤碼改了也不會生效。"""
+    def sub(m):
+        f = os.path.join(ROOT, 'site', m.group(2).lstrip('/'))
+        h = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
+        return f'{m.group(1)}{m.group(2)}?v={h}"'
+    for d in sorted(os.listdir(os.path.join(ROOT, 'site'))):
+        f = os.path.join(ROOT, 'site', d, 'index.html')
+        if not os.path.isfile(f):
+            continue
+        t = open(f, encoding='utf-8').read()
+        n = re.sub(r'(src=")(/one/assets/(?:track|app)\.js)(?:\?v=[0-9a-f]+)?"', sub, t)
+        if n != t:
+            open(f, 'w', encoding='utf-8').write(n)
+
+
 if __name__ == '__main__':
     build_all()
+    stamp_handwritten()
     # 後台「在哪裡跳出？」的區塊清單跟著頁面一起更新
     import subprocess, sys
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sections.py')], check=True)

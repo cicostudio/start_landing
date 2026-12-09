@@ -58,32 +58,387 @@
   "path": "/certification/",
   "sections": [
    {
-    "k": "view-home",
-    "label": "五大認證課找到你的起點"
+    "k": "hero",
+    "label": "首屏"
+   },
+   {
+    "k": "finder",
+    "label": "30 秒選課"
+   },
+   {
+    "k": "map",
+    "label": "選課地圖"
+   },
+   {
+    "k": "founder",
+    "label": "創辦人的話"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
+   },
+   {
+    "k": "venue",
+    "label": "上課地點"
+   },
+   {
+    "k": "signup",
+    "label": "報名方式（方案）"
    },
    {
     "k": "view-yuanli",
-    "label": "結構原力"
+    "label": "▸ 結構原力 分頁",
+    "view": true
+   },
+   {
+    "k": "yuanli-hero",
+    "label": "首屏",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-who",
+    "label": "為誰而開",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-take",
+    "label": "帶走三件事",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-story",
+    "label": "課程故事",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-levels",
+    "label": "三個等級",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-path",
+    "label": "認證進程",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-group",
+    "label": "揪團報名",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-where",
+    "label": "上課地點",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-faq",
+    "label": "常見問題",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-compare",
+    "label": "課程比較",
+    "sub": true,
+    "base": "view-yuanli"
    },
    {
     "k": "view-anmo",
-    "label": "結構按摩"
+    "label": "▸ 結構按摩 分頁",
+    "view": true
+   },
+   {
+    "k": "anmo-hero",
+    "label": "首屏",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-who",
+    "label": "為誰而開",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-take",
+    "label": "帶走三件事",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-story",
+    "label": "課程故事",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-levels",
+    "label": "三個等級",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-path",
+    "label": "認證進程",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-group",
+    "label": "揪團報名",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-where",
+    "label": "上課地點",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-faq",
+    "label": "常見問題",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-compare",
+    "label": "課程比較",
+    "sub": true,
+    "base": "view-anmo"
    },
    {
     "k": "view-shunshi",
-    "label": "順勢訓練"
+    "label": "▸ 順勢訓練 分頁",
+    "view": true
+   },
+   {
+    "k": "shunshi-hero",
+    "label": "首屏",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-who",
+    "label": "為誰而開",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-take",
+    "label": "帶走三件事",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-story",
+    "label": "課程故事",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-levels",
+    "label": "三個等級",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-path",
+    "label": "認證進程",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-group",
+    "label": "揪團報名",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-where",
+    "label": "上課地點",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-faq",
+    "label": "常見問題",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-compare",
+    "label": "課程比較",
+    "sub": true,
+    "base": "view-shunshi"
    },
    {
     "k": "view-xunlian",
-    "label": "結構訓練"
+    "label": "▸ 結構訓練 分頁",
+    "view": true
+   },
+   {
+    "k": "xunlian-hero",
+    "label": "首屏",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-who",
+    "label": "為誰而開",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-take",
+    "label": "帶走三件事",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-story",
+    "label": "課程故事",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-levels",
+    "label": "三個等級",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-path",
+    "label": "認證進程",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-group",
+    "label": "揪團報名",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-where",
+    "label": "上課地點",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-faq",
+    "label": "常見問題",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-compare",
+    "label": "課程比較",
+    "sub": true,
+    "base": "view-xunlian"
    },
    {
     "k": "view-shoufa",
-    "label": "結構手法"
+    "label": "▸ 結構手法 分頁",
+    "view": true
    },
    {
-    "k": "price",
-    "label": "方案區（任一課程）"
+    "k": "shoufa-hero",
+    "label": "首屏",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-who",
+    "label": "為誰而開",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-take",
+    "label": "帶走三件事",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-story",
+    "label": "課程故事",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-levels",
+    "label": "三個等級",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-path",
+    "label": "認證進程",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-group",
+    "label": "揪團報名",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-where",
+    "label": "上課地點",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-faq",
+    "label": "常見問題",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-compare",
+    "label": "課程比較",
+    "sub": true,
+    "base": "view-shoufa"
    }
   ]
  },

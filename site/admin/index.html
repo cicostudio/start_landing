@@ -111,6 +111,11 @@ main{padding:20px 0 64px}
 .fgroup{font-size:12px;font-weight:700;color:var(--gold);margin:14px 0 6px;letter-spacing:.04em}
 .fgroup:first-child{margin-top:0}
 .rrow.sub .nm{padding-left:12px;font-size:12px;color:var(--ink2)}
+.rrow.vrow{cursor:pointer;background:var(--soft)}
+.rrow.vrow .rtrack{background:#fff}
+.rrow.vrow .nm::before{content:"";}
+.rrow.vrow.open .nm{color:var(--brand,#3D6A56)}
+.rrow[hidden]{display:none}
 .rrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rrow.worst .nm::after{content:"最大流失";margin-left:6px;font-size:10.5px;color:var(--down);background:#F6E7E2;border-radius:5px;padding:1px 5px;font-weight:700}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:10px}
@@ -602,15 +607,32 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     (D.order || []).concat(Object.keys(reach)).forEach(function (k) { if (k && !known[k] && reach[k]) { known[k] = 1; list.push({ k: k, label: k + '（已移除）', old: true }); } });
     if (!list.length) { el.innerHTML = '<div class="empty">這一頁還沒有區塊清單，請跑 tools/sections.py。</div>'; return; }
     reach.hero = Math.max(reach.hero || 0, S);
-    var worst = null, worstDrop = 0, prevR = null;
-    list.forEach(function (x) { if (x.sub || x.old) return; var r = reach[x.k] || 0; if (prevR != null && prevR - r > worstDrop) { worstDrop = prevR - r; worst = x.k; } prevR = r; });
+    // 分頁式頁面（/certification/）：分頁裡的區塊以「打開這個分頁的人」為分母（x.base）
+    var denom = function (x) { return x.base ? (reach[x.base] || 0) : S; };
+    // 每一組（首頁、各分頁）各自找掉最多的那一屏
+    var worst = {}, groups = {};
+    list.forEach(function (x) { if (x.old || x.view || (x.sub && !x.base)) return; (groups[x.base || ''] = groups[x.base || ''] || []).push(x); });
+    Object.keys(groups).forEach(function (g) {
+      var prevR = null, best = 0;
+      groups[g].forEach(function (x) { var d = denom(x), r = d ? (reach[x.k] || 0) / d : 0; if (prevR != null && prevR - r > best) { best = prevR - r; worst[g] = x.k; } prevR = r; });
+    });
     var hint = D.range.from < REACH_FIX_DAY ? '<div class="note" style="margin:0 0 8px">' + REACH_FIX_DAY + ' 前的資料，「看到」的判斷比較嚴（區塊要有 40% 在畫面內），比畫面長的區塊（案例、FAQ、方案）會被低估。看 ' + REACH_FIX_DAY + ' 之後的期間最準。</div>' : '';
-    el.innerHTML = hint + list.map(function (x) {
-      var r = reach[x.k] || 0, pr = Math.min(100, r / S * 100), ex = exits[x.k] || 0;
-      return '<div class="rrow' + (x.k === worst && worstDrop > 0 ? ' worst' : '') + (x.sub ? ' sub' : '') + '"><div class="nm" title="' + esc(x.title || x.label) + '">' + esc(x.label) + '</div>' +
-        '<div class="rtrack" title="' + esc(x.label) + '：' + n0(r) + ' 人看到"><i style="width:' + pr + '%"></i><em class="num">' + p1(pr) + '</em></div>' +
+    var hasViews = list.some(function (x) { return x.view; });
+    el.innerHTML = hint + (hasViews ? '<div class="note" style="margin:0 0 8px">這一頁有分頁。「▸ 分頁」那一行是打開該分頁的人占全部造訪的比例；點開後，分頁裡每一屏的到達率以「打開這個分頁的人」為分母。</div>' : '') + list.map(function (x) {
+      var d = denom(x), r = reach[x.k] || 0, pr = d ? Math.min(100, r / d * 100) : 0, ex = exits[x.k] || 0;
+      var g = x.base || (x.view ? x.k : '');
+      var isWorst = worst[x.base || ''] === x.k;
+      return '<div class="rrow' + (isWorst ? ' worst' : '') + (x.sub ? ' sub' : '') + (x.view ? ' vrow' : '') + (x.base ? ' gsub' : '') + '"' + (g ? ' data-g="' + esc(g) + '"' : '') + (x.base ? ' hidden' : '') + '><div class="nm" title="' + esc(x.title || x.label) + '">' + esc(x.label) + '</div>' +
+        '<div class="rtrack" title="' + esc(x.label) + '：' + n0(r) + ' 人看到' + (x.base ? '（打開這個分頁的 ' + n0(d) + ' 人中）' : '') + '"><i style="width:' + pr + '%"></i><em class="num">' + p1(pr) + '</em></div>' +
         '<div class="ex num">' + (ex ? '<b>' + n0(ex) + '</b>（' + p1(ex / exitTotal * 100) + '）' : '<span class="tag">—</span>') + '</div></div>';
     }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.vrow'), function (row) {
+      row.addEventListener('click', function () {
+        var g = row.getAttribute('data-g'), open = !row.classList.contains('open');
+        row.classList.toggle('open', open);
+        Array.prototype.forEach.call(el.querySelectorAll('.gsub[data-g="' + g + '"]'), function (r) { r.hidden = !open; });
+      });
+    });
   }
 
   // ---------- 數字卡 ----------

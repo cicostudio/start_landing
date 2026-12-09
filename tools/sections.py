@@ -37,16 +37,19 @@ class P(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         item = None
-        if tag in ('section', 'article') and a.get('data-section'):
+        if a.get('data-section') and (tag in ('section', 'article') or 'data-block' in a):
             k = a['data-section']
             if not any(x['k'] == k for x in self.items):
                 parent = next((it for _, it in reversed(self.stack) if it), None)
-                item = {'k': k, 'label': (a.get('data-label') or '').strip(), 'sub': bool(parent), 'explicit': bool(a.get('data-label'))}
+                # 分頁式頁面：分頁裡的區塊，到達率以「打開這個分頁的人」為分母
+                base = parent['k'] if parent and parent['k'].startswith('view-') and parent['k'] != 'view-home' else None
+                item = {'k': k, 'label': (a.get('data-label') or '').strip(), 'sub': bool(base) or (bool(parent) and not parent['k'].startswith('view-')),
+                        'explicit': bool(a.get('data-label')), 'base': base}
                 self.items.append(item)
         elif tag == 'section' and a.get('data-view'):
             k = 'view-' + a['data-view']
             if not any(x['k'] == k for x in self.items):
-                item = {'k': k, 'label': (a.get('data-label') or '').strip(), 'sub': False, 'explicit': bool(a.get('data-label'))}
+                item = {'k': k, 'label': (a.get('data-label') or '').strip(), 'sub': False, 'explicit': bool(a.get('data-label')), 'view': True}
                 self.items.append(item)
         if tag in ('br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr'):
             return
@@ -120,10 +123,14 @@ def scan():
                 row['title'] = title
             if it['sub']:
                 row['sub'] = True
+            if it.get('base'):
+                row['base'] = it['base']
+            if it.get('view'):
+                if it['k'] == 'view-home':
+                    continue          # 總覽就是首頁，不另列
+                row['label'] = '▸ ' + label + ' 分頁'
+                row['view'] = True
             items.append(row)
-        # 分頁式頁面的方案區（/certification/ 會送 section=price）
-        if any(i['k'].startswith('view-') for i in items) and "sv('price')" in html:
-            items.append({'k': 'price', 'label': '方案區（任一課程）'})
         out[pid] = {'path': '/' + d + '/', 'sections': items}
     return out
 

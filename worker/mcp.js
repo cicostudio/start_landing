@@ -174,12 +174,13 @@ export async function handleMcp(req, env, deps) {
       const man = (await sectionsManifest(env)) || {};
       const onePage = q.page || (L.pages.length === 1 ? L.pages[0] : '');
       const list = onePage && man[onePage] ? man[onePage].sections : [];
-      const label = {}; list.forEach((x) => { label[x.k] = x.label; });
+      const label = {}, baseOf = {}; list.forEach((x) => { label[x.k] = x.label; if (x.base) baseOf[x.k] = x.base; });
       const base = list.length ? list.map((x) => x.k) : D.order;
       const secOrder = base.concat(Object.keys(reach).filter((k) => !base.includes(k)));
       const sections = secOrder.map((k) => ({
         section: label[k] || k, key: k, reached_sessions: k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0,
-        reach_pct: rate(k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0, c.sessions),
+        reach_pct: baseOf[k] ? rate(reach[k] || 0, reach[baseOf[k]] || 0) : rate(k === 'hero' ? Math.max(reach[k] || 0, c.sessions) : reach[k] || 0, c.sessions),
+        ...(baseOf[k] ? { reach_base: `打開「${label[baseOf[k]] || baseOf[k]}」的造訪` } : {}),
         exits_without_booking: exitsBy[k] || 0, share_of_exits_pct: rate(exitsBy[k] || 0, exitTotal),
       }));
       const book = {}; D.cbook.forEach((x) => { (book[x.ch] = book[x.ch] || {})[x.kind] = x.n; });
