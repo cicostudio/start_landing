@@ -381,7 +381,7 @@ async function metaReport(env, db, q) {
   const r = range(q);
   const acct = String(env[L.acct]).trim().replace(/^act_/, '');
   const v = env.META_API_VERSION || 'v21.0';
-  const key = `meta2:${acct}:${r.from}:${r.to}`;
+  const key = `meta3:${acct}:${r.from}:${r.to}`;
   const hit = await db.cacheGet(key, 15 * 60e3);
   if (hit) return hit;
   const tok = `access_token=${encodeURIComponent(env.META_ADS_TOKEN)}`;
@@ -416,7 +416,7 @@ async function metaReport(env, db, q) {
   const pick = (d) => ({ id: d.campaign_id, name: d.campaign_name, day: d.date_start, impressions: num(d.impressions), reach: num(d.reach), clicks: num(d.inline_link_clicks), spend: num(d.spend) });
   // 每支廣告連到哪個網址 → 哪一頁（同一支廣告的網址會快取一天，廣告改網址隔天生效）
   const ids = [...new Set(ads.concat(adsPrev).map((d) => d.ad_id))];
-  const dest = await adDestinations(ids, v, tok, db);
+  const dest = await adDestinations(ids, v, tok, db, acct);
   const pickAd = (d) => {
     const x = dest[d.ad_id] || { urls: [] };
     return {
@@ -476,7 +476,7 @@ export function pageOfUrl(u) {
   return best;
 }
 
-async function adDestinations(ids, v, tok, db) {
+async function adDestinations(ids, v, tok, db, acct) {
   const out = {};
   const hit = ids.length ? await db.cacheGetMany(ids.map((id) => 'adurl:' + id), 24 * 3600e3) : {};
   const need = [];
@@ -485,21 +485,26 @@ async function adDestinations(ids, v, tok, db) {
   const fields = 'creative{link_url,template_url,object_url,object_story_spec,asset_feed_spec,effective_object_story_id}';
   for (let i = 0; i < need.length; i += 50) {
     const chunk = need.slice(i, i + 50);
+    // 新版 Graph API 不再支援 ?ids=，改用廣告帳號的 /ads 加 id 篩選
     let j = {};
     try {
-      const res = await fetch(`https://graph.facebook.com/${v}/?ids=${chunk.join(',')}&fields=${encodeURIComponent(fields)}&${tok}`);
-      j = await res.json();
+      const filt = encodeURIComponent(JSON.stringify([{ field: 'id', operator: 'IN', value: chunk },
+        { field: 'effective_status', operator: 'IN', value: ['ACTIVE', 'PAUSED', 'ARCHIVED', 'DELETED', 'CAMPAIGN_PAUSED', 'ADSET_PAUSED', 'IN_PROCESS', 'WITH_ISSUES', 'DISAPPROVED', 'PENDING_REVIEW', 'PREAPPROVED', 'PENDING_BILLING_INFO'] }]));
+      const res = await fetch(`https://graph.facebook.com/${v}/act_${acct}/ads?fields=${encodeURIComponent('id,' + fields)}&filtering=${filt}&limit=100&${tok}`);
+      const r = await res.json();
+      if (r.error) j = { error: r.error };
+      else (r.data || []).forEach((ad) => { j[ad.id] = ad; });
     } catch (e) { j = { error: { message: String(e.message || e) } }; }
     // 用既有貼文建立的廣告，素材裡沒有網址，改讀那則貼文的按鈕／附件連結（權杖沒有粉專權限時會讀不到，就留空）
     const posts = {};
     const postIds = chunk.map((id) => j[id] && j[id].creative && !creativeUrls(j[id].creative).length && j[id].creative.effective_object_story_id).filter(Boolean);
-    for (let k = 0; k < postIds.length; k += 50) {
+    await Promise.all(postIds.map(async (pid) => {
       try {
-        const res = await fetch(`https://graph.facebook.com/${v}/?ids=${postIds.slice(k, k + 50).join(',')}&fields=${encodeURIComponent('call_to_action,attachments{unshimmed_url,url,subattachments{unshimmed_url,url}}')}&${tok}`);
+        const res = await fetch(`https://graph.facebook.com/${v}/${pid}?fields=${encodeURIComponent('call_to_action,attachments{unshimmed_url,url,subattachments{unshimmed_url,url}}')}&${tok}`);
         const pj = await res.json();
-        if (!pj.error) Object.assign(posts, pj);
+        if (!pj.error) posts[pid] = pj;
       } catch (e) { /* 讀不到就算了 */ }
-    }
+    }));
     const postUrls = (pid) => {
       const p = posts[pid]; if (!p) return [];
       const u = [];
