@@ -497,8 +497,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;margin:0}
   var attr = (window.NJ_ATTR && window.NJ_ATTR.last) || {};
   function bookUrl(lv, cta) {
     var p = new URLSearchParams();
-    p.set('lp', 'yuanli'); p.set('utm_content', cta);
-    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (attr[k]) p.set(k, attr[k]); });
+    p.set('lp', 'yuanli'); p.set('cta', cta);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (attr[k]) p.set(k, attr[k]); });
+    if (!attr.utm_content) p.set('utm_content', cta);
+    if (window.NJ_ATTR && NJ_ATTR.vid) p.set('vid', NJ_ATTR.vid);
     return LV[lv].url + '?' + p.toString();
   }
   $$('.js-book').forEach(function (a) {

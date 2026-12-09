@@ -296,8 +296,11 @@ setInterval(tick,1000);tick();addEventListener('hashchange',show);show();
   var where=function(a){return a.closest('.gbar')?'sticky':a.closest('.price')?'price':a.closest('.lv')?'level':a.closest('.cta')?'closing':a.closest('#signup-sec')?'signup':'other'};
   // 報名連結：帶上頁面代碼與來源，方便報名系統對帳
   document.querySelectorAll('a[href*="s.cicostudio.com"]').forEach(function(a){
-    try{var u=new URL(a.href);u.searchParams.set('lp','cert');u.searchParams.set('utm_content',where(a));
-      ['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(attr[k])u.searchParams.set(k,attr[k])});a.href=u.toString()}catch(e){}
+    // 帶上廣告來源（含 fbclid／gclid）與訪客編號，報名系統才對得回是哪支廣告、哪位訪客
+    try{var u=new URL(a.href);u.searchParams.set('lp','cert');u.searchParams.set('cta',where(a));
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(attr[k])u.searchParams.set(k,attr[k])});
+      if(!attr.utm_content)u.searchParams.set('utm_content',where(a));
+      if(window.NJ_ATTR&&NJ_ATTR.vid)u.searchParams.set('vid',NJ_ATTR.vid);a.href=u.toString()}catch(e){}
   });
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
