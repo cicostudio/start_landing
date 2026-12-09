@@ -434,16 +434,24 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
   }
   // 廣告歸頁：metaReport 給每支廣告的 page（照到達網址對應）。漏斗只算連到目前頁面的廣告。
   function linePages(D) { var L = D.lines && D.lines[D.line]; return L ? L.pages.map(function (x) { return x.id; }) : []; }
-  function sumAds(list) { var t = { impressions: 0, reach: 0, clicks: 0, spend: 0, n: 0 }; (list || []).forEach(function (x) { t.impressions += x.impressions; t.reach += x.reach; t.clicks += x.clicks; t.spend += x.spend; t.n++; }); return t; }
+  // 每支廣告的 alloc＝{ 頁面: 比例 }；via 說明怎麼對應的（url／utm_content／campaign／split 估算）
+  function allocOf(x) { return x.alloc || (x.page ? (function () { var o = {}; o[x.page] = 1; return o; })() : {}); }
+  function sumAds(list, share) {
+    var t = { impressions: 0, reach: 0, clicks: 0, spend: 0, n: 0, est: 0 };
+    (list || []).forEach(function (x) { var f = share ? share(x) : 1; if (!f) return; t.impressions += x.impressions * f; t.reach += x.reach * f; t.clicks += x.clicks * f; t.spend += x.spend * f; t.n++; if (x.via === 'split') t.est++; });
+    t.impressions = Math.round(t.impressions); t.reach = Math.round(t.reach); t.clicks = Math.round(t.clicks);
+    return t;
+  }
   function adsFor(meta, D) {
     var pages = linePages(D);
-    var inScope = function (x) { return (state.page ? x.page === state.page : pages.indexOf(x.page) >= 0) && (!state.camp || x.camp === state.camp); };
-    var camp = function (x) { return !state.camp || x.camp === state.camp; };
-    return {
-      cur: sumAds((meta.ads || []).filter(inScope)), prev: sumAds((meta.ads_prev || []).filter(inScope)),
-      unmatched: sumAds((meta.ads || []).filter(function (x) { return !x.page && camp(x); })),
-      other: sumAds((meta.ads || []).filter(function (x) { return x.page && !inScope(x) && camp(x); }))
+    var share = function (x) {
+      if (state.camp && x.camp !== state.camp) return 0;
+      var a = allocOf(x);
+      if (state.page) return a[state.page] || 0;
+      return pages.reduce(function (s, p) { return s + (a[p] || 0); }, 0);
     };
+    var none = function (x) { return !Object.keys(allocOf(x)).length && (!state.camp || x.camp === state.camp); };
+    return { cur: sumAds(meta.ads, share), prev: sumAds(meta.ads_prev, share), unmatched: sumAds((meta.ads || []).filter(none)) };
   }
   function metaBooked(D) { var r = 0; (D.cbook || []).forEach(function (x) { if (x.ch === 'meta_paid' && x.kind === 'booked') r += x.n; }); return r; }
   function metaPaidSessions(chs) { var r = 0; (chs || []).forEach(function (c) { if (c.ch === 'meta_paid') r = c.sessions; }); return r; }
@@ -466,7 +474,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
       var cur = state.camp;
       var pg = linePages(D), seen = {}, opts = meta.campaigns;
       if (meta.ads && pg.length) {
-        (meta.ads || []).forEach(function (x) { if (state.page ? x.page === state.page : pg.indexOf(x.page) >= 0) seen[x.camp] = 1; });
+        (meta.ads || []).forEach(function (x) { var a = allocOf(x); if (state.page ? a[state.page] : pg.some(function (p) { return a[p]; })) seen[x.camp] = 1; });
         opts = meta.campaigns.filter(function (x) { return seen[x.id]; });
       }
       sel.innerHTML = '<option value="">' + (state.page ? '連到此頁的全部活動' : '全部廣告活動') + '</option>' + opts.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
@@ -561,6 +569,7 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
     if (!ad && !(att && att.unmatched.n)) note.push(D.meta && D.meta.error ? 'Meta 廣告數據讀取失敗：' + esc(D.meta.error) : (D.meta && D.meta.configured ? '這段期間沒有連到' + esc(scopeName()) + '的廣告，漏斗從「造訪」開始。' : '尚未串接 Meta 廣告，漏斗從「造訪」開始。串接方式見下方「Meta 廣告」。'));
     if (ad && ch && !paidOnly) note.push('目前只看「' + esc(CH[ch] || ch) + '」流量，所以不顯示廣告段。');
     if (showAds && !paidOnly) note.push('廣告段只算連到' + esc(scopeName()) + '的 ' + ad.n + ' 支廣告。想看「廣告 → 預約」一整條線，把流量切成「Meta 廣告」。');
+    if (showAds && ad.est) note.push('其中 ' + ad.est + ' 支讀不到網址、同活動又連到好幾頁，是依造訪比例拆的估算值（見下方「廣告連到哪一頁」）。');
     if (att && att.unmatched.n) note.push('另有 ' + att.unmatched.n + ' 支廣告（花費 ' + money(att.unmatched.spend) + '）連到站外、短網址或讀不到網址，沒有算進任何頁面，見下方「Meta 廣告 → 廣告連到哪一頁」。');
     if (D.cur.liff === 0 && D.cur.bsessions > 0) note.push('「進入預約頁／完成預約」要預約系統回報才有數字。連到 s.cicostudio.com 的預約按鈕目前沒有回報，這兩步會是 0，不代表真的沒人預約。');
     $('#funnelNote').innerHTML = note.join('<br>');
@@ -805,17 +814,22 @@ footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
   function adPageTable(m, D) {
     if (!m.ads) return '';
     var pages = linePages(D);
-    var list = m.ads.filter(function (x) { return !state.camp || x.camp === state.camp; }).slice().sort(function (a, b) { return (a.page ? 1 : 0) - (b.page ? 1 : 0) || b.spend - a.spend; });
+    var list = m.ads.filter(function (x) { return !state.camp || x.camp === state.camp; }).slice().sort(function (a, b) { return (Object.keys(allocOf(a)).length ? 1 : 0) - (Object.keys(allocOf(b)).length ? 1 : 0) || b.spend - a.spend; });
     if (!list.length) return '';
-    var un = list.filter(function (x) { return !x.page; });
+    var un = list.filter(function (x) { return !Object.keys(allocOf(x)).length; });
+    var VIA = { url: '', utm_content: '依 utm_content', campaign: '依同活動造訪', split: '估算・依同活動造訪比例' };
     var where = function (x) {
-      if (x.page) return esc(PAGE_NAMES[x.page] || x.page) + (pages.indexOf(x.page) < 0 ? ' <span class="tag">其他產品線</span>' : '');
+      var a = allocOf(x), ks = Object.keys(a);
+      if (ks.length) {
+        var nm = ks.map(function (p) { return esc(PAGE_NAMES[p] || p) + (ks.length > 1 ? ' ' + Math.round(a[p] * 100) + '%' : '') + (pages.indexOf(p) < 0 ? ' <span class="tag">其他產品線</span>' : ''); }).join('、');
+        return nm + (VIA[x.via] ? ' <span class="tag">' + VIA[x.via] + '</span>' : '');
+      }
       var why = x.urls > 1 ? '連到多個網址' : x.url ? '站外或短網址' : (x.err || '讀不到網址');
       return '<b style="color:var(--down)">未對應</b> <span class="tag">' + esc(why) + '</span>' + (x.url ? '<br><span class="tag" style="white-space:normal;word-break:break-all">' + esc(x.url.slice(0, 80)) + '</span>' : '');
     };
-    return '<h2 style="margin-top:22px">廣告連到哪一頁</h2><p class="sub">依每支廣告的到達網址自動對應。' +
-      (un.length ? '有 <b>' + un.length + '</b> 支未對應（花費 ' + money(sumAds(un).spend) + '），它們的數字不會算進任何頁面的漏斗；要算進去，把廣告網址改成 cico.tw 上的頁面網址（例如 https://cico.tw/gentle/）。' : '全部廣告都對應到頁面了。') +
-      '</p><div class="tbl">' + table(['廣告', '活動', '連到', '曝光', '連結點擊', '花費'], list.map(function (x) {
+    return '<h2 style="margin-top:22px">廣告連到哪一頁</h2><p class="sub">先看每支廣告的到達網址；讀不到網址的（多半是用既有貼文建的廣告），改用同活動的造訪落在哪一頁來推。' +
+      (un.length ? '仍有 <b>' + un.length + '</b> 支對應不到（花費 ' + money(sumAds(un).spend) + '），不會算進任何頁面。' : '') +
+      ' 想讓每支廣告都精準對應，在廣告的「網址參數」加上 <code>utm_content={{ad.id}}</code>。</p><div class="tbl">' + table(['廣告', '活動', '連到', '曝光', '連結點擊', '花費'], list.map(function (x) {
         return [esc(x.name), esc(x.camp_name), where(x), n0(x.impressions), n0(x.clicks), money(x.spend)];
       })) + '</div>';
   }

@@ -235,6 +235,11 @@ export class Analytics extends DurableObject {
     return r && Date.now() - r.t < maxAge ? JSON.parse(r.v) : null;
   }
   cacheSet(k, v) { this.sql.exec(`INSERT OR REPLACE INTO cache(k,t,v) VALUES(?,?,?)`, k, Date.now(), JSON.stringify(v)); }
+  // 廣告歸頁的備援：這段期間每個活動／廣告（utm_campaign、utm_content）的造訪落在哪些頁面
+  landingByCampaign(from, to) {
+    return this.dbAll(`SELECT camp, cont, page, COUNT(*) AS n FROM sessions INDEXED BY s_day
+      WHERE day >= ? AND day <= ? AND (camp <> '' OR cont <> '') GROUP BY camp, cont, page`, from, to);
+  }
   cacheGetMany(keys, maxAge) {
     const out = {};
     for (const k of keys) { const v = this.cacheGet(k, maxAge); if (v) out[k] = v; }
@@ -381,7 +386,7 @@ async function metaReport(env, db, q) {
   const r = range(q);
   const acct = String(env[L.acct]).trim().replace(/^act_/, '');
   const v = env.META_API_VERSION || 'v21.0';
-  const key = `meta3:${acct}:${r.from}:${r.to}`;
+  const key = `meta4:${acct}:${r.from}:${r.to}`;
   const hit = await db.cacheGet(key, 15 * 60e3);
   if (hit) return hit;
   const tok = `access_token=${encodeURIComponent(env.META_ADS_TOKEN)}`;
@@ -417,11 +422,41 @@ async function metaReport(env, db, q) {
   // 每支廣告連到哪個網址 → 哪一頁（同一支廣告的網址會快取一天，廣告改網址隔天生效）
   const ids = [...new Set(ads.concat(adsPrev).map((d) => d.ad_id))];
   const dest = await adDestinations(ids, v, tok, db, acct);
+  // 讀不到網址的廣告（多半是用既有貼文建的）改用自家造訪資料推：
+  //   ① 造訪帶 utm_content＝廣告編號 → 確定是那一頁
+  //   ② 同活動的造訪只落在一頁（≥90%）→ 歸那一頁
+  //   ③ 同活動的造訪分散在多頁 → 依造訪比例拆（估算）
+  let land = [];
+  try { land = await db.landingByCampaign(r.pfrom, r.to); } catch (e) { land = []; }
+  const byCont = {}, byCamp = {};
+  for (const x of land) {
+    if (!x.page) continue;
+    if (x.cont) (byCont[x.cont] = byCont[x.cont] || {})[x.page] = (byCont[x.cont][x.page] || 0) + x.n;
+    if (x.camp) (byCamp[x.camp] = byCamp[x.camp] || {})[x.page] = (byCamp[x.camp][x.page] || 0) + x.n;
+  }
+  const shares = (o) => {
+    const tot = Object.values(o).reduce((a, b) => a + b, 0);
+    const out = {};
+    for (const [p, n] of Object.entries(o)) if (n / tot >= 0.05) out[p] = n / tot;
+    const t2 = Object.values(out).reduce((a, b) => a + b, 0);
+    for (const p of Object.keys(out)) out[p] = Math.round(out[p] / t2 * 1000) / 1000;
+    return out;
+  };
   const pickAd = (d) => {
     const x = dest[d.ad_id] || { urls: [] };
+    let page = x.page || '', alloc = page ? { [page]: 1 } : {}, via = page ? 'url' : '';
+    if (!page && !x.urls.length) {
+      const c = byCont[d.ad_id], k = byCamp[d.campaign_id];
+      if (c) { const sh = shares(c); const top = Object.entries(sh).sort((a, b) => b[1] - a[1])[0]; page = top[0]; alloc = { [page]: 1 }; via = 'utm_content'; }
+      else if (k) {
+        const sh = shares(k), top = Object.entries(sh).sort((a, b) => b[1] - a[1])[0];
+        if (top[1] >= 0.9) { page = top[0]; alloc = { [page]: 1 }; via = 'campaign'; }
+        else { alloc = sh; via = 'split'; }
+      }
+    }
     return {
       id: d.ad_id, name: d.ad_name, camp: d.campaign_id, camp_name: d.campaign_name,
-      page: x.page || '', url: x.urls[0] || '', urls: x.urls.length, err: x.err || undefined,
+      page, alloc, via, url: x.urls[0] || '', urls: x.urls.length, err: x.err || undefined,
       impressions: num(d.impressions), reach: num(d.reach), clicks: num(d.inline_link_clicks), spend: num(d.spend),
     };
   };
