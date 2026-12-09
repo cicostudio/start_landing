@@ -277,6 +277,7 @@ document.getElementById('gbtn').addEventListener('click',()=>{const t=document.g
 function show(){let h=location.hash.slice(1)||'home',scroll=null;
   if(PRE[h]){pick('i',PRE[h]);h='home';scroll='finder'}
   if(h==='signup'||h==='plans'){h='home';scroll='signup-sec'}
+  {const m=h.match(/^(.+)-(plans|price)$/);if(m&&ID.indexOf(m[1])>=0){h=m[1];scroll=m[1]+'-price'}}
   if(!views.some(v=>v.dataset.view===h))h='home';
   views.forEach(v=>v.hidden=v.dataset.view!==h);
   document.querySelectorAll('nav .tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
