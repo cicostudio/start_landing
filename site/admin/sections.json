@@ -615,8 +615,8 @@
     "label": "跑姿訊號清單"
    },
    {
-    "k": "timing",
-    "label": "賽前賽後時機"
+    "k": "stages",
+    "label": "跑者四階段"
    },
    {
     "k": "price",
@@ -671,8 +671,8 @@
     "title": "國手與冠軍，也交給凝聚。"
    },
    {
-    "k": "timing",
-    "label": "賽前賽後時機"
+    "k": "stages",
+    "label": "跑者四階段"
    },
    {
     "k": "price",
@@ -727,8 +727,8 @@
     "label": "跑姿訊號清單"
    },
    {
-    "k": "timing",
-    "label": "賽前賽後時機"
+    "k": "stages",
+    "label": "跑者四階段"
    },
    {
     "k": "price",

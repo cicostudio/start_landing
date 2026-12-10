@@ -273,11 +273,12 @@ def r_race(c):
   </section>
   """
     top = R.get('check_position') == 'top'
-    tl = ''.join(f'<div class="tl-i{" warn" if s.get("warn") else ""}"><b>{esc(s["when"])}</b><span>{esc(s["what"])}</span></div>' for s in R['timing']['steps'])
-    timing = f"""<section data-section="timing" data-label="賽前賽後時機" style="padding: 80px 16px 0">
-    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RACE TIMING</div>
-    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{R['timing']['title']}</h2>
-    <div class="tl">{tl}</div>
+    st = R['stages']
+    cards = ''.join(f'<div class="stg" style="--sc: {s["color"]}"><div class="en">{esc(s["en"])}</div><b>{esc(s["name"])}</b><span>{s["what"]}</span></div>' for s in st['items'])
+    timing = f"""<section data-section="stages" data-label="跑者四階段" style="padding: 0 16px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">{esc(st['eyebrow'])}</div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{st['title']}</h2>
+    <div class="stgs">{cards}</div>
   </section>
   """
     def step(n, s):
