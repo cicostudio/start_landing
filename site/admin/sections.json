@@ -587,6 +587,177 @@
    }
   ]
  },
+ "race-zh": {
+  "path": "/race/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "下一場起跑前，先把卡住的結構理順。"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是方法沒用，只是那遠遠不夠用。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "check",
+    "label": "跑姿訊號清單"
+   },
+   {
+    "k": "timing",
+    "label": "賽前賽後時機"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把卡住的地方找出來。"
+   },
+   {
+    "k": "offer",
+    "label": "號碼布方案"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "捷運站外步行可達，開車、騎車也方便。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "race-check-zh": {
+  "path": "/race-check/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "跑步時這些訊號，代表力線卡住了。"
+   },
+   {
+    "k": "check",
+    "label": "跑姿訊號清單"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是方法沒用，只是那遠遠不夠用。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "timing",
+    "label": "賽前賽後時機"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把卡住的地方找出來。"
+   },
+   {
+    "k": "offer",
+    "label": "號碼布方案"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "捷運站外步行可達，開車、騎車也方便。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
+ "race-pb-zh": {
+  "path": "/race-pb/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "國手也在用的結構調整，後段還有力氣追。"
+   },
+   {
+    "k": "testimonials",
+    "label": "選手證言",
+    "title": "國手與冠軍，也交給凝聚。"
+   },
+   {
+    "k": "compare",
+    "label": "方法對照",
+    "title": "不是方法沒用，只是那遠遠不夠用。"
+   },
+   {
+    "k": "cases",
+    "label": "真實案例",
+    "title": "痠痛是一個點，問題是一條線。"
+   },
+   {
+    "k": "check",
+    "label": "跑姿訊號清單"
+   },
+   {
+    "k": "timing",
+    "label": "賽前賽後時機"
+   },
+   {
+    "k": "price",
+    "label": "價格",
+    "title": "兩個小時，把卡住的地方找出來。"
+   },
+   {
+    "k": "offer",
+    "label": "號碼布方案"
+   },
+   {
+    "k": "stores",
+    "label": "門市",
+    "title": "捷運站外步行可達，開車、騎車也方便。"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題",
+    "title": "沒有不值得問的問題只怕好奇心還沒覺醒"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "closing"
+   }
+  ]
+ },
  "rejoin-zh": {
   "path": "/rejoin/",
   "sections": [

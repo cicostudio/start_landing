@@ -78,7 +78,7 @@
   //   ViewPrice：  看到價格區
   // 在 Meta 用這兩個事件建自訂受眾，名單只留真的看過內容的人。後台勾「不計入」的裝置不送。
   var INTERACT = { booking_click: 1, line_click: 1, faq_open: 1, store_expand: 1, store_map_click: 1, xsell_expand: 1, xsell_pick: 1,
-    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1 };
+    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1, check_tick: 1 };
   var MARK = {};
   try { MARK = JSON.parse(sessionStorage.getItem('nj_mark') || '{}'); if (MARK.sid !== SID) MARK = { sid: SID }; } catch (e) { MARK = { sid: SID }; }
   function once(key, fn) {
@@ -113,7 +113,7 @@
   window.addEventListener('pagehide', function () { if (shown) leave(); });
   var KEYOF = { section_view: 'section', scroll_depth: 'percent', booking_click: 'cta_location', faq_open: 'question',
     store_expand: 'store', store_map_click: 'store', xsell_pick: 'course', xsell_expand: 'course_type',
-    case_view: 'case_id', testimonial_view: 'name', hero_step_click: 'step' };
+    case_view: 'case_id', testimonial_view: 'name', hero_step_click: 'step', check_tick: 'signal' };
 
   // ---- one call for every event -----------------------------------------
   // opts.meta  = Meta standard event name (or 'custom:Name')

@@ -1,0 +1,19 @@
+{
+  "extends": "zh-race",
+  "meta": {
+    "path": "/race-pb/",
+    "page_id": "race-pb-zh",
+    "testimonial_position": "after_hero",
+    "title": "國手也在用的結構調整｜跑者賽季｜凝聚運動顧問",
+    "description": "亞運鐵人國手、CT226 冠軍都在凝聚調整。錄下跑姿、撐開卡住的結構、再練到留住。首次體驗 NT$1,999，憑號碼布體驗後解鎖跑者方案。"
+  },
+  "race": {
+    "badge": "國手同款・跑者一對一",
+    "h1": "國手也在用的<br>結構調整，<br><span style=\"color: #F2A48F\">後段還有力氣追。</span>",
+    "sub": "不是按摩放鬆，是先錄下跑姿、找出整條力線，<br>調整後再用訓練留住。",
+    "closing": [
+      "下一場，<br>後段換你追人。",
+      "先把卡住的結構理順。"
+    ]
+  }
+}

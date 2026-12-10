@@ -1,0 +1,22 @@
+{
+  "extends": "zh-race",
+  "meta": {
+    "path": "/race-check/",
+    "page_id": "race-check-zh",
+    "title": "跑姿 5 個訊號自我檢查｜凝聚運動顧問",
+    "description": "落地很重、一邊鞋底磨特別快、後段同一處先緊？勾勾看中了幾個。120 分鐘錄下跑姿，當場找出卡點。首次體驗 NT$1,999，免費改期。"
+  },
+  "race": {
+    "badge": "跑姿自我檢查・台北／板橋",
+    "h1": "跑步時這些訊號，<br><span style=\"color: #F2A48F\">代表力線卡住了。</span>",
+    "sub": "往下勾勾看你中了幾個。<br>120 分鐘錄下跑姿，當場找出卡點、當場調整。",
+    "check_position": "top",
+    "check": {
+      "pad": "40px"
+    },
+    "closing": [
+      "中了幾個，<br>不如直接看見。",
+      "錄下跑姿，把卡點找出來。"
+    ]
+  }
+}
