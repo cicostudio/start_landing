@@ -1,86 +1,103 @@
 <!--@head-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-
+/* 跑者賽季版：紙感 × 大地彩虹（ningju-paper-rainbow-style） */
+:root{--paper:#EFEEEA;--card:#FBFAF7;--ink:#2C2B28;--ink2:#4A4740;--bz:#9C7A4B;--bzd:#6F5332;--gold:#D9C29A;--mus:#D2A645;--fe:"Montserrat","Noto Sans TC",sans-serif;
+ --rb:linear-gradient(90deg,#A8432F 0 14.28%,#C77B3B 0 28.57%,#D2A645 0 42.85%,#6E8B57 0 57.14%,#3F7C73 0 71.42%,#3E5B78 0 85.71%,#6C5486 0)}
+body{margin:0;background:var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper) url(assets/img/paper-bg.jpg) center/cover no-repeat;pointer-events:none}
 button{font:inherit;cursor:pointer}
-@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes spreadL{0%,25%{transform:translateX(5px)}60%,100%{transform:translateX(0)}}
-@keyframes spreadR{0%,25%{transform:translateX(-5px)}60%,100%{transform:translateX(0)}}
-@keyframes arrows{0%,30%{opacity:0}60%,100%{opacity:1}}
-@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes sq1{0%,25%{transform:translate(3px,-4px) rotate(14deg)}60%,100%{transform:none}}
-@keyframes sq3{0%,25%{transform:translate(-4px,3px) rotate(-12deg)}60%,100%{transform:none}}
-@keyframes sq5{0%,25%{transform:translate(4px,4px) rotate(18deg)}60%,100%{transform:none}}
-@keyframes sq7{0%,25%{transform:translate(2px,5px) rotate(-16deg)}60%,100%{transform:none}}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
-@media (prefers-reduced-motion: reduce){.kb{animation:none!important}}
-</style>
-<style>
-/* 直球痛點版（/two/）：首屏照片只佔上方一段，內容跟著往下排，手機一屏內看到標題、快選與預約 */
-section[data-section="hero"].hero-direct{height:auto!important;min-height:0}
-.hero-direct .hd-photo{position:relative;height:clamp(150px,26svh,260px);overflow:hidden}
-.hero-direct .hero-slides{position:absolute;inset:0}
-.hero-direct .hero-slide{object-position:50% 28%}
+.page{background:transparent!important;color:var(--ink)!important}
+.en{font-family:var(--fe);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--bzd)}
+.d7{display:flex;justify-content:center;gap:8px;margin:16px 0}
+.d7 i{width:9px;height:9px;border-radius:50%}
+.d7 i:nth-child(1){background:#A8432F}.d7 i:nth-child(2){background:#C77B3B}.d7 i:nth-child(3){background:#D2A645}.d7 i:nth-child(4){background:#6E8B57}.d7 i:nth-child(5){background:#3F7C73}.d7 i:nth-child(6){background:#3E5B78}.d7 i:nth-child(7){background:#6C5486}
+.top{display:flex;justify-content:center;padding:18px 16px 0}
+.hero{padding:30px 18px 8px;text-align:center}
+.hero h1{margin:12px 0 0;font-size:34px;font-weight:900;line-height:1.3;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.hero h1 em,.sh em{font-style:normal;color:var(--bz)}
+.hero .sub{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink2)}
+.hero .ph{margin:22px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 14px 30px -18px rgba(44,43,40,.5)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.blk{position:relative;margin-top:16px;padding:22px 18px 18px;border-radius:6px;background:var(--ink);color:#F5F4F1;text-align:center;overflow:hidden}
+.blk::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--rb)}
+.blk .en{color:var(--mus);font-size:11px}
+.cd-h{margin-top:8px;font-size:19px;font-weight:900;letter-spacing:.04em}
+.cd{display:flex;justify-content:center;align-items:baseline;gap:4px;margin-top:10px;font-size:13px;color:#C9C5BC;white-space:nowrap}
+.cd b{font-family:var(--fe);font-weight:800;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:0;min-width:1.25em;display:inline-block}
+.cd-s{margin-top:8px;font-size:12.5px;color:#A9A49A}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;margin-top:18px;border-radius:30px;background:var(--ink);color:#F5F4F1;letter-spacing:.06em}
+.btn span{font-size:17px;font-weight:700}.btn small{font-size:12px;color:#C9C5BC;letter-spacing:.02em}
+/* 沿用模組：主按鈕改炭黑、標題置中加彩虹七點 */
+.page a[data-cta]:not(.ghost){background:var(--ink)!important;color:#F5F4F1!important}
+.page a[data-cta] span[style*="D6E4DC"]{color:#C9C5BC!important}
+.page section[data-section]:not(.hero):not([data-section="cases"]) > div:first-child,.page section[data-section]:not(.hero) > h2{text-align:center}
+.page section[data-section]:not(.hero) > div:first-child{font-family:var(--fe);color:var(--bzd)!important}
+.page section[data-section]:not(.hero) > h2{letter-spacing:.04em!important;line-height:1.35!important;text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.page section[data-section]:not(.hero) > h2::after{content:"";display:block;width:93px;height:9px;margin:16px auto 0;
+ background:radial-gradient(circle,#A8432F 4.5px,transparent 5px) 0 0/14px 9px no-repeat,radial-gradient(circle,#C77B3B 4.5px,transparent 5px) 14px 0/14px 9px no-repeat,radial-gradient(circle,#D2A645 4.5px,transparent 5px) 28px 0/14px 9px no-repeat,radial-gradient(circle,#6E8B57 4.5px,transparent 5px) 42px 0/14px 9px no-repeat,radial-gradient(circle,#3F7C73 4.5px,transparent 5px) 56px 0/14px 9px no-repeat,radial-gradient(circle,#3E5B78 4.5px,transparent 5px) 70px 0/14px 9px no-repeat,radial-gradient(circle,#6C5486 4.5px,transparent 5px) 84px 0/14px 9px no-repeat}
+.hero > div[style*="E4E0D7"]{color:var(--ink2)!important;margin-top:16px!important}
+.page details.store a{background:var(--ink)!important}
+.voices{background:var(--card)!important;border:1px solid rgba(156,122,75,.35)}
+.cmp-fix{background:#F6F1E7!important;border-top-color:#E2D5BE!important}.cmp-fix b{color:var(--bzd)!important}
+.cmp-way{border-radius:6px!important;position:relative;overflow:hidden}.cmp-way::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--rb)}
+.cmp-way > div:first-child{font-family:var(--fe);color:var(--mus)!important}
+.cmp-steps span:first-child{color:var(--gold)!important}.cmp-step+.cmp-step::before{background:var(--gold)!important}
+.pill{display:inline-flex;margin-top:14px;padding:6px 12px;border-radius:999px;background:#F3EBDD;color:var(--bzd);font-size:13px;font-weight:700}
 .cmp{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.cmp-card{border-radius:22px;background:#FFFFFF;border:1px solid #E4E0D7;box-shadow:0 8px 24px rgba(126,97,57,.08);overflow:hidden}
+.cmp-card{border-radius:18px;background:var(--card);border:1px solid #E4E0D7;box-shadow:0 8px 24px rgba(126,97,57,.08);overflow:hidden}
 .cmp-top{display:flex;align-items:center;gap:12px;padding:16px 16px 14px}
 .cmp-ico{flex:0 0 44px;height:44px;border-radius:22px;background:#F3EEE6;display:flex;align-items:center;justify-content:center}
-.cmp-name{flex:1;min-width:0}
-.cmp-name small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A857B}
-.cmp-name b{display:block;font-size:20px;font-weight:900;line-height:1.25}
+.cmp-name{flex:1;min-width:0}.cmp-name small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A857B}.cmp-name b{display:block;font-size:20px;font-weight:900;line-height:1.25}
 .cmp-res{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#F9E7E0;color:#A44A33;font-size:13px;font-weight:700}
-.cmp-fix{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 16px;background:#EEF4F0;border-top:1px dashed #C9DDD1;font-size:15px;line-height:1.6;color:#2C2B28}
-.cmp-fix b{color:#2F6B55;margin-right:6px}
-.cmp-way{margin-top:16px;padding:24px 18px 20px;border-radius:24px;background:#1C1B19;color:#F5F4F1}
+.cmp-fix{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 16px;border-top:1px dashed;font-size:15px;line-height:1.6}
+.cmp-way{margin-top:16px;padding:26px 18px 20px;background:#1C1B19;color:#F5F4F1}
 .cmp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
 .cmp-step{position:relative;padding:12px 8px;border-radius:14px;background:rgba(245,244,241,.08);border:1px solid rgba(245,244,241,.16)}
-.cmp-step+.cmp-step::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:1.5px;background:#7FC3A1}
-</style>
-<style>
-/* 跑者賽季版（/race/ 系列） */
-.rb{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(242,164,143,.14);border:1px solid rgba(242,164,143,.35)}
-.rb b{color:#F2A48F}
-.rb-n{flex:0 0 auto;min-width:52px;text-align:center;font-size:26px;font-weight:900;line-height:1;color:#F2A48F}
-.rb-n small{display:block;font-size:11px;font-weight:700;color:#E4E0D7;margin-top:4px}
-.rb-t{flex:1;font-size:13px;line-height:1.5;color:#E4E0D7}
-.chk{margin-top:24px;border-radius:24px;background:#FFFFFF;border:1px solid #E4E0D7;overflow:hidden}
+.cmp-step+.cmp-step::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:1.5px}
+.chk{margin-top:24px;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
 .chk label{display:flex;align-items:center;gap:14px;padding:16px 18px;border-top:1px solid #EFEBE4;cursor:pointer;font-size:16px;line-height:1.5}
 .chk label:first-child{border-top:0}
 .chk input{appearance:none;-webkit-appearance:none;flex:0 0 26px;height:26px;margin:0;border-radius:8px;border:2px solid #CFC7B8;background:#fff;display:grid;place-items:center}
-.chk input:checked{background:#2F6B55;border-color:#2F6B55}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
 .chk input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.chk-res{margin-top:14px;padding:18px;border-radius:20px;background:#1C1B19;color:#F5F4F1}
-.tl{position:relative;margin-top:24px;padding-left:28px}
+.tl{position:relative;margin:24px auto 0;padding-left:28px;max-width:400px}
 .tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#DCD7CD}
 .tl-i{position:relative;padding:0 0 22px}
-.tl-i::before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:8px;background:#2F6B55;box-shadow:0 0 0 4px #F5F4F1}
-.tl-i.warn::before{background:#C9A97A}
-.tl-i b{display:block;font-size:17px;font-weight:900}
-.tl-i span{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#5E5B55}
-.ofr{margin-top:24px;padding:28px 20px 24px;border-radius:28px;background:#1C1B19;color:#F5F4F1}
-.ofr-steps{display:flex;flex-direction:column;gap:10px;margin-top:20px}
-.ofr-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(245,244,241,.07);border:1px solid rgba(245,244,241,.14)}
-.ofr-step i{flex:0 0 28px;height:28px;border-radius:14px;background:#2F6B55;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center}
-.ofr-step b{display:block;font-size:16px}
-.ofr-step span{display:block;margin-top:2px;font-size:13px;color:#C9C5BC;line-height:1.55}
+.tl-i::before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:8px;background:#3F7C73;box-shadow:0 0 0 4px var(--paper)}
+.tl-i.warn::before{background:#C77B3B}
+.tl-i b{display:block;font-size:17px;font-weight:900}.tl-i span{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#5E5B55}
+.ofr-steps{display:flex;flex-direction:column;gap:10px;margin-top:20px;text-align:left}
+.ofr-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(245,244,241,.07);border:1px solid rgba(245,244,241,.14)}
+.ofr-step i{flex:0 0 28px;height:28px;border-radius:14px;background:var(--gold);color:var(--ink);font-style:normal;font-family:var(--fe);font-size:13px;font-weight:800;display:grid;place-items:center}
+.ofr-step b{display:block;font-size:16px}.ofr-step span{display:block;margin-top:2px;font-size:13px;color:#C9C5BC;line-height:1.55}
+.ofr-step a{display:inline-flex;margin-top:8px;padding:6px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);font-size:13px;font-weight:700}
+.closing{padding:96px 18px 40px;text-align:center}
+.closing h2{margin:0;font-size:32px;font-weight:900;line-height:1.3;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.closing p{margin:0;font-size:18px;font-weight:700;color:var(--bzd)}
+.rbar{height:22px;background:var(--rb);margin-top:40px}
+.sticky{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(239,238,234,.97)!important;border-top:1px solid rgba(156,122,75,.35)!important}
+.stk-cd{flex:1;min-width:0;line-height:1.25}
+.stk-cd small{display:block;font-size:11px;font-weight:700;color:var(--bzd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-cd span{display:block;font-family:var(--fe);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stk-cd span i{font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:10px;font-weight:700;color:var(--ink2);margin:0 2px 0 1px}
+.sticky .ghost{flex:0 0 auto;display:flex;align-items:center;height:46px;padding:0 14px;border-radius:23px;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:14px;font-weight:700;color:var(--ink)}
+.sticky .solid{flex:0 0 auto;display:flex;align-items:center;height:46px;padding:0 18px;border-radius:23px;background:var(--ink);color:#F5F4F1;font-size:15px;font-weight:700}
+@media (max-width:370px){.hero h1{font-size:30px}.cd b{font-size:26px}.sticky .ghost{padding:0 11px}.sticky .solid{padding:0 14px}}
 </style>
 </head>
 <body>
-<div class="page" style="position: relative; box-sizing: border-box; background: #F5F4F1; color: #2C2B28; overflow: hidden">
-  <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; height: 56px; padding: 0 16px">
-    <img src="assets/img/logo-white.png" alt="凝聚運動顧問 CiCO STUDIO" width="141" height="26" style="display: block; height: 26px; width: auto; filter: drop-shadow(0 1px 2px rgba(28,27,25,0.35))">
-  </div>
-  <section data-section="hero" aria-label="開場" class="hero-direct" style="position: relative; background: #1C1B19; color: #F5F4F1">
-    <div class="hd-photo" aria-hidden="true"><div id="hero-slides" class="hero-slides"><!--@hero_slides--></div><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,0.5) 0%, rgba(28,27,25,0) 30%, rgba(28,27,25,0.2) 55%, #1C1B19 100%)"></div></div>
-    <div style="position: relative; margin-top: -40px; padding: 0 16px 24px">
-      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(245,244,241,0.16); border: 1px solid rgba(245,244,241,0.28); font-size: 12px; font-weight: 700"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: #F2A48F"></span><!--@race_badge--></span>
-      <h1 style="margin: 12px 0 0; font-size: 34px; font-weight: 900; line-height: 1.12; letter-spacing: -0.01em"><!--@race_h1--></h1>
-      <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #E4E0D7"><!--@race_sub--></p>
-      <a href="<!--@booking_url-->" data-cta="hero" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60px; margin-top: 20px; border-radius: 30px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 17px; font-weight: 700">預約首次體驗 NT$<!--@price_first--></span><span style="font-size: 12px; color: #D6E4DC"><s>原價 NT$<!--@price_regular--></s>・120 分鐘・<!--@reschedule--></span></a>
-      <!--@race_bar-->
-      <!--@trust-->
-    </div>
+<div class="page" style="position: relative; box-sizing: border-box; overflow: hidden">
+  <div class="top"><img src="assets/img/logo-dark.png" alt="凝聚運動顧問 CiCO STUDIO" width="141" height="26" style="display: block; height: 26px; width: auto"></div>
+  <section data-section="hero" aria-label="開場" class="hero">
+    <div class="en"><!--@race_badge--></div>
+    <h1><!--@race_h1--></h1>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="sub"><!--@race_sub--></p>
+    <div class="ph"><img src="assets/img/<!--@closing_image-->" alt="訓練師在跑步機旁錄下跑姿" fetchpriority="high"></div>
+    <!--@race_bar-->
+    <a href="<!--@booking_url-->" data-cta="hero" class="btn"><span>預約首次體驗 NT$<!--@price_first--></span><small><s>原價 NT$<!--@price_regular--></s>・120 分鐘・<!--@reschedule--></small></a>
+    <!--@trust-->
   </section>
   <!--@testimonial_top-->
   <!--@check_top-->
@@ -106,13 +123,13 @@ section[data-section="hero"].hero-direct{height:auto!important;min-height:0}
   <!--@race_timing-->
   <section data-section="price" style="padding: 80px 16px 0">
     <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">給第一次來的你</div>
-    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">兩個小時，<br>把一直痛的原因找出來。</h2>
+    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">兩個小時，<br>把卡住的地方找出來。</h2>
     <div style="margin-top: 24px; border-radius: 26px; background: #FFFFFF; border: 1px solid #E4E0D7; box-shadow: 0 10px 30px rgba(126,97,57,0.10)">
       <div style="padding: 26px 22px 24px; text-align: center">
         <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #ECE4D3; font-size: 13px; color: #7E6139; font-weight: 700">首次體驗價</div>
         <div style="font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; margin-top: 12px">NT$<!--@price_first--></div>
         <div style="font-size: 13px; color: #8A857B; margin-top: 8px"><s>原價 NT$<!--@price_regular--></s></div>
-        <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: #F9E7E0; color: #A44A33; font-size: 13px; font-weight: 700"><!--@offer_pill--></div>
+        <div class="pill"><!--@offer_pill--></div>
       </div>
       <div style="position: relative; border-top: 1.5px dashed #D9D1C1"><span aria-hidden="true" style="position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 13px; background: #F5F4F1; border: 1px solid #E4E0D7; box-sizing: border-box; clip-path: inset(0 0 0 50%)"></span><span aria-hidden="true" style="position: absolute; right: -13px; top: -13px; width: 26px; height: 26px; border-radius: 13px; background: #F5F4F1; border: 1px solid #E4E0D7; box-sizing: border-box; clip-path: inset(0 50% 0 0)"></span></div>
       <div style="padding: 22px 22px 24px">
@@ -139,18 +156,19 @@ section[data-section="hero"].hero-direct{height:auto!important;min-height:0}
     <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">沒有不值得問的問題<br>只怕好奇心還沒覺醒</h2>
     <!--@faq-->
   </section>
-  <section data-section="closing" style="position: relative; margin-top: 80px; height: 844px; overflow: hidden; background: #2C2B28; color: #F5F4F1; text-align: center">
-    <div aria-hidden="true" style="position: absolute; inset: 0"><img src="assets/img/<!--@closing_image-->" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"></div>
-    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,0.55) 0%, rgba(28,27,25,0.72) 45%, rgba(28,27,25,0.92) 100%)"></div>
-    <div style="position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%)">
-      <div style="font-size: 32px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em"><!--@closing_h--></div>
-      <div style="font-size: 22px; font-weight: 700; margin-top: 18px; color: #C9A97A"><!--@closing_sub--></div>
-    </div>
-    <div style="position: absolute; left: 16px; right: 16px; bottom: 120px; font-size: 12px; color: #A9A49A">© 凝聚運動顧問 · <a href="privacy.html" style="color: #D9D4CA; text-decoration: underline">隱私權政策</a></div>
+  <section data-section="closing" class="closing">
+    <h2><!--@closing_h--></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p><!--@closing_sub--></p>
+    <a href="<!--@booking_url-->" data-cta="closing" class="btn" style="max-width:360px;margin:26px auto 0"><span>預約首次體驗 NT$<!--@price_first--></span><small>120 分鐘・<!--@reschedule--></small></a>
+    <img src="assets/img/logo-dark.png" alt="" width="141" height="26" style="display: block; height: 24px; width: auto; margin: 56px auto 0; opacity: .85">
+    <div style="margin-top: 14px; font-size: 12px; color: #8A857B">© 凝聚運動顧問 · <a href="privacy.html" style="color: #6F5332; text-decoration: underline">隱私權政策</a></div>
+    <div class="rbar" aria-hidden="true"></div>
   </section>
-  <div class="sticky" style="display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(245,244,241,0.96); border-top: 1px solid #E4E0D7">
-    <a href="<!--@line_url-->" data-track="line_click" target="_blank" rel="noopener" aria-label="LINE 客服諮詢" style="display: flex; flex: 0 0 56px; height: 56px; border-radius: 28px; border: 1.5px solid #2C2B28; box-sizing: border-box; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">LINE</a>
-    <a href="<!--@booking_url-->" data-cta="sticky" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">預約首次體驗</span><span style="font-size: 11px">120 分鐘・NT$1,999</span></a>
+  <div class="sticky">
+    <div class="stk-cd" data-cd-label><small><!--@sticky_label--></small><span data-cd-mini>–</span></div>
+    <a href="<!--@line_url-->" data-track="line_click" target="_blank" rel="noopener" class="ghost" aria-label="LINE 諮詢">LINE 諮詢</a>
+    <a href="<!--@booking_url-->" data-cta="sticky" class="solid">預約體驗</a>
   </div>
 </div>
 <!--@race_script-->

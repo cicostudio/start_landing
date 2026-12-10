@@ -247,90 +247,103 @@ def r_testimonial(c):
 # ---------- 跑者賽季版（template: race） --------------------------------------
 
 def r_race(c):
-    """跑者賽季頁專用區塊。內容檔沒有 race 欄位時全部輸出空字串。"""
+    """跑者賽季頁專用區塊（紙感 × 大地彩虹）。內容檔沒有 race 欄位時全部輸出空字串。"""
     R = c.get('race') or {}
+    keys = ('race_badge', 'race_h1', 'race_sub', 'race_bar', 'check_top', 'check_mid', 'testimonial_top', 'race_timing',
+            'race_offer', 'offer_pill', 'closing_h', 'closing_sub', 'race_script', 'sticky_label')
     if not R:
-        return {k: '' for k in ('race_badge', 'race_h1', 'race_sub', 'race_bar', 'check_top', 'check_mid', 'testimonial_top',
-                                'race_timing', 'race_offer', 'offer_pill', 'closing_h', 'closing_sub', 'race_script')}
-    bk = c['links']['booking_url']
-    o = R['offer']
-    # 跑姿訊號清單
-    ck = R['check']
+        return {k: '' for k in keys}
+    bk, line = c['links']['booking_url'], c['links']['line_url']
+    o, ck, cd = R['offer'], R['check'], R['countdown']
+    first = esc(c['price']['first'])
+    timer = '<b data-d>–</b>天<b data-h>–</b>時<b data-m>–</b>分<b data-s>–</b>秒'
+    # 倒數：mode=race 依賽事切換（臺北馬→渣打馬）；mode=deadline 倒數到固定時間
+    bar = (f'<div class="blk" id="cdBox"><div class="en">{esc(cd.get("en", "COUNTDOWN"))}</div>'
+           f'<div class="cd-h" id="cdH">{esc(cd.get("label", ""))}</div>'
+           f'<div class="cd" role="timer" aria-live="off">還剩 {timer}</div>'
+           f'<div class="cd-s" id="cdS">{esc(cd.get("note", ""))}</div></div>')
     rows = ''.join(f'<label><input type="checkbox" class="chk-i" value="{esc(i["id"])}"><span>{esc(i["text"])}</span></label>' for i in ck['items'])
-    check = f"""<section data-section="check" data-label="跑姿訊號清單" style="padding: {ck.get('pad', '56px')} 16px 0">
-    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">{esc(ck['eyebrow'])}</div>
-    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">{ck['title']}</h2>
-    <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #45433E">{esc(ck['lead'])}</p>
+    check = f"""<section data-section="check" data-label="跑姿訊號清單" style="padding: {ck.get('pad', '72px')} 16px 0">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{ck['title']}</h2>
+    <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: #4A4740; text-align: center">{esc(ck['lead'])}</p>
     <div class="chk" role="group" aria-label="跑姿訊號">{rows}</div>
-    <div class="chk-res" aria-live="polite"><div id="chkN" style="font-size: 13px; font-weight: 700; color: #9FC9B4">勾了 0 個</div><div id="chkT" style="margin-top: 6px; font-size: 18px; font-weight: 900; line-height: 1.5">{esc(ck['results'][0])}</div>
-      <a href="{esc(bk)}" data-cta="check" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 54px; margin-top: 16px; border-radius: 27px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">錄下跑姿，看見卡點</span><span style="font-size: 11px; color: #D6E4DC">首次體驗 120 分鐘・NT${esc(c['price']['first'])}</span></a></div>
-    <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B">這份清單是跑姿觀察，不是醫療診斷。急性受傷或劇烈疼痛，請先就醫。</p>
+    <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">{esc(ck['results'][0])}</div>
+      <a href="{esc(bk)}" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>錄下跑姿，看見卡點</span><small style="color: #6F5332">首次體驗 120 分鐘・NT${first}</small></a></div>
+    <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">這份清單是跑姿觀察，不是醫療診斷。急性受傷或劇烈疼痛，請先就醫。</p>
   </section>
   """
     top = R.get('check_position') == 'top'
-    # 什麼時候來
     tl = ''.join(f'<div class="tl-i{" warn" if s.get("warn") else ""}"><b>{esc(s["when"])}</b><span>{esc(s["what"])}</span></div>' for s in R['timing']['steps'])
     timing = f"""<section data-section="timing" data-label="賽前賽後時機" style="padding: 80px 16px 0">
-    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">什麼時候來</div>
-    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">{R['timing']['title']}</h2>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RACE TIMING</div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{R['timing']['title']}</h2>
     <div class="tl">{tl}</div>
   </section>
   """
-    steps = ''.join(f'<div class="ofr-step"><i>{n}</i><div><b>{esc(t)}</b><span>{esc(s)}</span></div></div>' for n, (t, s) in enumerate(o['steps'], 1))
+    def step(n, s):
+        t, sub = s[0], s[1]
+        btn = f'<a href="{esc(line)}" data-track="line_click" target="_blank" rel="noopener">{esc(s[2])}</a>' if len(s) > 2 else ''
+        return f'<div class="ofr-step"><i>{n}</i><div><b>{esc(t)}</b><span>{esc(sub)}</span>{btn}</div></div>'
+    steps = ''.join(step(n, s) for n, s in enumerate(o['steps'], 1))
     offer = f"""<section data-section="offer" data-label="號碼布方案" style="padding: 80px 16px 0">
-    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">跑者季限定</div>
-    <h2 style="margin: 8px 0 0; font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em">憑號碼布，<br>體驗後解鎖跑者方案。</h2>
-    <div class="ofr">
-      <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(242,164,143,.18); color: #F2A48F; font-size: 13px; font-weight: 700">跑者專屬方案</div>
-      <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px"><span style="font-size: 46px; font-weight: 900; letter-spacing: -0.02em">NT${esc(o['price'])}</span><span style="font-size: 18px; font-weight: 700; color: #C9C5BC">／{esc(o['hours'])}</span></div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RUNNER PLAN</div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{o['title']}</h2>
+    <div class="blk" style="margin-top: 24px; padding: 30px 18px 22px">
+      <div class="en">RUNNER SEASON</div>
+      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 10px; white-space: nowrap"><span style="font-family: var(--fe); font-size: 44px; font-weight: 800; color: #D9C29A">NT${esc(o['price'])}</span><span style="font-size: 17px; font-weight: 700; color: #C9C5BC">／{esc(o['hours'])}</span></div>
       <div style="margin-top: 6px; font-size: 14px; line-height: 1.6; color: #C9C5BC">{esc(o['note'])}</div>
       <div class="ofr-steps">{steps}</div>
-      <a href="{esc(bk)}" data-cta="offer" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 58px; margin-top: 20px; border-radius: 29px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">先預約首次體驗</span><span style="font-size: 12px; color: #D6E4DC">120 分鐘・NT${esc(c['price']['first'])}・{esc(c['price']['reschedule'])}</span></a>
-      <div style="margin-top: 12px; font-size: 12px; line-height: 1.6; color: #A9A49A; text-align: center">{esc(o['fine'])}</div>
+      <a href="{esc(bk)}" data-cta="offer" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約首次體驗</span><small style="color: #6F5332">120 分鐘・NT${first}・{esc(c['price']['reschedule'])}</small></a>
+      <div style="margin-top: 12px; font-size: 12px; line-height: 1.6; color: #A9A49A">{esc(o['fine'])}</div>
     </div>
   </section>
   """
-    ev = json.dumps(R['events'], ensure_ascii=False)
+    cfg = json.dumps({'cd': cd, 'events': R.get('events', []), 'res': ck['results']}, ensure_ascii=False)
     script = """<script>
 (function () {
-  var EV = %s, DAY = 864e5;
-  function d0(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
-  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
-  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var next = null, past = null;
-  EV.forEach(function (e) { var d = d0(e.date), n = Math.round((d - today) / DAY); if (n >= 0 && !next) next = { e: e, d: d, n: n }; if (n < 0 && n >= -14) past = { e: e, d: d }; });
-  var bar = document.getElementById('raceBar');
-  if (bar) {
-    if (!next) bar.hidden = true;
-    else {
-      var last = new Date(next.d - 2 * DAY);
-      document.getElementById('rbN').firstChild.nodeValue = next.n === 0 ? '今天' : next.n;
-      document.getElementById('rbU').textContent = next.n === 0 ? '開跑' : '天';
-      document.getElementById('rbT').innerHTML = '<b>' + next.e.name + '</b> ' + md(next.d) + ' 開跑' +
-        (next.n >= 2 ? '<br>賽前調整，最晚 ' + md(last) + ' 完成' : '<br>賽前一天不做大調整，賽後來做恢復檢查') +
-        (past ? '<br>剛跑完' + past.e.short + '？賽後恢復檢查也適合' : '');
+  var C = %s, DAY = 864e5, box = document.getElementById('cdBox');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function at(s) { return new Date(s).getTime(); }
+  // 每場賽事的「賽前調整最佳時機」到賽前一天 00:00 為止（賽前一天不做大調整）
+  function target(now) {
+    if (C.cd.mode === 'deadline') { var t = at(C.cd.until); return t > now ? { t: t, h: C.cd.label, s: C.cd.note, mini: C.cd.mini } : null; }
+    for (var i = 0; i < C.events.length; i++) {
+      var e = C.events[i], t = at(e.date + 'T00:00:00+08:00') - DAY;
+      if (t > now) return { t: t, h: e.short + '賽前調整最佳時機！', s: e.name + ' ' + e.md + ' 開跑', mini: e.short + '賽前調整最佳時機' };
     }
+    return null;
   }
-  var box = document.querySelectorAll('.chk-i'), R = %s;
+  var miniL = document.querySelector('[data-cd-label] small'), mini = document.querySelector('[data-cd-mini]');
+  function tick() {
+    var now = Date.now(), T = target(now);
+    if (!T) { if (box) box.hidden = true; if (mini) mini.parentNode.hidden = true; return; }
+    var r = Math.max(0, Math.floor((T.t - now) / 1000)), d = Math.floor(r / 86400), h = Math.floor(r %% 86400 / 3600), m = Math.floor(r %% 3600 / 60), s = r %% 60;
+    if (box) {
+      document.getElementById('cdH').textContent = T.h; document.getElementById('cdS').textContent = T.s || '';
+      box.querySelector('[data-d]').textContent = d; box.querySelector('[data-h]').textContent = pad(h);
+      box.querySelector('[data-m]').textContent = pad(m); box.querySelector('[data-s]').textContent = pad(s);
+    }
+    if (mini) { miniL.textContent = T.mini; mini.innerHTML = d + '<i>天</i>' + pad(h) + '<i>時</i>' + pad(m) + '<i>分</i>' + pad(s) + '<i>秒</i>'; }
+  }
+  tick(); setInterval(tick, 1000);
+  var boxes = document.querySelectorAll('.chk-i');
   function upd(e) {
-    var n = 0; box.forEach(function (b) { if (b.checked) n++; });
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
     document.getElementById('chkN').textContent = '勾了 ' + n + ' 個';
-    document.getElementById('chkT').textContent = R[n >= 3 ? 2 : n >= 1 ? 1 : 0];
+    document.getElementById('chkT').textContent = C.res[n >= 3 ? 2 : n >= 1 ? 1 : 0];
     if (e && e.target.checked && window.track) track('check_tick', { signal: e.target.value, count: n });
   }
-  box.forEach(function (b) { b.addEventListener('change', upd); });
+  boxes.forEach(function (b) { b.addEventListener('change', upd); });
 })();
-</script>""" % (ev, json.dumps(ck['results'], ensure_ascii=False))
-    nxt = R['events'][0]
-    bar = (f'<div class="rb" id="raceBar"><div class="rb-n" id="rbN">–<small id="rbU">天</small></div>'
-           f'<div class="rb-t" id="rbT"><b>{esc(nxt["name"])}</b> 開跑倒數</div></div>')
+</script>""" % cfg
     return {
         'race_badge': esc(R['badge']), 'race_h1': R['h1'], 'race_sub': R['sub'], 'race_bar': bar,
         'check_top': check if top else '', 'check_mid': '' if top else check,
         'testimonial_top': r_testimonial(c) if c['meta'].get('testimonial_position') == 'after_hero' else '',
-        'race_timing': timing, 'race_offer': offer,
-        'offer_pill': f'憑號碼布・體驗後解鎖 NT${esc(o["price"])}／{esc(o["hours"])}',
+        'race_timing': timing, 'race_offer': offer, 'offer_pill': esc(o['pill']),
         'closing_h': R['closing'][0], 'closing_sub': R['closing'][1], 'race_script': script,
+        'sticky_label': esc(cd.get('mini', '')),
     }
 
 
