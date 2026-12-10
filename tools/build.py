@@ -284,7 +284,7 @@ def r_race(c):
     def step(n, s):
         t, sub = s[0], s[1]
         btn = f'<a href="{esc(line)}" data-track="line_click" target="_blank" rel="noopener">{esc(s[2])}</a>' if len(s) > 2 else ''
-        return f'<div class="ofr-step"><i>{n}</i><div><b>{esc(t)}</b><span>{esc(sub)}</span>{btn}</div></div>'
+        return f'<div class="ofr-step"><i>{n}</i><div><b>{esc(t)}</b>{f'<span>{esc(sub)}</span>' if sub else ''}{btn}</div></div>'
     steps = ''.join(step(n, s) for n, s in enumerate(o['steps'], 1))
     offer = f"""<section data-section="offer" data-label="號碼布方案" style="padding: 80px 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RUNNER PLAN</div>
@@ -295,7 +295,6 @@ def r_race(c):
         <canvas aria-hidden="true"></canvas>
         <div class="scr-hint" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#F5F4F1" stroke="#2C2B28" stroke-width="1.3" stroke-linejoin="round"><path d="M9 11V4.8a1.6 1.6 0 013.2 0V10l.1-1.2a1.6 1.6 0 013.1.3l.1.9.2-.6a1.5 1.5 0 012.9.5V14c0 4-2.6 7-6.4 7-2.4 0-4-1-5.3-3L4.3 14a1.5 1.5 0 012.4-1.8L9 14.6z"/></svg></div>
       </div>
-      <div class="scr-tip" id="scrTip">用手指刮刮看</div>
       <div class="ofr-steps">{steps}</div>
       <a href="{esc(bk)}" data-cta="offer" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約首次體驗</span><small style="color: #6F5332">{esc(c['price']['reschedule'])}</small></a>
       <div style="margin-top: 12px; font-size: 12px; line-height: 1.6; color: #A9A49A">{esc(o['fine'])}</div>
@@ -341,7 +340,7 @@ def r_race(c):
   // 刮刮卡：抹開金箔看到跑者價
   var sc = document.getElementById('scr');
   if (sc) {
-    var cv = sc.querySelector('canvas'), cx = cv.getContext('2d'), tip = document.getElementById('scrTip'), done = false, down = false, last = null, touched = false, moves = 0;
+    var cv = sc.querySelector('canvas'), cx = cv.getContext('2d'), done = false, down = false, last = null, touched = false, moves = 0;
     function paint() {
       var w = sc.clientWidth, h = sc.clientHeight, r = window.devicePixelRatio || 1;
       cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0);
@@ -349,10 +348,8 @@ def r_race(c):
       g.addColorStop(0, '#E2BE74'); g.addColorStop(.45, '#B08A55'); g.addColorStop(.55, '#D9C29A'); g.addColorStop(1, '#9C7A4B');
       cx.globalCompositeOperation = 'source-over'; cx.fillStyle = g; cx.fillRect(0, 0, w, h);
       for (var i = 0; i < w * h / 90; i++) { cx.fillStyle = 'rgba(255,255,255,' + Math.random() * .16 + ')'; cx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2); }
-      var C7 = ['#A8432F', '#C77B3B', '#D2A645', '#6E8B57', '#3F7C73', '#3E5B78', '#6C5486'];
-      C7.forEach(function (c, i) { cx.fillStyle = c; cx.beginPath(); cx.arc(w / 2 - 36 + i * 12, h - 13, 3.2, 0, 7); cx.fill(); });
       cx.fillStyle = '#4A3720'; cx.font = '900 19px "Noto Sans TC",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.fillText('刮開看跑者價', w / 2, h / 2 - 6);
+      cx.fillText('刮開看優惠', w / 2, h / 2);
     }
     function pos(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
     function line(a, b) { cx.globalCompositeOperation = 'destination-out'; cx.lineWidth = 34; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
@@ -371,7 +368,7 @@ def r_race(c):
       }
     }
     function reveal(how) {
-      if (done) return; done = true; sc.classList.add('open'); tip.style.visibility = 'hidden';
+      if (done) return; done = true; sc.classList.add('open');
       burst(); if (window.track) track('scratch_reveal', { how: how });
     }
     function start(e) { if (done) return; down = true; last = pos(e); if (!touched) { touched = true; sc.classList.add('touched'); } cv.setPointerCapture && cv.setPointerCapture(e.pointerId); }
