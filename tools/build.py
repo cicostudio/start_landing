@@ -261,16 +261,15 @@ def r_race(c):
     bar = (f'<div class="blk" id="cdBox"><div class="en">{esc(cd.get("en", "COUNTDOWN"))}</div>'
            f'<div class="cd-h" id="cdH">{esc(cd.get("label", ""))}</div>'
            f'<div class="cd" role="timer" aria-live="off">還剩 {timer}</div>'
-           f'<div class="cd-s" id="cdS">{esc(cd.get("note", ""))}</div></div>')
+           f'<div class="cd-s" id="cdS" hidden></div></div>')
     rows = ''.join(f'<label><input type="checkbox" class="chk-i" value="{esc(i["id"])}"><span>{esc(i["text"])}</span></label>' for i in ck['items'])
     check = f"""<section data-section="check" data-label="跑姿訊號清單" style="padding: {ck.get('pad', '72px')} 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{ck['title']}</h2>
-    <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: #4A4740; text-align: center">{esc(ck['lead'])}</p>
     <div class="chk" role="group" aria-label="跑姿訊號">{rows}</div>
     <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">{esc(ck['results'][0])}</div>
       <a href="{esc(bk)}" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>錄下跑姿，看見卡點</span><small style="color: #6F5332">首次體驗 120 分鐘・NT${first}</small></a></div>
-    <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">這份清單是跑姿觀察，不是醫療診斷。急性受傷或劇烈疼痛，請先就醫。</p>
+    <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">急性受傷或劇烈疼痛，請先就醫。</p>
   </section>
   """
     top = R.get('check_position') == 'top'
@@ -290,11 +289,9 @@ def r_race(c):
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RUNNER PLAN</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{o['title']}</h2>
     <div class="blk" style="margin-top: 24px; padding: 30px 18px 22px">
-      <div class="en">RUNNER SEASON</div>
-      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 10px; white-space: nowrap"><span style="font-family: var(--fe); font-size: 44px; font-weight: 800; color: #D9C29A">NT${esc(o['price'])}</span><span style="font-size: 17px; font-weight: 700; color: #C9C5BC">／{esc(o['hours'])}</span></div>
-      <div style="margin-top: 6px; font-size: 14px; line-height: 1.6; color: #C9C5BC">{esc(o['note'])}</div>
+      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; white-space: nowrap"><span style="font-family: var(--fe); font-size: 44px; font-weight: 800; color: #D9C29A">NT${esc(o['price'])}</span><span style="font-size: 17px; font-weight: 700; color: #C9C5BC">／{esc(o['hours'])}</span></div>
       <div class="ofr-steps">{steps}</div>
-      <a href="{esc(bk)}" data-cta="offer" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約首次體驗</span><small style="color: #6F5332">120 分鐘・NT${first}・{esc(c['price']['reschedule'])}</small></a>
+      <a href="{esc(bk)}" data-cta="offer" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約首次體驗</span><small style="color: #6F5332">{esc(c['price']['reschedule'])}</small></a>
       <div style="margin-top: 12px; font-size: 12px; line-height: 1.6; color: #A9A49A">{esc(o['fine'])}</div>
     </div>
   </section>
@@ -310,7 +307,7 @@ def r_race(c):
     if (C.cd.mode === 'deadline') { var t = at(C.cd.until); return t > now ? { t: t, h: C.cd.label, s: C.cd.note, mini: C.cd.mini } : null; }
     for (var i = 0; i < C.events.length; i++) {
       var e = C.events[i], t = at(e.date + 'T00:00:00+08:00') - DAY;
-      if (t > now) return { t: t, h: e.short + '賽前調整最佳時機！', s: e.name + ' ' + e.md + ' 開跑', mini: e.short + '賽前調整最佳時機' };
+      if (t > now) return { t: t, h: e.short + '賽前調整最佳時機！', mini: e.short + '賽前調整最佳時機' };
     }
     return null;
   }
@@ -320,7 +317,7 @@ def r_race(c):
     if (!T) { if (box) box.hidden = true; if (mini) mini.parentNode.hidden = true; return; }
     var r = Math.max(0, Math.floor((T.t - now) / 1000)), d = Math.floor(r / 86400), h = Math.floor(r %% 86400 / 3600), m = Math.floor(r %% 3600 / 60), s = r %% 60;
     if (box) {
-      document.getElementById('cdH').textContent = T.h; document.getElementById('cdS').textContent = T.s || '';
+      document.getElementById('cdH').textContent = T.h; var S = document.getElementById('cdS'); S.textContent = T.s || ''; S.hidden = !T.s;
       box.querySelector('[data-d]').textContent = d; box.querySelector('[data-h]').textContent = pad(h);
       box.querySelector('[data-m]').textContent = pad(m); box.querySelector('[data-s]').textContent = pad(s);
     }
