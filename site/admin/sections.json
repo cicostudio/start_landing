@@ -121,6 +121,12 @@
     "base": "view-yuanli"
    },
    {
+    "k": "yuanli-teacher",
+    "label": "本課講師",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
     "k": "yuanli-levels",
     "label": "三個等級",
     "sub": true,
@@ -188,6 +194,12 @@
    {
     "k": "anmo-story",
     "label": "課程故事",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-anmo"
    },
@@ -263,6 +275,12 @@
     "base": "view-shunshi"
    },
    {
+    "k": "shunshi-teacher",
+    "label": "本課講師",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
     "k": "shunshi-levels",
     "label": "三個等級",
     "sub": true,
@@ -334,6 +352,12 @@
     "base": "view-xunlian"
    },
    {
+    "k": "xunlian-teacher",
+    "label": "本課講師",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
     "k": "xunlian-levels",
     "label": "三個等級",
     "sub": true,
@@ -401,6 +425,12 @@
    {
     "k": "shoufa-story",
     "label": "課程故事",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-shoufa"
    },
