@@ -69,6 +69,22 @@ button{font:inherit;cursor:pointer}
 .stg .en{font-size:10px;letter-spacing:.24em}
 .stg b{display:block;margin-top:6px;font-size:19px;font-weight:900;letter-spacing:.04em}
 .stg span{display:block;margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.scr{position:relative;height:84px;margin:4px auto 0;max-width:300px;border-radius:12px;outline:none}
+.scr:focus-visible{box-shadow:0 0 0 3px #D9C29A}
+.scr-price{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;touch-action:none;cursor:grab;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:opacity .5s ease,transform .5s ease;animation:scrNudge 3.2s ease-in-out 1.2s infinite}
+.scr.touched canvas{animation:none}
+.scr.open canvas{opacity:0;transform:scale(1.04);pointer-events:none}
+.scr.open .scr-price{animation:scrPop .5s cubic-bezier(.3,1.6,.5,1)}
+.scr-hint{position:absolute;left:50%;top:52%;pointer-events:none;animation:scrSwipe 2.2s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.scr.touched .scr-hint,.scr.open .scr-hint{display:none}
+.scr-tip{margin-top:10px;font-size:13px;font-weight:700;color:#D9C29A;letter-spacing:.08em}
+.scr-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;animation:scrDot .9s ease-out forwards}
+@keyframes scrSwipe{0%{transform:translate(-70px,0) rotate(-12deg);opacity:0}15%{opacity:1}50%{transform:translate(40px,-6px) rotate(8deg)}85%{opacity:1}100%{transform:translate(-70px,0) rotate(-12deg);opacity:0}}
+@keyframes scrNudge{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-1.6deg)}92%{transform:rotate(1.6deg)}95%{transform:rotate(-.8deg)}}
+@keyframes scrPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes scrDot{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scr canvas,.scr-hint{animation:none}}
 .tl{position:relative;margin:24px auto 0;padding-left:28px;max-width:400px}
 .tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#DCD7CD}
 .tl-i{position:relative;padding:0 0 22px}
