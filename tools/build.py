@@ -270,7 +270,7 @@ def r_race(c):
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{ck['title']}</h2>
     <div class="chk" role="group" aria-label="跑姿訊號">{rows}</div>
     <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">{esc(ck['results'][0])}</div>
-      <a href="{esc(bk)}" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>錄下跑姿，看見卡點</span><small style="color: #6F5332">首次體驗 120 分鐘・NT${first}</small></a></div>
+      <a href="{esc(bk)}" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>{esc(ck.get('cta', '錄下跑姿，看見卡點'))}</span><small style="color: #6F5332">首次體驗 120 分鐘・NT${first}</small></a></div>
     <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">急性受傷或劇烈疼痛，請先就醫。</p>
   </section>
   """
