@@ -202,5 +202,8 @@
       "他們怎麼說",
       "IN THEIR WORDS"
     ]
-  ]
+  ],
+  "links": {
+    "booking_url": "https://s.cicostudio.com/a/race"
+  }
 }
