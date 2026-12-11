@@ -130,6 +130,8 @@ def r_hero_extra(c):
 
 
 CMP_ICONS = {
+    'timer': '<circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9.5 2h5M12 2v3"></path>',
+    'trend': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path>',
     'rest': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>',
     'massage': '<path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 12.5a1.5 1.5 0 012.5-1.5L8 13"></path>',
     'stretch': '<circle cx="15" cy="4.5" r="2"></circle><path d="M14 8l-3.5 6 4 3v5M10.5 14L5 16M14 8l5.5 3"></path>',
@@ -149,7 +151,7 @@ def r_compare(c):
         ico = (f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E6139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                f'{CMP_ICONS.get(r.get("icon"), "")}</svg>')
         cards += (f'<div class="cmp-card"><div class="cmp-top"><span class="cmp-ico">{ico}</span>'
-                  f'<span class="cmp-name"><small>你試過</small><b>{esc(r["name"])}</b></span>'
+                  f'<span class="cmp-name"><small>{esc(c.get("compare_label", "你試過"))}</small><b>{esc(r["name"])}</b></span>'
                   f'<span class="cmp-res">{LOOP}{esc(r["result"])}</span></div>'
                   f'<div class="cmp-fix">{CHECK}<span><b>凝聚</b>{esc(r["fix"])}</span></div></div>')
     way = c.get('compare_way')
