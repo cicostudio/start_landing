@@ -196,5 +196,11 @@
         "練到留住"
       ]
     ]
-  }
+  },
+  "text_overrides": [
+    [
+      "他們怎麼說",
+      "IN THEIR WORDS"
+    ]
+  ]
 }
