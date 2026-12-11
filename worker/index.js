@@ -174,7 +174,7 @@ export class Analytics extends DurableObject {
 
   // 互動事件：有這些就不算跳出
   static INTER = new Set(['booking_click', 'line_click', 'faq_open', 'store_expand', 'store_map_click', 'xsell_expand', 'xsell_pick',
-    'case_view', 'testimonial_view', 'xsell_group', 'xsell_cert', 'animation_toggle', 'hero_step_click', 'check_tick', 'scratch_reveal']);
+    'case_view', 'testimonial_view', 'xsell_group', 'xsell_cert', 'animation_toggle', 'hero_step_click', 'check_tick', 'scratch_reveal', 'what_expand']);
 
   async ingest(list) {
     const now = Date.now();

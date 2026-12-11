@@ -78,7 +78,7 @@
   //   ViewPrice：  看到價格區
   // 在 Meta 用這兩個事件建自訂受眾，名單只留真的看過內容的人。後台勾「不計入」的裝置不送。
   var INTERACT = { booking_click: 1, line_click: 1, faq_open: 1, store_expand: 1, store_map_click: 1, xsell_expand: 1, xsell_pick: 1,
-    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1, check_tick: 1, scratch_reveal: 1 };
+    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1, check_tick: 1, scratch_reveal: 1, what_expand: 1 };
   var MARK = {};
   try { MARK = JSON.parse(sessionStorage.getItem('nj_mark') || '{}'); if (MARK.sid !== SID) MARK = { sid: SID }; } catch (e) { MARK = { sid: SID }; }
   function once(key, fn) {
