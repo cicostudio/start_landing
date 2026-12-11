@@ -39,7 +39,11 @@ button{font:inherit;cursor:pointer}
 .d7 i{width:9px;height:9px;border-radius:50%}
 .d7 i:nth-child(1){background:#A8432F}.d7 i:nth-child(2){background:#C77B3B}.d7 i:nth-child(3){background:#D2A645}.d7 i:nth-child(4){background:#6E8B57}.d7 i:nth-child(5){background:#3F7C73}.d7 i:nth-child(6){background:#3E5B78}.d7 i:nth-child(7){background:#6C5486}
 .top{display:flex;justify-content:center;padding:18px 16px 0}
-.page section.hero,.page section.closing{height:auto!important;min-height:0!important}
+.page section.hero,.page sectionhtml{scroll-behavior:smooth}
+.hook{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:700;color:var(--bzd);letter-spacing:.04em}
+.hook span{display:inline-block;animation:hookBob 1.6s ease-in-out infinite}
+@keyframes hookBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.closing{height:auto!important;min-height:0!important}
 .hero{padding:30px 18px 8px;text-align:center}
 .hero h1{margin:12px 0 0;font-size:34px;font-weight:900;line-height:1.3;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
 .hero h1 em,.sh em{font-style:normal;color:var(--bz)}
@@ -150,6 +154,7 @@ button{font:inherit;cursor:pointer}
     <div class="blk" id="cdBox"><div class="en">RACE COUNTDOWN</div><div class="cd-h" id="cdH">台北馬賽前調整最佳時機！</div><div class="cd" role="timer" aria-live="off">還剩 <b data-d>–</b>天<b data-h>–</b>時<b data-m>–</b>分<b data-s>–</b>秒</div><div class="cd-s" id="cdS" hidden></div></div>
     <a href="https://s.cicostudio.com/a/20261103-runner" data-cta="hero" class="btn"><span>預約首次體驗 NT$1,999</span><small><s>原價 NT$5,000</s>・120 分鐘・免費改期</small></a>
     <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #E4E0D7"><img src="/one/assets/img/voice-01.jpg?v=aeb78135" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 2px rgba(245,244,241,.35)">亞運鐵人三項國手潘子易也在這裡調整</div>
+    
   </section>
   
   
@@ -219,7 +224,7 @@ button{font:inherit;cursor:pointer}
     </div>
   </section>
   
-  <section data-section="check" data-label="跑姿訊號清單" style="padding: 72px 16px 0">
+  <section id="check" data-section="check" data-label="跑姿訊號清單" style="padding: 72px 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">這 5 個訊號，<br>代表力線可能卡住了。</h2>
     <div class="chk" role="group" aria-label="跑姿訊號"><label><input type="checkbox" class="chk-i" value="heavy"><span>落地聲音很重，像在「踩」地</span></label><label><input type="checkbox" class="chk-i" value="sole"><span>一邊鞋底磨得特別快</span></label><label><input type="checkbox" class="chk-i" value="late"><span>跑到後段，總是同一個地方先緊</span></label><label><input type="checkbox" class="chk-i" value="stride"><span>配速一拉高，步幅就打不開</span></label><label><input type="checkbox" class="chk-i" value="sway"><span>看錄影，骨盆或肩膀左右晃</span></label></div>

@@ -39,7 +39,11 @@ button{font:inherit;cursor:pointer}
 .d7 i{width:9px;height:9px;border-radius:50%}
 .d7 i:nth-child(1){background:#A8432F}.d7 i:nth-child(2){background:#C77B3B}.d7 i:nth-child(3){background:#D2A645}.d7 i:nth-child(4){background:#6E8B57}.d7 i:nth-child(5){background:#3F7C73}.d7 i:nth-child(6){background:#3E5B78}.d7 i:nth-child(7){background:#6C5486}
 .top{display:flex;justify-content:center;padding:18px 16px 0}
-.page section.hero,.page section.closing{height:auto!important;min-height:0!important}
+.page section.hero,.page sectionhtml{scroll-behavior:smooth}
+.hook{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:700;color:var(--bzd);letter-spacing:.04em}
+.hook span{display:inline-block;animation:hookBob 1.6s ease-in-out infinite}
+@keyframes hookBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.closing{height:auto!important;min-height:0!important}
 .hero{padding:30px 18px 8px;text-align:center}
 .hero h1{margin:12px 0 0;font-size:34px;font-weight:900;line-height:1.3;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
 .hero h1 em,.sh em{font-style:normal;color:var(--bz)}
@@ -150,6 +154,7 @@ button{font:inherit;cursor:pointer}
     <div class="blk" id="cdBox"><div class="en">LIMITED TIME</div><div class="cd-h" id="cdH">現在就讓跑步順起來！</div><div class="cd" role="timer" aria-live="off">還剩 <b data-d>–</b>天<b data-h>–</b>時<b data-m>–</b>分<b data-s>–</b>秒</div><div class="cd-s" id="cdS" hidden></div></div>
     <a href="https://s.cicostudio.com/a/20261103-runner" data-cta="hero" class="btn"><span>預約首次體驗 NT$1,999</span><small><s>原價 NT$5,000</s>・120 分鐘・免費改期</small></a>
     
+    
   </section>
   <section data-section="testimonials" style="padding: 80px 16px 0">
     <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7E6139">他們怎麼說</div>
@@ -219,7 +224,7 @@ button{font:inherit;cursor:pointer}
     <a href="https://s.cicostudio.com/a/20261103-runner" data-cta="cases" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; margin-top: 20px; border-radius: 28px; background: #2F6B55; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">我也想找出卡點</span><span style="font-size: 11px; color: #D6E4DC">首次體驗 120 分鐘・NT$1,999</span></a>
   </section>
   
-  <section data-section="check" data-label="跑姿訊號清單" style="padding: 72px 16px 0">
+  <section id="check" data-section="check" data-label="跑姿訊號清單" style="padding: 72px 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">這些時刻，<br>你也踩過煞車嗎？</h2>
     <div class="chk" role="group" aria-label="跑姿訊號"><label><input type="checkbox" class="chk-i" value="sore"><span>強度課前，擔心隔天鐵腿</span></label><label><input type="checkbox" class="chk-i" value="old"><span>一有緊繃，就怕舊傷回來</span></label><label><input type="checkbox" class="chk-i" value="late"><span>後段想追，腳卻不聽使喚</span></label><label><input type="checkbox" class="chk-i" value="hr"><span>看到心率升高，就先放慢</span></label><label><input type="checkbox" class="chk-i" value="goal"><span>練了一季，還是不敢設更快的目標</span></label></div>

@@ -252,7 +252,7 @@ def r_race(c):
     """跑者賽季頁專用區塊（紙感 × 大地彩虹）。內容檔沒有 race 欄位時全部輸出空字串。"""
     R = c.get('race') or {}
     keys = ('race_badge', 'race_h1', 'race_sub', 'race_bar', 'check_top', 'check_mid', 'testimonial_top', 'race_timing',
-            'race_offer', 'offer_pill', 'closing_h', 'closing_sub', 'race_script', 'sticky_label')
+            'race_offer', 'offer_pill', 'closing_h', 'closing_sub', 'race_script', 'sticky_label', 'hero_cta', 'hero_cta_small', 'hero_hook')
     if not R:
         return {k: '' for k in keys}
     bk, line = c['links']['booking_url'], c['links']['line_url']
@@ -265,7 +265,7 @@ def r_race(c):
            f'<div class="cd" role="timer" aria-live="off">還剩 {timer}</div>'
            f'<div class="cd-s" id="cdS" hidden></div></div>')
     rows = ''.join(f'<label><input type="checkbox" class="chk-i" value="{esc(i["id"])}"><span>{esc(i["text"])}</span></label>' for i in ck['items'])
-    check = f"""<section data-section="check" data-label="跑姿訊號清單" style="padding: {ck.get('pad', '72px')} 16px 0">
+    check = f"""<section id="check" data-section="check" data-label="跑姿訊號清單" style="padding: {ck.get('pad', '72px')} 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">{ck['title']}</h2>
     <div class="chk" role="group" aria-label="跑姿訊號">{rows}</div>
@@ -391,6 +391,9 @@ def r_race(c):
         'race_timing': timing, 'race_offer': offer, 'offer_pill': esc(o['pill']),
         'closing_h': R['closing'][0], 'closing_sub': R['closing'][1], 'race_script': script,
         'sticky_label': esc(cd.get('mini', '')),
+        'hero_cta': esc(R.get('cta') or f"預約首次體驗 NT${first}"),
+        'hero_cta_small': R.get('cta_small') or f"<s>原價 NT${esc(c['price']['regular'])}</s>・120 分鐘・{esc(c['price']['reschedule'])}",
+        'hero_hook': (f'<a href="#{esc(R["hook"]["to"])}" class="hook">{esc(R["hook"]["text"])}<span aria-hidden="true">↓</span></a>' if R.get('hook') else ''),
     }
 
 
