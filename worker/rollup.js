@@ -13,7 +13,8 @@ export const HISTORY_CACHE_MS = 60 * 1000;
 export const YDAY_GRACE_MS = 30 * 60 * 1000;
 export const BACKFILL_GAP_MS = 20 * 1000;
 
-export const INTER_NAMES = ['hero_step_click', 'faq_open', 'store_expand', 'store_map_click', 'xsell_expand', 'xsell_pick', 'case_view', 'testimonial_view', 'line_click', 'xsell_group', 'xsell_cert', 'check_tick', 'scratch_reveal', 'what_expand'];
+export const INTER_NAMES = ['hero_step_click', 'faq_open', 'store_expand', 'store_map_click', 'xsell_expand', 'xsell_pick', 'case_view', 'testimonial_view', 'line_click', 'xsell_group', 'xsell_cert', 'check_tick', 'scratch_reveal', 'what_expand',
+  'ui_click', 'nav_hub', 'bodymap_select', 'plan_click', 'sticky_plan_click', 'offer_click', 'instructor_cv_open', 'instructor_swipe'];
 const INTER = new Set(INTER_NAMES);
 export const CHANNELS = new Set(['meta_paid', 'meta_organic', 'line', 'google', 'google_paid', 'direct', 'other']);
 

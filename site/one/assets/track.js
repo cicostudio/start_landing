@@ -78,7 +78,8 @@
   //   ViewPrice：  看到價格區
   // 在 Meta 用這兩個事件建自訂受眾，名單只留真的看過內容的人。後台勾「不計入」的裝置不送。
   var INTERACT = { booking_click: 1, line_click: 1, faq_open: 1, store_expand: 1, store_map_click: 1, xsell_expand: 1, xsell_pick: 1,
-    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1, check_tick: 1, scratch_reveal: 1, what_expand: 1 };
+    case_view: 1, testimonial_view: 1, xsell_group: 1, xsell_cert: 1, hero_step_click: 1, check_tick: 1, scratch_reveal: 1, what_expand: 1,
+    ui_click: 1, nav_hub: 1, bodymap_select: 1, plan_click: 1, sticky_plan_click: 1, offer_click: 1, instructor_cv_open: 1, instructor_swipe: 1 };
   var MARK = {};
   try { MARK = JSON.parse(sessionStorage.getItem('nj_mark') || '{}'); if (MARK.sid !== SID) MARK = { sid: SID }; } catch (e) { MARK = { sid: SID }; }
   function once(key, fn) {
@@ -113,13 +114,16 @@
   window.addEventListener('pagehide', function () { if (shown) leave(); });
   var KEYOF = { section_view: 'section', scroll_depth: 'percent', booking_click: 'cta_location', faq_open: 'question',
     store_expand: 'store', store_map_click: 'store', xsell_pick: 'course', xsell_expand: 'course_type',
-    case_view: 'case_id', testimonial_view: 'name', hero_step_click: 'step', check_tick: 'signal', scratch_reveal: 'how' };
+    case_view: 'case_id', testimonial_view: 'name', hero_step_click: 'step', check_tick: 'signal', scratch_reveal: 'how',
+    ui_click: 'el', bodymap_select: 'part', plan_click: 'cta_location', offer_click: 'cta_location', instructor_cv_open: 'instructor', instructor_swipe: 'instructor', animation_toggle: 'state' };
 
   // ---- one call for every event -----------------------------------------
   // opts.meta  = Meta standard event name (or 'custom:Name')
   // opts.line  = LINE conversion type
+  var lastTrack = 0;
   window.track = function (name, params, opts) {
     params = params || {}; opts = opts || {};
+    if (name !== 'section_view' && name !== 'scroll_depth' && name !== 'ui_click') lastTrack = Date.now();
     params.page_type = S.page;
     try { gtag('event', name, Object.assign({ transport_type: 'beacon' }, params)); } catch (e) {}
     if (opts.meta && window.fbq) {
@@ -135,4 +139,23 @@
     });
     if (window.NJ_DEBUG) console.log('[track]', name, params, opts);
   };
+
+  // ---- 補漏：任何點擊若沒有專屬事件，記一筆 ui_click（區塊｜按鈕文字），後台「互動明細」看得到每個元素 ----
+  var SEL = 'a[href],button,summary,label,input,select,[role=button],[role=tab],[data-track],[onclick],canvas';
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest(SEL);
+    if (!el) return;
+    if (el.matches('input[type=checkbox],input[type=radio]') && el.closest('label')) return;  // label 那次已算
+    var t0 = Date.now();
+    setTimeout(function () {
+      if (lastTrack >= t0) return;  // 已有專屬事件
+      var sec = el.closest('[data-section]');
+      var s = sec ? sec.getAttribute('data-section') : (location.hash.slice(1) || 'page');
+      var lab = el.getAttribute('data-track') || el.getAttribute('aria-label') || (el.innerText || el.value || el.getAttribute('alt') || el.tagName).replace(/\s+/g, ' ').trim();
+      if (el.matches('summary') && el.parentElement && el.parentElement.open === false) lab += '（收合）';
+      var box = el.matches('input[type=checkbox]') ? el : (el.matches('label') && el.control && el.control.type === 'checkbox' ? el.control : null);
+      if (box && !box.checked) lab += '（取消）';
+      window.track('ui_click', { el: (s + '｜' + lab).slice(0, 100), link_url: el.getAttribute('href') || '' });
+    }, 400);
+  }, true);
 })();
