@@ -44,6 +44,7 @@ button{font:inherit;cursor:pointer}
 .hook span{display:inline-block;animation:hookBob 1.6s ease-in-out infinite}
 @keyframes hookBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .closing{height:auto!important;min-height:0!important}
+[data-section="hero"].hero{height:auto!important}
 .hero{padding:30px 18px 8px;text-align:center}
 .hero h1{margin:12px 0 0;font-size:34px;font-weight:900;line-height:1.3;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
 .hero h1 em,.sh em{font-style:normal;color:var(--bz)}
@@ -158,7 +159,7 @@ details.what[open] .what-sign{transform:rotate(45deg)}
     <p class="sub" style="margin-top:12px">用兩小時的賽後恢復，<br>迎接下一次自我超越吧。</p>
     <div class="ph"><img src="/one/assets/img/flow-1.jpg?v=4ca7fa2f" alt="訓練師在跑步機旁錄下跑姿" fetchpriority="high"></div>
     <div class="blk" id="cdBox"><div class="en">LIMITED TIME</div><div class="cd-h" id="cdH">跑者方案 12/31 23:59 截止</div><div class="cd" role="timer" aria-live="off">還剩 <b data-d>–</b>天<b data-h>–</b>時<b data-m>–</b>分<b data-s>–</b>秒</div><div class="cd-s" id="cdS" hidden></div></div>
-    <a href="https://s.cicostudio.com/a/race" data-cta="hero" class="btn"><span>預約首次體驗 NT$1,999</span><small><s>原價 NT$5,000</s>・120 分鐘・免費改期</small></a>
+    <a href="https://s.cicostudio.com/a/race" data-cta="hero" class="btn"><span>先預約賽後恢復 NT$1,999</span><small><s>原價 NT$5,000</s>・120 分鐘・免費改期</small></a>
     <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #E4E0D7"><img src="/one/assets/img/voice-01.jpg?v=aeb78135" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 2px rgba(245,244,241,.35)">亞運鐵人三項國手潘子易也在這裡調整</div>
     
   </section>
@@ -261,6 +262,7 @@ details.what[open] .what-sign{transform:rotate(45deg)}
   <section id="check" data-section="check" data-label="賽後訊號清單" style="padding: 72px 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">賽後這 5 個訊號，<br>代表身體正在代償。</h2>
+    <p style="margin: 10px 0 0; font-size: 15px; color: #6F5332; font-weight: 700">跑完台北馬，再回來勾勾看。</p>
     <div class="chk" role="group" aria-label="賽後訊號"><label><input type="checkbox" class="chk-i" value="stairs"><span>下樓梯時，大腿特別痠</span></label><label><input type="checkbox" class="chk-i" value="uneven"><span>左右兩邊痠得不一樣</span></label><label><input type="checkbox" class="chk-i" value="cramp"><span>抽筋過的地方，現在還緊</span></label><label><input type="checkbox" class="chk-i" value="gait"><span>走路的樣子，跟賽前不一樣</span></label><label><input type="checkbox" class="chk-i" value="linger"><span>過了好幾天，同一處還在緊</span></label></div>
     <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">都沒中，恢復得不錯！</div>
       <a href="https://s.cicostudio.com/a/race" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>錄下跑姿，看見卡點</span><small style="color: #6F5332">首次體驗 120 分鐘・NT$1,999</small></a></div>
@@ -270,7 +272,7 @@ details.what[open] .what-sign{transform:rotate(45deg)}
   <section data-section="stages" data-label="跑者四階段" style="padding: 0 16px">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">RUNNER CYCLE</div>
     <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">結構功能整合，<br>幫助不同階段的你。</h2>
-    <div class="stgs"><div class="stg" style="--sc: #3F7C73"><i class="here">你在這裡</i><div class="en">RECOVERY</div><b>賽後恢復期</b><span>檢查完賽後代償，<br>找回左右平衡。</span></div><div class="stg" style="--sc: #A8432F"><div class="en">PEAK</div><b>訓練巔峰期</b><span>撐開累積的緊繃，<br>守住跑姿。</span></div><div class="stg" style="--sc: #D2A645"><div class="en">TAPER</div><b>賽前減量期</b><span>理順卡點，<br>輕盈上場。</span></div><div class="stg" style="--sc: #6C5486"><div class="en">OFF-SEASON</div><b>休賽過渡期</b><span>重建結構與發力，<br>為下一季打底。</span></div></div>
+    <div class="stgs"><div class="stg" style="--sc: #3F7C73"><i class="here">下一站</i><div class="en">RECOVERY</div><b>賽後恢復期</b><span>檢查完賽後代償，<br>找回左右平衡。</span></div><div class="stg" style="--sc: #A8432F"><div class="en">PEAK</div><b>訓練巔峰期</b><span>撐開累積的緊繃，<br>守住跑姿。</span></div><div class="stg" style="--sc: #D2A645"><div class="en">TAPER</div><b>賽前減量期</b><span>理順卡點，<br>輕盈上場。</span></div><div class="stg" style="--sc: #6C5486"><div class="en">OFF-SEASON</div><b>休賽過渡期</b><span>重建結構與發力，<br>為下一季打底。</span></div></div>
   </section>
   
   <section data-section="price" style="padding: 80px 16px 0">
