@@ -97,8 +97,8 @@
     "base": "view-yuanli"
    },
    {
-    "k": "yuanli-price",
-    "label": "超早鳥方案",
+    "k": "yuanli-ebstrip",
+    "label": "超早鳥倒數條",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -139,6 +139,12 @@
     "base": "view-yuanli"
    },
    {
+    "k": "yuanli-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
     "k": "yuanli-group",
     "label": "揪團報名",
     "sub": true,
@@ -174,8 +180,8 @@
     "base": "view-anmo"
    },
    {
-    "k": "anmo-price",
-    "label": "超早鳥方案",
+    "k": "anmo-ebstrip",
+    "label": "超早鳥倒數條",
     "sub": true,
     "base": "view-anmo"
    },
@@ -216,6 +222,12 @@
     "base": "view-anmo"
    },
    {
+    "k": "anmo-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
     "k": "anmo-group",
     "label": "揪團報名",
     "sub": true,
@@ -251,8 +263,8 @@
     "base": "view-shunshi"
    },
    {
-    "k": "shunshi-price",
-    "label": "超早鳥方案",
+    "k": "shunshi-ebstrip",
+    "label": "超早鳥倒數條",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -293,6 +305,12 @@
     "base": "view-shunshi"
    },
    {
+    "k": "shunshi-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
     "k": "shunshi-group",
     "label": "揪團報名",
     "sub": true,
@@ -328,8 +346,8 @@
     "base": "view-xunlian"
    },
    {
-    "k": "xunlian-price",
-    "label": "超早鳥方案",
+    "k": "xunlian-ebstrip",
+    "label": "超早鳥倒數條",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -370,6 +388,12 @@
     "base": "view-xunlian"
    },
    {
+    "k": "xunlian-price",
+    "label": "超早鳥方案",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
     "k": "xunlian-group",
     "label": "揪團報名",
     "sub": true,
@@ -405,8 +429,8 @@
     "base": "view-shoufa"
    },
    {
-    "k": "shoufa-price",
-    "label": "超早鳥方案",
+    "k": "shoufa-ebstrip",
+    "label": "超早鳥倒數條",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -443,6 +467,12 @@
    {
     "k": "shoufa-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-price",
+    "label": "超早鳥方案",
     "sub": true,
     "base": "view-shoufa"
    },
