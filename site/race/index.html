@@ -259,13 +259,12 @@ details.what[open] .what-sign{transform:rotate(45deg)}
     </div>
   </section>
   
-  <section id="check" data-section="check" data-label="賽後訊號清單" style="padding: 72px 16px 0">
+  <section id="check" data-section="check" data-label="賽後經驗清單" style="padding: 72px 16px 0">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
-    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">賽後這 5 個訊號，<br>代表身體正在代償。</h2>
-    <p style="margin: 10px 0 0; font-size: 15px; color: #6F5332; font-weight: 700">跑完台北馬，再回來勾勾看。</p>
-    <div class="chk" role="group" aria-label="賽後訊號"><label><input type="checkbox" class="chk-i" value="stairs"><span>下樓梯時，大腿特別痠</span></label><label><input type="checkbox" class="chk-i" value="uneven"><span>左右兩邊痠得不一樣</span></label><label><input type="checkbox" class="chk-i" value="cramp"><span>抽筋過的地方，現在還緊</span></label><label><input type="checkbox" class="chk-i" value="gait"><span>走路的樣子，跟賽前不一樣</span></label><label><input type="checkbox" class="chk-i" value="linger"><span>過了好幾天，同一處還在緊</span></label></div>
-    <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">都沒中，恢復得不錯！</div>
-      <a href="https://s.cicostudio.com/a/race" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>錄下跑姿，看見卡點</span><small style="color: #6F5332">首次體驗 120 分鐘・NT$1,999</small></a></div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">上一場跑完之後，<br>你也這樣過嗎？</h2>
+    <div class="chk" role="group" aria-label="賽後經驗"><label><input type="checkbox" class="chk-i" value="stairs"><span>隔天下樓梯，要扶著扶手</span></label><label><input type="checkbox" class="chk-i" value="uneven"><span>一邊比另一邊痠得久</span></label><label><input type="checkbox" class="chk-i" value="cramp"><span>抽筋過的地方，緊了好幾週</span></label><label><input type="checkbox" class="chk-i" value="pace"><span>痠痛退了，配速卻跟不上</span></label><label><input type="checkbox" class="chk-i" value="relapse"><span>新的訓練才開始，舊的不適又找上門</span></label></div>
+    <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">上一場恢復得不錯，這次也照顧好它。</div>
+      <a href="https://s.cicostudio.com/a/race" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約賽後恢復</span><small style="color: #6F5332">首次體驗 120 分鐘・NT$1,999</small></a></div>
     <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">急性受傷或劇烈疼痛，請先就醫。</p>
   </section>
   
@@ -385,7 +384,7 @@ details.what[open] .what-sign{transform:rotate(45deg)}
 </div>
 <script>
 (function () {
-  var C = {"cd": {"mode": "deadline", "en": "LIMITED TIME", "label": "跑者方案 12/31 23:59 截止", "mini": "跑者方案 12/31 截止", "until": "2026-12-31T23:59:59+08:00"}, "events": [{"name": "臺北馬拉松", "short": "台北馬", "date": "2026-12-20", "md": "12/20"}, {"name": "渣打臺北公益馬拉松", "short": "渣打馬", "date": "2027-01-10", "md": "1/10"}], "res": ["都沒中，恢復得不錯！", "中 1–2 個：有一處正在代償。", "中 3 個以上：建議盡快賽後恢復。"]}, DAY = 864e5, box = document.getElementById('cdBox');
+  var C = {"cd": {"mode": "deadline", "en": "LIMITED TIME", "label": "跑者方案 12/31 23:59 截止", "mini": "跑者方案 12/31 截止", "until": "2026-12-31T23:59:59+08:00"}, "events": [{"name": "臺北馬拉松", "short": "台北馬", "date": "2026-12-20", "md": "12/20"}, {"name": "渣打臺北公益馬拉松", "short": "渣打馬", "date": "2027-01-10", "md": "1/10"}], "res": ["上一場恢復得不錯，這次也照顧好它。", "這次跑完，別讓它重演。", "代償會累積到下一場，先把賽後時段留下來。"]}, DAY = 864e5, box = document.getElementById('cdBox');
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function at(s) { return new Date(s).getTime(); }
   // 每場賽事的「賽前調整最佳時機」到賽前一天 00:00 為止（賽前一天不做大調整）
