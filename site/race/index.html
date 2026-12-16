@@ -87,6 +87,12 @@ button{font:inherit;cursor:pointer}
 .cmp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
 .cmp-step{position:relative;padding:12px 8px;border-radius:14px;background:rgba(245,244,241,.08);border:1px solid rgba(245,244,241,.16)}
 .cmp-step+.cmp-step::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:1.5px}
+.fixl{list-style:none;margin:24px 0 0;padding:0;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
+.fixl li{position:relative;padding:16px 18px 16px 48px;border-top:1px solid #EFEBE4}
+.fixl li:first-child{border-top:0}
+.fixl li::before{content:"";position:absolute;left:18px;top:21px;width:14px;height:14px;border-radius:7px;background:#3F7C73;box-shadow:0 0 0 4px #E1ECE7}
+.fixl b{display:block;font-size:16px;line-height:1.5}
+.fixl span{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#2F6B55}
 .chk{margin-top:24px;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
 .chk label{display:flex;align-items:center;gap:14px;padding:16px 18px;border-top:1px solid #EFEBE4;cursor:pointer;font-size:16px;line-height:1.5}
 .chk label:first-child{border-top:0}
@@ -259,11 +265,11 @@ details.what[open] .what-sign{transform:rotate(45deg)}
     </div>
   </section>
   
-  <section id="check" data-section="check" data-label="賽後經驗清單" style="padding: 72px 16px 0">
-    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">SELF CHECK</div>
-    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">上一場跑完之後，<br>你也這樣過嗎？</h2>
-    <div class="chk" role="group" aria-label="賽後經驗"><label><input type="checkbox" class="chk-i" value="stairs"><span>隔天下樓梯，要扶著扶手</span></label><label><input type="checkbox" class="chk-i" value="uneven"><span>一邊比另一邊痠得久</span></label><label><input type="checkbox" class="chk-i" value="cramp"><span>抽筋過的地方，緊了好幾週</span></label><label><input type="checkbox" class="chk-i" value="pace"><span>痠痛退了，配速卻跟不上</span></label><label><input type="checkbox" class="chk-i" value="relapse"><span>新的訓練才開始，舊的不適又找上門</span></label></div>
-    <div class="blk" aria-live="polite"><div class="en" id="chkN">勾了 0 個</div><div class="cd-h" id="chkT" style="line-height: 1.5">上一場恢復得不錯，這次也照顧好它。</div>
+  <section id="check" data-section="check" data-label="賽後狀況" style="padding: 72px 16px 0">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.32em">AFTER THE RACE</div>
+    <h2 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">跑完之後的這些狀況，<br>交給凝聚。</h2>
+    <ul class="fixl"><li><b>下樓梯，大腿痠到要扶扶手</b><span>理順腿部緊繃的組織，走路先輕鬆起來</span></li><li><b>一邊比另一邊痠、緊</b><span>找出左右失衡的力線，重新排好</span></li><li><b>抽筋過的地方一直緊</b><span>撐開被擠壓的空間，緊繃不再卡著</span></li><li><b>痠痛退了，配速卻回不去</b><span>錄下跑姿前後對照，找回原本的發力</span></li><li><b>新的訓練一開始，舊的不適又找上門</b><span>調整後教你關鍵動作，讓順暢留下來</span></li></ul>
+    <div class="blk"><div class="cd-h" style="line-height: 1.5">跑完再找時間，常常就拖過去了。<br>先把賽後時段留下來。</div>
       <a href="https://s.cicostudio.com/a/race" data-cta="check" class="btn" style="background: #F5F4F1 !important; color: #2C2B28 !important"><span>先預約賽後恢復</span><small style="color: #6F5332">首次體驗 120 分鐘・NT$1,999</small></a></div>
     <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8A857B; text-align: center">急性受傷或劇烈疼痛，請先就醫。</p>
   </section>
