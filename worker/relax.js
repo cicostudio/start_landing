@@ -3,6 +3,9 @@
  * ---------------------------------------------------------------------------
  * 公開：
  *   POST /api/relax/lead     { email, tab?, vid?, src?, med?, camp?, hp? }  記下 email，影片已設定就馬上寄
+ *   POST /api/relax/optin    { email }   燈箱裡按「把資訊寄給我，我考慮看看」＝同意收凝聚服務資訊（記下時間）
+ *
+ * 影片信只放影片，不放廣告；有按同意的人（CSV「同意收服務資訊」有時間）才能寄服務資訊。
  * 管理（後台登入 cookie）：
  *   GET  /api/relax/leads    名單 CSV（email、時間、來源、寄送狀態）
  *   POST /api/relax/send     把還沒寄的人補寄（影片網址補好後用；每次最多 40 人，可重複呼叫）
@@ -23,7 +26,6 @@ export const RELAX_VIDEOS = [
   { key: 'hook',   title: '肩膀｜多點按摩棍',   url: '' },
 ];
 const PAGE_URL = 'https://cico.tw/relax/';
-const BOOK_URL = 'https://s.cicostudio.com/a/lp-one?lp=relax-zh&cta=email&utm_source=email&utm_medium=relax_video';
 const EMAIL_RE = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 const clip = (v, n) => (typeof v === 'string' ? v.slice(0, n) : null);
 
@@ -35,7 +37,7 @@ export function rxMigrate(sql) {
     CREATE TABLE IF NOT EXISTS relax_leads(
       email TEXT PRIMARY KEY, ts INTEGER, upd INTEGER, n INTEGER DEFAULT 1,
       tab TEXT, vid TEXT, src TEXT, med TEXT, camp TEXT,
-      sent INTEGER, err TEXT);
+      sent INTEGER, err TEXT, mkt INTEGER);
   `);
 }
 export const rxOps = {
@@ -49,6 +51,10 @@ export const rxOps = {
     sql.exec('INSERT INTO relax_leads(email, ts, upd, tab, vid, src, med, camp) VALUES (?,?,?,?,?,?,?,?)',
       r.email, now, now, r.tab, r.vid, r.src, r.med, r.camp);
     return { isNew: true, sent: null };
+  },
+  optin(sql, email) {
+    const c = sql.exec('UPDATE relax_leads SET mkt = COALESCE(mkt, ?) WHERE email = ?', Date.now(), email).rowsWritten;
+    return { ok: c > 0 };
   },
   mark(sql, [email, ok, err]) {
     sql.exec('UPDATE relax_leads SET sent = ?, err = ? WHERE email = ?', ok ? Date.now() : null, ok ? null : String(err || '').slice(0, 300), email);
@@ -84,13 +90,21 @@ export async function handleRelax(req, env, url, { db, json, authed }) {
     } else if (recent) status = 'sent';
     return json({ ok: true, status });
   }
+  if (p === '/api/relax/optin' && req.method === 'POST') {
+    let b = {};
+    try { b = await req.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
+    const email = String(b.email || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return json({ error: 'email' }, 400);
+    const r = await db.rx('optin', email);
+    return json(r, r.ok ? 200 : 404);
+  }
   if (p === '/api/relax/leads' && req.method === 'GET') {
     if (!(await authed(req, env))) return json({ error: 'unauthorized' }, 401);
     const rows = await db.rx('list');
     const t = (ms) => (ms ? new Date(ms + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') : '');
     const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const csv = ['email,留下時間,來源,媒介,活動,當時頁籤,寄出時間,錯誤']
-      .concat(rows.map((r) => [r.email, t(r.ts), r.src, r.med, r.camp, r.tab, t(r.sent), r.err].map(esc).join(',')))
+    const csv = ['email,留下時間,同意收服務資訊,來源,媒介,活動,當時頁籤,影片寄出時間,錯誤']
+      .concat(rows.map((r) => [r.email, t(r.ts), t(r.mkt), r.src, r.med, r.camp, r.tab, t(r.sent), r.err].map(esc).join(',')))
       .join('\n');
     return new Response('\ufeff' + csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="relax-leads.csv"', 'Cache-Control': 'no-store' } });
   }
@@ -128,15 +142,10 @@ async function sendMail(env, to) {
     <p style="font-size:15px;line-height:1.7;color:#4A4740;margin:0 0 16px">痠哪裡，就點哪一支。跟著影片做，力道自己調。</p>
     <table style="width:100%;border-collapse:collapse;font-size:15px;background:#FBFAF7;border-radius:8px;padding:0 16px">${items}</table>
     <p style="font-size:14px;line-height:1.7;color:#4A4740;margin:16px 0 0">文字版步驟在這裡：<a href="${PAGE_URL}" style="color:#2F6B55">${PAGE_URL}</a></p>
-    <div style="margin-top:28px;background:#2C2B28;color:#FBFAF7;border-radius:6px;padding:22px 20px;text-align:center">
-      <div style="font-size:18px;font-weight:700">痠了很久，按了又回來？</div>
-      <div style="font-size:14px;color:#D9C29A;margin-top:6px">凝聚的結構調整，幫你找出身體的卡點。</div>
-      <a href="${BOOK_URL}" style="display:inline-block;margin-top:14px;padding:12px 28px;border-radius:24px;background:#2F6B55;color:#F5F4F1;font-weight:700;text-decoration:none">預約首次體驗</a>
-    </div>
-    <p style="font-size:12px;color:#8C8679;margin-top:24px">你在 cico.tw/relax/ 留下這個信箱，所以收到這封信。不想再收到凝聚的信，直接回覆「取消」即可。</p>
+    <p style="font-size:12px;color:#8C8679;margin-top:24px">你在 cico.tw/relax/ 留下這個信箱索取影片，所以收到這封信。</p>
   </div></body></html>`;
   const text = '你的五支放鬆示範影片\n\n' + RELAX_VIDEOS.map((v, i) => `0${i + 1} ${v.title}\n${v.url}`).join('\n\n') +
-    `\n\n文字版步驟：${PAGE_URL}\n\n痠了很久，按了又回來？凝聚的結構調整，幫你找出身體的卡點。\n預約首次體驗：${BOOK_URL}\n\n不想再收到凝聚的信，直接回覆「取消」即可。`;
+    `\n\n文字版步驟：${PAGE_URL}`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',

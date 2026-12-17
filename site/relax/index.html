@@ -95,6 +95,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .book span{font-size:18px;font-weight:900}
 .book small{font-size:12.5px;color:#D6E4DC}
 @media (max-width:370px){.pq{font-size:21px}.steps li{font-size:16px}}
+/* modal */
+.vm{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;inset:0;margin:0}
+.vm::backdrop{background:rgba(28,27,25,.62)}
+.vm[open]{display:flex;align-items:center;justify-content:center}
+.vbox{position:relative;width:calc(100% - 40px);max-width:400px;background:var(--card);border-radius:10px;overflow:hidden;padding:34px 24px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.vbox .seg{height:6px}
+.vx{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;background:transparent;font-size:22px;color:#A9A49A;line-height:1}
+.vload{padding:30px 0 22px}
+.spin{width:44px;height:44px;margin:0 auto 18px;border-radius:50%;border:4px solid #E4E0D7;border-top-color:var(--b2);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vload b{font-size:20px;font-weight:900}
+.vsent{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--green);background:#E6EFEA;border-radius:999px;padding:6px 16px}
+.vbox h3{font-size:26px;font-weight:900;line-height:1.35;margin-top:22px}
+.vbox p{font-size:16px;color:var(--body);margin-top:10px}
+.vbox .book{margin-top:22px;max-width:none}
+.vlater{margin-top:16px;border:0;background:transparent;font-size:13.5px;color:#8C8679;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.vthanks b{display:block;font-size:22px;font-weight:900;margin-top:6px}
+.vthanks p{margin-top:8px}
+.vback{margin-top:20px;height:46px;padding:0 28px;border-radius:23px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px}
+.vm [data-st]{display:none}.vm[data-s=load] [data-st=load],.vm[data-s=offer] [data-st=offer],.vm[data-s=thanks] [data-st=thanks]{display:block}
 .foot{text-align:center;padding:40px 0 calc(30px + env(safe-area-inset-bottom));font-size:12px;color:#8C8679}
 .foot img{height:20px;display:block;margin:0 auto 12px}
 .foot a{text-decoration:underline}
@@ -178,7 +198,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button type="submit" id="vbtn">寄給我</button>
     </form>
     <div class="vmsg" id="vmsg" role="status"></div>
-    <div class="vnote">只用來寄影片和凝聚的放鬆資訊，隨時可以取消。<a href="/one/privacy.html">隱私權政策</a></div>
+    <div class="vnote">email 只用來寄示範影片。<a href="/one/privacy.html">隱私權政策</a></div>
     <div class="vdone" id="vdone"><b>收到了！</b><span id="vdoneText">影片幾分鐘內會寄到，沒看到請找找垃圾信件匣。</span></div>
   </section>
 
@@ -194,6 +214,27 @@ button{font:inherit;color:inherit;cursor:pointer}
     © 凝聚運動顧問 · <a href="/one/privacy.html">隱私權政策</a>
   </footer>
 </div>
+
+<dialog class="vm" id="vm" data-s="load" aria-label="影片傳送">
+  <div class="vbox">
+    <div class="seg"><i style="background:#A8432F"></i><i style="background:#C77B3B"></i><i style="background:#D2A645"></i><i style="background:#6E8B57"></i><i style="background:#3F7C73"></i><i style="background:#3E5B78"></i><i style="background:#6C5486"></i></div>
+    <button type="button" class="vx" id="vx" aria-label="關閉">×</button>
+    <div data-st="load" class="vload"><div class="spin"></div><b>影片傳送中...</b></div>
+    <div data-st="offer">
+      <span class="vsent" id="vsent">✓ 影片已寄到你的信箱</span>
+      <h3>痠了很久，<br>按了又回來？</h3>
+      <p>凝聚的結構調整，幫你找出身體的卡點。</p>
+      <a class="book" href="https://s.cicostudio.com/a/lp-one" data-cta="modal"><span>預約首次體驗</span><small>一對一 120 分鐘・NT$1,999</small></a>
+      <button type="button" class="vlater" id="vlater">把資訊寄給我，我考慮看看</button>
+    </div>
+    <div data-st="thanks" class="vthanks">
+      <span class="vsent">✓ 收到</span>
+      <b>凝聚的服務資訊<br>會寄到你的信箱。</b>
+      <p>慢慢看，想好了再預約就好。</p>
+      <button type="button" class="vback" id="vback">回到教學</button>
+    </div>
+  </div>
+</dialog>
 <script>
 (function () {
   var S = window.SITE || {}, A = window.NJ_ATTR || {};
@@ -239,30 +280,46 @@ button{font:inherit;color:inherit;cursor:pointer}
   var h = location.hash.slice(1);
   show($('#p-' + h) ? h : 'ball', null);
 
-  // ===== 留 email 領影片 =====
-  var form = $('#vf'), msg = $('#vmsg'), btn = $('#vbtn');
+  // ===== 留 email 領影片：燈箱「影片傳送中...」→ 預約首次體驗／把資訊寄給我 =====
+  var form = $('#vf'), msg = $('#vmsg'), btn = $('#vbtn'), vm = $('#vm'), lastEmail = '';
+  function vmState(st) { vm.setAttribute('data-s', st); }
+  function vmClose() { if (vm.open) vm.close(); }
+  $('#vx').addEventListener('click', vmClose);
+  $('#vback').addEventListener('click', vmClose);
+  vm.addEventListener('click', function (e) { if (e.target === vm) vmClose(); });
+  vm.addEventListener('close', function () { T('video_modal_close', { link_url: vm.getAttribute('data-s') }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = $('#vemail').value.trim();
     msg.className = 'vmsg'; msg.textContent = '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'vmsg err'; msg.textContent = 'email 格式好像不太對，再檢查一下。'; return; }
     btn.disabled = true; btn.textContent = '傳送中…';
-    var p = attr();
+    vmState('load'); if (vm.showModal) vm.showModal(); else vm.setAttribute('open', '');
+    var p = attr(), t0 = Date.now();
     fetch('/api/relax/lead', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, hp: form.company.value, tab: cur, vid: A.vid, src: p.utm_source, med: p.utm_medium, camp: p.utm_campaign })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j && x.j.error);
-        if (x.j.status !== 'sent') $('#vdoneText').textContent = '影片準備好會第一時間寄給你。';
-        $('#video').classList.add('ok');
+        lastEmail = email;
+        if (x.j.status !== 'sent') { $('#vsent').textContent = '✓ 收到！影片準備好就寄給你'; $('#vdoneText').textContent = '影片準備好會第一時間寄給你。'; }
         T('video_request', {}, { meta: 'CompleteRegistration' });
+        setTimeout(function () { vmState('offer'); $('#video').classList.add('ok'); }, Math.max(0, 1500 - (Date.now() - t0)));
       })
       .catch(function (err) {
+        vmClose();
         btn.disabled = false; btn.textContent = '寄給我';
         msg.className = 'vmsg err';
         msg.textContent = (err && err.message === 'email') ? 'email 格式好像不太對，再檢查一下。' : '網路好像不太穩，請再按一次。';
       });
+  });
+  // 小字「把資訊寄給我，我考慮看看」＝同意收凝聚的服務資訊
+  $('#vlater').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    fetch('/api/relax/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: lastEmail }) })
+      .then(function (r) { if (!r.ok) throw 0; vmState('thanks'); T('info_optin', {}); })
+      .catch(function () { b.disabled = false; b.textContent = '網路不穩，請再按一次'; });
   });
 
   // ===== 區塊曝光 → section_view（後台「在哪裡跳出？」）=====
