@@ -5,7 +5,7 @@
  *   POST /api/relax/lead     { email, tab?, vid?, src?, med?, camp?, hp? }  記下 email，影片已設定就馬上寄
  *   POST /api/relax/optin    { email }   燈箱裡按「把資訊寄給我，我考慮看看」＝同意收凝聚服務資訊（記下時間）
  *
- * 影片信只放影片，不放廣告；有按同意的人（CSV「同意收服務資訊」有時間）才能寄服務資訊。
+ * 影片信附預約首次體驗區塊；之後的服務資訊只寄給有按同意的人（CSV「同意收服務資訊」有時間）。
  * 管理（後台登入 cookie）：
  *   GET  /api/relax/leads    名單 CSV（email、時間、來源、寄送狀態）
  *   POST /api/relax/send     把還沒寄的人補寄（影片網址補好後用；每次最多 40 人，可重複呼叫）
@@ -26,6 +26,7 @@ export const RELAX_VIDEOS = [
   { key: 'hook',   title: '肩膀｜多點按摩棍',   url: '' },
 ];
 const PAGE_URL = 'https://cico.tw/relax/';
+const BOOK_URL = 'https://s.cicostudio.com/a/lp-one?lp=relax-zh&cta=email&utm_source=email&utm_medium=relax_video';
 const EMAIL_RE = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 const clip = (v, n) => (typeof v === 'string' ? v.slice(0, n) : null);
 
@@ -142,10 +143,15 @@ async function sendMail(env, to) {
     <p style="font-size:15px;line-height:1.7;color:#4A4740;margin:0 0 16px">痠哪裡，就點哪一支。跟著影片做，力道自己調。</p>
     <table style="width:100%;border-collapse:collapse;font-size:15px;background:#FBFAF7;border-radius:8px;padding:0 16px">${items}</table>
     <p style="font-size:14px;line-height:1.7;color:#4A4740;margin:16px 0 0">文字版步驟在這裡：<a href="${PAGE_URL}" style="color:#2F6B55">${PAGE_URL}</a></p>
+    <div style="margin-top:28px;background:#2C2B28;color:#FBFAF7;border-radius:6px;padding:22px 20px;text-align:center">
+      <div style="font-size:18px;font-weight:700">痠了很久，按了又回來？</div>
+      <div style="font-size:14px;color:#D9C29A;margin-top:6px">凝聚的結構調整，幫你找出身體的卡點。</div>
+      <a href="${BOOK_URL}" style="display:inline-block;margin-top:14px;padding:12px 28px;border-radius:24px;background:#2F6B55;color:#F5F4F1;font-weight:700;text-decoration:none">預約首次體驗</a>
+    </div>
     <p style="font-size:12px;color:#8C8679;margin-top:24px">你在 cico.tw/relax/ 留下這個信箱索取影片，所以收到這封信。</p>
   </div></body></html>`;
   const text = '你的五支放鬆示範影片\n\n' + RELAX_VIDEOS.map((v, i) => `0${i + 1} ${v.title}\n${v.url}`).join('\n\n') +
-    `\n\n文字版步驟：${PAGE_URL}`;
+    `\n\n文字版步驟：${PAGE_URL}\n\n痠了很久，按了又回來？凝聚的結構調整，幫你找出身體的卡點。\n預約首次體驗：${BOOK_URL}`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',

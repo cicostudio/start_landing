@@ -90,5 +90,5 @@ LINE 推播 → 活動頁（倒數＋剩餘名額）→ 預約系統回呼。操
 - 留 email：`worker/relax.js`，名單存在 Durable Object（`relax_leads`）。後台登入後 `GET /api/relax/leads` 下載 CSV。
 - 寄信：Resend。驗證 cico.tw 網域後，在 Cloudflare 新增祕密 `RESEND_API_KEY`、變數 `RELAX_MAIL_FROM`（例：`凝聚運動顧問 <hello@cico.tw>`），
   並把 `worker/relax.js` 的 `RELAX_VIDEOS` 五支影片網址填好；三樣都齊了才會寄。之前留下的人用 `POST /api/relax/send`（需登入）補寄。
-- 送出後跳燈箱：「影片傳送中...」→ 大按鈕「預約首次體驗」＋小字「把資訊寄給我，我考慮看看」。按小字會打 `/api/relax/optin` 記下同意時間；影片信不放廣告，只有 CSV「同意收服務資訊」有時間的人才寄服務資訊。
+- 送出後跳燈箱：「影片傳送中...」→ 大按鈕「預約首次體驗」＋小字「把資訊寄給我，我考慮看看」。按小字會打 `/api/relax/optin` 記下同意時間；影片信附預約首次體驗區塊；之後的服務資訊只寄給 CSV「同意收服務資訊」有時間的人才寄服務資訊。
 - 事件：切頁籤 `relax_tab`、留 email `video_request`、同意收資訊 `info_optin`、關燈箱 `video_modal_close`（Meta CompleteRegistration，不帶部位）、商城連結 `shop_click`、預約 `booking_click`。
