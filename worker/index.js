@@ -7,6 +7,7 @@
  *   POST /api/logout
  *   GET  /api/stats    後台數據（需登入。預設截止到昨天；include_today=1 才含今天，並快取 10 分鐘）
  *   /api/rejoin/*      回流客活動（worker/rejoin.js）
+ *   /api/relax/*       放鬆工具教學頁留 email 領影片（worker/relax.js）
  *
  * 資料存在 Durable Object（內建 SQLite），不需要另外建資料庫。
  *
@@ -18,6 +19,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handleMcp } from './mcp.js';
 import { handleRejoin, rjMigrate, rjOps } from './rejoin.js';
+import { handleRelax, rxMigrate, rxOps } from './relax.js';
 import {
   addDays, dayOf, resolveRange, rebuildDayFromDb, statsFromRollupRows, dataNote,
   TODAY_CACHE_MS, HISTORY_CACHE_MS, BACKFILL_GAP_MS,
@@ -28,10 +30,10 @@ import {
 export { dayOf };
 
 // 頁面（page_id → 網址）。新增頁面時在這裡加一行，並在 LINES 指定它屬於哪條產品線。
-const PAGES = { 'one-on-one-zh': '/one/', 'run-zh': '/run/', 'run-direct-zh': '/two/', 'three-zh': '/three/', 'central-zh': '/central/', 'rejoin-zh': '/rejoin/', 'gentle-zh': '/gentle/', 'yuanli-zh': '/yuanli/', 'cert-zh': '/certification/', 'race-zh': '/race/', 'race-check-zh': '/race-check/', 'race-pb-zh': '/race-pb/' };
+const PAGES = { 'one-on-one-zh': '/one/', 'run-zh': '/run/', 'run-direct-zh': '/two/', 'three-zh': '/three/', 'central-zh': '/central/', 'rejoin-zh': '/rejoin/', 'gentle-zh': '/gentle/', 'yuanli-zh': '/yuanli/', 'cert-zh': '/certification/', 'race-zh': '/race/', 'race-check-zh': '/race-check/', 'race-pb-zh': '/race-pb/', 'relax-zh': '/relax/' };
 // 產品線：各自的頁面與 Meta 廣告帳號（帳號編號放在 Cloudflare 變數，名稱見 acct）
 export const LINES = {
-  one:   { name: '一對一',              pages: ['one-on-one-zh', 'run-zh', 'run-direct-zh', 'three-zh', 'central-zh', 'rejoin-zh', 'gentle-zh', 'race-zh', 'race-check-zh', 'race-pb-zh'], acct: 'META_AD_ACCOUNT_ID' },
+  one:   { name: '一對一',              pages: ['one-on-one-zh', 'run-zh', 'run-direct-zh', 'three-zh', 'central-zh', 'rejoin-zh', 'gentle-zh', 'race-zh', 'race-check-zh', 'race-pb-zh', 'relax-zh'], acct: 'META_AD_ACCOUNT_ID' },
   group: { name: '團班課',              pages: [],                          acct: 'META_AD_ACCOUNT_GROUP' },
   cert:  { name: '認證課／工作坊／講座', pages: ['yuanli-zh', 'cert-zh'],               acct: 'META_AD_ACCOUNT_CERT' },
 };
@@ -64,6 +66,7 @@ export default {
     }
     // 回流客活動（cico.tw/rejoin/）：狀態、點擊導流、預約回呼、管理（見 worker/rejoin.js）
     if (p.startsWith('/api/rejoin/')) return handleRejoin(req, env, url, { db: store(env), json, authed, same, hmac });
+    if (p.startsWith('/api/relax/')) return handleRelax(req, env, url, { db: store(env), json, authed });
     if (p.startsWith('/mcp/') || p === '/mcp') {
       // Claude 用的唯讀 MCP：網址裡帶 MCP_KEY 才能用（沒設 MCP_KEY 就關閉）
       const key = p.split('/')[2] || '';
@@ -164,6 +167,7 @@ export class Analytics extends DurableObject {
       CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
     `);
     rjMigrate(this.sql);
+    rxMigrate(this.sql);
   }
 
   // 回流客活動的資料操作（worker/rejoin.js 的 rjOps）
@@ -172,10 +176,16 @@ export class Analytics extends DurableObject {
     return rjOps[op](this.sql, arg);
   }
 
+  // 放鬆工具教學頁的留言名單（worker/relax.js 的 rxOps）
+  async rx(op, arg) {
+    if (!rxOps[op]) throw new Error('unknown relax op ' + op);
+    return rxOps[op](this.sql, arg);
+  }
+
   // 互動事件：有這些就不算跳出
   static INTER = new Set(['booking_click', 'line_click', 'faq_open', 'store_expand', 'store_map_click', 'xsell_expand', 'xsell_pick',
     'case_view', 'testimonial_view', 'xsell_group', 'xsell_cert', 'animation_toggle', 'hero_step_click', 'check_tick', 'scratch_reveal', 'what_expand',
-    'ui_click', 'nav_hub', 'bodymap_select', 'plan_click', 'sticky_plan_click', 'offer_click', 'instructor_cv_open', 'instructor_swipe']);
+    'ui_click', 'nav_hub', 'bodymap_select', 'plan_click', 'sticky_plan_click', 'offer_click', 'instructor_cv_open', 'instructor_swipe', 'relax_tab', 'video_request']);
 
   async ingest(list) {
     const now = Date.now();
