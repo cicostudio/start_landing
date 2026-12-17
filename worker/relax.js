@@ -144,14 +144,14 @@ async function sendMail(env, to) {
     <table style="width:100%;border-collapse:collapse;font-size:15px;background:#FBFAF7;border-radius:8px;padding:0 16px">${items}</table>
     <p style="font-size:14px;line-height:1.7;color:#4A4740;margin:16px 0 0">文字版步驟在這裡：<a href="${PAGE_URL}" style="color:#2F6B55">${PAGE_URL}</a></p>
     <div style="margin-top:28px;background:#2C2B28;color:#FBFAF7;border-radius:6px;padding:22px 20px;text-align:center">
-      <div style="font-size:18px;font-weight:700">痠了很久，按了又回來？</div>
-      <div style="font-size:14px;color:#D9C29A;margin-top:6px">凝聚的結構調整，幫你找出身體的卡點。</div>
+      <div style="font-size:18px;font-weight:700">按了會鬆，過幾天又回來？</div>
+      <div style="font-size:14px;color:#D9C29A;margin-top:6px">那不是你不夠努力。凝聚陪你找出，它一直回來的原因。</div>
       <a href="${BOOK_URL}" style="display:inline-block;margin-top:14px;padding:12px 28px;border-radius:24px;background:#2F6B55;color:#F5F4F1;font-weight:700;text-decoration:none">預約首次體驗</a>
     </div>
     <p style="font-size:12px;color:#8C8679;margin-top:24px">你在 cico.tw/relax/ 留下這個信箱索取影片，所以收到這封信。</p>
   </div></body></html>`;
   const text = '你的五支放鬆示範影片\n\n' + RELAX_VIDEOS.map((v, i) => `0${i + 1} ${v.title}\n${v.url}`).join('\n\n') +
-    `\n\n文字版步驟：${PAGE_URL}\n\n痠了很久，按了又回來？凝聚的結構調整，幫你找出身體的卡點。\n預約首次體驗：${BOOK_URL}`;
+    `\n\n文字版步驟：${PAGE_URL}\n\n按了會鬆，過幾天又回來？那不是你不夠努力。凝聚陪你找出，它一直回來的原因。\n預約首次體驗：${BOOK_URL}`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
