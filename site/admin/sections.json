@@ -830,6 +830,44 @@
    }
   ]
  },
+ "relax-zh": {
+  "path": "/relax/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "痠哪裡，用哪個？"
+   },
+   {
+    "k": "tab-ball",
+    "label": "頁籤｜腳底"
+   },
+   {
+    "k": "tab-peanut",
+    "label": "頁籤｜上背"
+   },
+   {
+    "k": "tab-roller",
+    "label": "頁籤｜大腿"
+   },
+   {
+    "k": "tab-stick",
+    "label": "頁籤｜小腿"
+   },
+   {
+    "k": "tab-hook",
+    "label": "頁籤｜肩膀"
+   },
+   {
+    "k": "video",
+    "label": "領取影片"
+   },
+   {
+    "k": "closing",
+    "label": "預約首次體驗"
+   }
+  ]
+ },
  "run-zh": {
   "path": "/run/",
   "sections": [

@@ -80,3 +80,15 @@ LINE 推播 → 活動頁（倒數＋剩餘名額）→ 預約系統回呼。操
 - `site/certification/index.html`：單一 HTML（圖片內嵌），含選課分流、五門課、報名方式；用網址 `#yuanli`、`#anmo`、`#shunshi`、`#xunlian`、`#shoufa`、`#signup` 切換。
 - 追蹤：page_id 為 `cert-zh`（歸在「認證課」產品線）；報名連結會帶 `lp=cert`、`utm_*`、`utm_content`（按鈕位置）。
 - 價格、日期、報名連結由產生器寫入，不要手改這個檔；要更新請重新產生後整檔覆蓋。
+
+## 放鬆工具教學頁（cico.tw/relax/）
+
+留言領影片的私訊連結落地頁：五個頁籤（腳底／上背／大腿／小腿／肩膀），每個頁籤一個工具、三個步驟；
+下方留 email 領示範影片，最後導到預約首次體驗（`s.cicostudio.com/a/lp-one`，帶 `lp=relax-zh`）。
+
+- 頁面：`site/relax/index.html`（手寫；改完跑 `python3 tools/sections.py`）。網址加 `#ball` `#peanut` `#roller` `#stick` `#hook` 可直接開指定頁籤。
+- 留 email：`worker/relax.js`，名單存在 Durable Object（`relax_leads`）。後台登入後 `GET /api/relax/leads` 下載 CSV。
+- 寄信：Resend。驗證 cico.tw 網域後，在 Cloudflare 新增祕密 `RESEND_API_KEY`、變數 `RELAX_MAIL_FROM`（例：`凝聚運動顧問 <hello@cico.tw>`），
+  並把 `worker/relax.js` 的 `RELAX_VIDEOS` 五支影片網址填好；三樣都齊了才會寄。之前留下的人用 `POST /api/relax/send`（需登入）補寄。
+- 送出後跳燈箱：「影片傳送中...」→ 大按鈕「預約首次體驗」＋小字「把資訊寄給我，我考慮看看」。按小字會打 `/api/relax/optin` 記下同意時間；影片信附預約首次體驗區塊；之後的服務資訊只寄給 CSV「同意收服務資訊」有時間的人才寄服務資訊。
+- 事件：切頁籤 `relax_tab`、留 email `video_request`、同意收資訊 `info_optin`、關燈箱 `video_modal_close`（Meta CompleteRegistration，不帶部位）、商城連結 `shop_click`、預約 `booking_click`。
