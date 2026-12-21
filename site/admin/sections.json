@@ -586,28 +586,40 @@
     "label": "首屏"
    },
    {
+    "k": "who",
+    "label": "人物出場"
+   },
+   {
     "k": "stuck",
-    "label": "痛了四五年"
+    "label": "困境"
    },
    {
-    "k": "insight",
-    "label": "第一次來凝聚"
+    "k": "try",
+    "label": "放手一搏"
    },
    {
-    "k": "method",
-    "label": "這五年"
+    "k": "diff",
+    "label": "差異"
    },
    {
     "k": "change",
-    "label": "第二季之後"
+    "label": "看見改變"
    },
    {
-    "k": "lesson",
-    "label": "從 NCAA 到現在"
+    "k": "belief",
+    "label": "樹立信念"
+   },
+   {
+    "k": "confidence",
+    "label": "重獲自信"
    },
    {
     "k": "invite",
-    "label": "給你"
+    "label": "預約資訊"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
    }
   ]
  },
