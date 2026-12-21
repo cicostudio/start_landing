@@ -583,41 +583,27 @@
   "sections": [
    {
     "k": "hero",
-    "label": "首屏",
-    "title": "「為什麼每次都會好，過一個月又開始痛？」"
+    "label": "首屏"
    },
    {
-    "k": "ch1",
-    "label": "第一章 卡關"
+    "k": "insight",
+    "label": "觀念"
    },
    {
-    "k": "ch2",
-    "label": "第二章 覺醒"
+    "k": "turn",
+    "label": "領悟"
    },
    {
-    "k": "ch3",
-    "label": "第三章 相遇"
+    "k": "method",
+    "label": "凝聚怎麼做"
    },
    {
-    "k": "ch4",
-    "label": "第四章 改變"
+    "k": "change",
+    "label": "改變"
    },
    {
-    "k": "price",
-    "label": "首次體驗"
-   },
-   {
-    "k": "stores",
-    "label": "門市"
-   },
-   {
-    "k": "faq",
-    "label": "常見問題"
-   },
-   {
-    "k": "closing",
-    "label": "結尾",
-    "title": "「聆聽你自己的身體。」"
+    "k": "invite",
+    "label": "邀請"
    }
   ]
  },
