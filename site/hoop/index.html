@@ -117,47 +117,34 @@ button{font:inherit;cursor:pointer}
 .vs-r b{font-size:15px;line-height:1.5}
 .vs-r i{color:var(--bz);font-style:normal;text-align:center}
 .vs-f{padding:12px 16px 14px;border-top:1px dashed #E2D5BE;font-size:12.5px;color:var(--mute);line-height:1.6}
-/* 第 4 屏：林洺威前後對照 */
-.ba{border-radius:18px;overflow:hidden;border:1px solid #E4E0D7;text-align:left;box-shadow:0 12px 30px -16px rgba(44,43,40,.35)}
-.ba q{display:block;quotes:none}
-.ba-t{display:inline-block;font-family:var(--fe);font-weight:600;font-size:10.5px;letter-spacing:.3em}
-.ba-b{padding:20px 20px 30px;background:var(--card)}
-.ba-b .ba-t{color:var(--mute)}
-.ba-b q{margin-top:8px;font-size:15.5px;font-weight:700;line-height:1.7;color:var(--ink2)}
-.ba-b figcaption{margin-top:8px;font-size:12.5px;color:var(--mute)}
-.ba-a{position:relative;padding:26px 20px 22px;background:var(--ink);color:#F5F4F1}
-.ba-a::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--rb)}
-.ba-a::after{content:"↓";position:absolute;left:20px;top:-17px;width:30px;height:30px;border-radius:15px;background:var(--ink);border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold);box-sizing:border-box}
-.ba-a .ba-t{margin-left:42px;color:var(--mus)}
-.ba-a q{margin-top:12px;font-size:19px;font-weight:900;line-height:1.65}
-.ba-a .who > span:last-child span{color:var(--gold)}
-.ba-a .av{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--gold)}
-/* 第 5 屏：王律翔全屏影片（滑動時影片固定，文字滑過，再淡出接力） */
+/* 全屏影片滑動屏（林洺威、王律翔）：背景影片靜音循環，字滑過後淡出，下一屏接力 */
 .film{position:relative;margin:84px 0 -32vh;margin-bottom:-32svh}
 .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1F1E1B;will-change:opacity}
-.film-stage video,.film-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-stage video,.film-stage img,.film-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1.5px dashed #6F6656;background:repeating-linear-gradient(135deg,#2A2925 0 12px,#25241F 12px 24px);color:var(--gold);font-size:13px;line-height:1.6;text-align:center}
 .film-ph b{font-size:16px;color:#F5F4F1}.film-ph small{color:#9A9384}
 .film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,.25),rgba(24,23,21,.75));opacity:0}
-.film-copy{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;color:#F5F4F1;text-align:left}
-.film-gap{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 22px 34px;box-sizing:border-box}
-.film-tag{display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.film-copy{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 24px;color:#F5F4F1;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.film-gap{height:58vh;height:58svh}
+.film-tag{display:flex;flex-direction:column;gap:2px;margin-bottom:22px}
 .film-tag .en{color:var(--mus);font-size:11px}
-.film-tag b{font-size:22px;font-weight:900;margin-top:4px}
+.film-tag b{font-size:20px;font-weight:900;margin-top:4px}
 .film-tag span:last-child{font-size:13px;color:#DCD6CA}
-.film-q{margin:0;padding:22vh 24px 0;text-shadow:0 2px 18px rgba(0,0,0,.55)}
-.film-q q{display:block;quotes:none;font-size:27px;font-weight:900;line-height:1.55;letter-spacing:.03em}
-.film-q .q2{margin-top:34vh;font-size:24px}
-.film-q .q2 em{font-style:normal;color:var(--gold)}
-.film-q figcaption{margin-top:14px;font-size:14px;color:#DCD6CA}
+.fq{margin:0}
+.fq q{display:block;quotes:none;font-size:26px;font-weight:900;line-height:1.55;letter-spacing:.03em}
+.fq + .fq{margin-top:12vh}
+.fq q em{font-style:normal;color:var(--gold)}
+.fq figcaption{margin-top:12px;font-size:14px;color:#DCD6CA}
+.fq .lb{display:block;margin-bottom:8px;font-family:var(--fe);font-weight:600;font-size:11px;letter-spacing:.3em;color:#B9B2A4}
+.fq.after .lb{color:var(--mus)}
+.fq.before q{font-size:21px;font-weight:700;color:#E4DFD5}
 .film-tail{height:100vh;height:100svh}
-.film-snd{position:absolute;z-index:3;right:14px;top:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(245,244,241,.5);background:rgba(31,30,27,.55);color:#F5F4F1;font-size:13px;font-weight:700}
-.film ~ section{position:relative;z-index:1}
+.film ~ section,.film ~ .film{position:relative;z-index:1}
 body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opacity:0}
 @media (prefers-reduced-motion:reduce){
- .film{margin-bottom:0}.film-stage{position:relative;height:70vh}
- .film-copy{margin-top:0;background:var(--ink);padding-bottom:34px}.film-gap{height:auto;padding-top:24px}
- .film-q{padding-top:10px}.film-q .q2{margin-top:16px}.film-tail{display:none}
+ .film{margin-bottom:0}.film-stage{position:relative;height:60vh}
+ .film-copy{margin-top:0;background:var(--ink);padding-top:24px;padding-bottom:34px}.film-gap,.film-tail{display:none}
+ .fq + .fq{margin-top:20px}
 }
 /* 滑動引導：進度條、逐步浮現 */
 .prog{position:fixed;left:0;right:0;top:0;z-index:30;max-width:560px;margin:0 auto;height:3px;pointer-events:none;transition:opacity .3s}
@@ -261,7 +248,22 @@ body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opa
       <div class="fn src"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span><small>卡住的源頭</small><b>臀部側邊卡住</b></span></div>
     </div>
     <p class="note">腳踝扭傷後，至少七成的人會留下不穩、怕踩等後遺症。（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7432694/" target="_blank" rel="noopener">研究來源</a>）</p>
-    <a href="#how" class="hook">那條線，要怎麼理順？<span aria-hidden="true">↓</span></a>
+    <a href="#film-lin" class="hook">那條線解開之後，會怎樣？<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="film-lin" data-section="film_lin" data-label="林洺威前後對照影片" class="film" aria-label="林洺威調整前後">
+    <div class="film-stage" aria-hidden="true">
+      <!-- 有素材後：換成林洺威的靜音循環背景影片或動圖（同王律翔那屏的寫法，檔名 hoop-lin） -->
+      <div class="film-ph"><b>背景影片待提供</b>林洺威在凝聚或球場的動態畫面，靜音循環<small>直式・5–10 秒・可無縫循環</small></div>
+      <i class="film-shade"></i>
+    </div>
+    <div class="film-copy">
+      <div class="film-gap"></div>
+      <div class="film-tag"><span class="en">PRO PLAYER</span><b>林洺威</b><span>職業籃球員・桃園璞園領航猿</span></div>
+      <figure class="fq before"><span class="lb">BEFORE</span><q>「洺威剛來的時候，跑起來其實蠻卡的，腳踝、膝蓋常常不舒服。」</q><figcaption>— 宗霖｜Cico，林洺威的訓練師</figcaption></figure>
+      <figure class="fq after"><span class="lb">AFTER</span><q>「第一次調完，<br>那種放鬆完全不一樣。<br><em>現在不管有沒有練球，<br>身體都是順的。</em>」</q><figcaption>— 林洺威</figcaption></figure>
+      <div class="film-tail"></div>
+    </div>
   </section>
 
   <section id="how" data-section="how" data-label="先調後練" class="sec">
@@ -273,37 +275,22 @@ body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opa
       <div role="listitem"><img src="/one/assets/img/flow-2.jpg?v=5206227f" alt="" loading="lazy"><p><i>02</i><b>徒手調整</b>撐開緊的、排好亂的</p></div>
       <div role="listitem"><img src="/one/assets/img/flow-3.jpg?v=12012077" alt="" loading="lazy"><p><i>03</i><b>整合訓練</b>讓身體記住新的發力</p></div>
     </div>
-    <figure class="ba" style="margin: 26px 0 0">
-      <div class="ba-b">
-        <span class="ba-t">BEFORE</span>
-        <q>洺威剛來的時候，跑起來其實蠻卡的，腳踝、膝蓋常常不舒服。</q>
-        <figcaption>宗霖｜Cico・林洺威的訓練師</figcaption>
-      </div>
-      <div class="ba-a">
-        <span class="ba-t">AFTER</span>
-        <q>第一次調完覺得好酷，那種放鬆完全不一樣。現在不管有沒有練球，身體都是順的。</q>
-        <div class="who"><span class="av slot" aria-hidden="true">洺</span><span><b>林洺威</b><span>職業籃球員・桃園璞園領航猿</span></span></div>
-      </div>
-    </figure>
-    <a href="#film" class="hook">職業球員，為什麼願意花時間在這上面？<span aria-hidden="true">↓</span></a>
+    <a href="#film-wang" class="hook">職業球員，為什麼願意花時間在這上面？<span aria-hidden="true">↓</span></a>
   </section>
 
-  <section id="film" data-section="film" data-label="王律翔證言影片" class="film" aria-label="王律翔怎麼看照顧身體">
-    <div class="film-stage">
-      <!-- 有影片後：把下面 film-ph 換成
-      <video src="/one/assets/media/hoop-wang.mp4" poster="/one/assets/media/hoop-wang.jpg" muted playsinline loop preload="metadata"></video>
-      （直式 9:16 或 4:5、10–20 秒、壓到 5MB 內） -->
-      <div class="film-ph" aria-hidden="true"><b>影片待提供</b>王律翔親口說這句話的片段<small>直式・10–20 秒・靜音也看得懂</small></div>
-      <i class="film-shade" aria-hidden="true"></i>
-      <button type="button" class="film-snd" hidden>開聲音</button>
+  <section id="film-wang" data-section="film_wang" data-label="王律翔證言影片" class="film" aria-label="王律翔怎麼看照顧身體">
+    <div class="film-stage" aria-hidden="true">
+      <!-- 有素材後：把下面 film-ph 換成靜音循環的背景影片或動圖，例如
+      <video src="/one/assets/media/hoop-wang.mp4" poster="/one/assets/media/hoop-wang.jpg" muted autoplay playsinline loop preload="metadata"></video>
+      或 <img src="/one/assets/media/hoop-wang.webp" alt="">（直式、5–10 秒可無縫循環、5MB 內） -->
+      <div class="film-ph"><b>背景影片待提供</b>王律翔的動態畫面，靜音循環<small>直式・5–10 秒・可無縫循環</small></div>
+      <i class="film-shade"></i>
     </div>
     <div class="film-copy">
-      <div class="film-gap"><div class="film-tag"><span class="en">PRO PLAYER</span><b>王律翔</b><span>職業籃球員・新竹御嵿攻城獅</span></div></div>
-      <figure class="film-q">
-        <q>「世界頂尖的選手，<br>哪一個不重視身體？」</q>
-        <q class="q2">他們都在想盡辦法恢復，<br><em>沒道理我不需要。</em></q>
-        <figcaption>— 王律翔</figcaption>
-      </figure>
+      <div class="film-gap"></div>
+      <div class="film-tag"><span class="en">PRO PLAYER</span><b>王律翔</b><span>職業籃球員・新竹御嵿攻城獅</span></div>
+      <figure class="fq"><q>「世界頂尖的選手，<br>哪一個不重視身體？」</q></figure>
+      <figure class="fq"><q>他們都在想盡辦法恢復，<br><em>沒道理我不需要。</em></q><figcaption>— 王律翔</figcaption></figure>
       <div class="film-tail"></div>
     </div>
   </section>
@@ -445,7 +432,7 @@ body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opa
   var io = 'IntersectionObserver' in window;
   if (!reduce && io) {
     document.documentElement.classList.add('rv-on');
-    $$('.sec .sh, .scn li, .steps > div, .ba, .vs, .price, .from, .chips').forEach(function (el) {
+    $$('.sec .sh, .scn li, .steps > div, .vs, .price, .from, .chips').forEach(function (el) {
       el.classList.add('rv');
       var sib = el.parentNode.children, k = [].indexOf.call(sib, el);
       if (/^(LI|DIV)$/.test(el.tagName) && (el.parentNode.classList.contains('scn') || el.parentNode.classList.contains('steps'))) el.style.transitionDelay = (k * 90) + 'ms';
@@ -462,13 +449,10 @@ body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opa
   } else $$('.flow').forEach(function (f) { f.classList.add('play'); });
 
   var bar = document.querySelector('.prog i');
-  var film = document.getElementById('film');
-  var stage = film && film.querySelector('.film-stage');
-  var shade = film && film.querySelector('.film-shade');
-  var q1 = film && film.querySelector('.film-q q');
-  var q2 = film && film.querySelector('.film-q .q2');
-  var vid = film && film.querySelector('video');
-  var snd = film && film.querySelector('.film-snd');
+  var films = $$('.film').map(function (f) {
+    var qs = f.querySelectorAll('.fq');
+    return { el: f, stage: f.querySelector('.film-stage'), shade: f.querySelector('.film-shade'), q1: qs[0], q2: qs[qs.length - 1], vid: f.querySelector('video') };
+  });
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var mid = function (el, vh) { var r = el.getBoundingClientRect(); return (r.top + r.height / 2) / vh; };
   var ticking = false;
@@ -477,31 +461,30 @@ body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opa
     ticking = false;
     var vh = innerHeight, de = document.documentElement;
     if (bar) bar.style.transform = 'scaleX(' + clamp(scrollY / (de.scrollHeight - vh)) + ')';
-    if (!film || reduce) return;
-    var r = film.getBoundingClientRect(), c1 = mid(q1, vh), c2 = mid(q2, vh);
-    shade.style.opacity = clamp((1.05 - c1) / 0.45);          // 文字進來，影片壓暗
-    stage.style.opacity = clamp((c2 + 0.05) / 0.17);                     // 第二句往上滑走，影片淡出
-    var on = r.top < vh * 0.3 && c2 > 0.05;
-    document.body.classList.toggle('in-film', on);
+    if (reduce) return;
+    var any = false;
+    films.forEach(function (f) {
+      var r = f.el.getBoundingClientRect(), c1 = mid(f.q1, vh), c2 = mid(f.q2, vh);
+      f.shade.style.opacity = clamp((1.05 - c1) / 0.45);          // 文字進來，影片壓暗
+      f.stage.style.opacity = clamp((c2 + 0.05) / 0.17);           // 最後一句滑走，影片淡出
+      if (r.top < vh * 0.3 && c2 > 0.05) any = true;
+    });
+    document.body.classList.toggle('in-film', any);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   paint();
 
-  if (vid) {
-    if (snd) {
-      snd.hidden = false;
-      snd.addEventListener('click', function () {
-        vid.muted = !vid.muted; snd.textContent = vid.muted ? '開聲音' : '關聲音';
-        if (!vid.muted) vid.play();
-        if (window.track) track('film_sound', { state: vid.muted ? 'off' : 'on' });
-      });
-    }
-    if (io && !reduce) new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause();
-    }, { threshold: 0.25 }).observe(stage);
-  }
+  // 背景影片：靜音循環，看得到才播
+  films.forEach(function (f) {
+    if (!f.vid) return;
+    f.vid.muted = true;
+    if (reduce) { f.vid.removeAttribute('autoplay'); f.vid.pause(); return; }
+    if (io) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = f.vid.play(); if (p && p.catch) p.catch(function () {}); } else f.vid.pause();
+    }, { threshold: 0.1 }).observe(f.stage);
+  });
 })();
 </script>
 <script src="/one/assets/app.js?v=305c1391" defer></script>
