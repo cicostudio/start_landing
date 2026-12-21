@@ -97,20 +97,8 @@
     "base": "view-yuanli"
    },
    {
-    "k": "yuanli-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-yuanli"
-   },
-   {
     "k": "yuanli-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-yuanli"
-   },
-   {
-    "k": "yuanli-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -121,8 +109,8 @@
     "base": "view-yuanli"
    },
    {
-    "k": "yuanli-teacher",
-    "label": "本課講師",
+    "k": "yuanli-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -135,6 +123,12 @@
    {
     "k": "yuanli-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -180,20 +174,8 @@
     "base": "view-anmo"
    },
    {
-    "k": "anmo-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-anmo"
-   },
-   {
     "k": "anmo-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-anmo"
-   },
-   {
-    "k": "anmo-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-anmo"
    },
@@ -204,8 +186,8 @@
     "base": "view-anmo"
    },
    {
-    "k": "anmo-teacher",
-    "label": "本課講師",
+    "k": "anmo-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-anmo"
    },
@@ -218,6 +200,12 @@
    {
     "k": "anmo-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-anmo"
    },
@@ -263,20 +251,8 @@
     "base": "view-shunshi"
    },
    {
-    "k": "shunshi-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-shunshi"
-   },
-   {
     "k": "shunshi-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-shunshi"
-   },
-   {
-    "k": "shunshi-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -287,8 +263,8 @@
     "base": "view-shunshi"
    },
    {
-    "k": "shunshi-teacher",
-    "label": "本課講師",
+    "k": "shunshi-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -301,6 +277,12 @@
    {
     "k": "shunshi-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -346,20 +328,8 @@
     "base": "view-xunlian"
    },
    {
-    "k": "xunlian-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-xunlian"
-   },
-   {
     "k": "xunlian-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-xunlian"
-   },
-   {
-    "k": "xunlian-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -370,8 +340,8 @@
     "base": "view-xunlian"
    },
    {
-    "k": "xunlian-teacher",
-    "label": "本課講師",
+    "k": "xunlian-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -384,6 +354,12 @@
    {
     "k": "xunlian-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -429,20 +405,8 @@
     "base": "view-shoufa"
    },
    {
-    "k": "shoufa-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-shoufa"
-   },
-   {
     "k": "shoufa-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-shoufa"
-   },
-   {
-    "k": "shoufa-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -453,8 +417,8 @@
     "base": "view-shoufa"
    },
    {
-    "k": "shoufa-teacher",
-    "label": "本課講師",
+    "k": "shoufa-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -467,6 +431,12 @@
    {
     "k": "shoufa-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -557,6 +527,102 @@
    }
   ]
  },
+ "hoop-zh": {
+  "path": "/hoop/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "腦袋裡的那一步，身體跟得上嗎？"
+   },
+   {
+    "k": "signs",
+    "label": "你可能也遇過"
+   },
+   {
+    "k": "line",
+    "label": "點與線"
+   },
+   {
+    "k": "film_lin",
+    "label": "林洺威前後對照影片"
+   },
+   {
+    "k": "how",
+    "label": "先調後練"
+   },
+   {
+    "k": "film_wang",
+    "label": "王律翔證言影片"
+   },
+   {
+    "k": "pro",
+    "label": "職業球員怎麼照顧身體"
+   },
+   {
+    "k": "price",
+    "label": "首次體驗"
+   },
+   {
+    "k": "stores",
+    "label": "門市"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "球場一直都在，讓身體隨時跟上。"
+   }
+  ]
+ },
+ "lewy-zh": {
+  "path": "/lewy/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏"
+   },
+   {
+    "k": "who",
+    "label": "人物出場"
+   },
+   {
+    "k": "stuck",
+    "label": "困境"
+   },
+   {
+    "k": "try",
+    "label": "放手一搏"
+   },
+   {
+    "k": "diff",
+    "label": "差異"
+   },
+   {
+    "k": "change",
+    "label": "看見改變"
+   },
+   {
+    "k": "belief",
+    "label": "樹立信念"
+   },
+   {
+    "k": "confidence",
+    "label": "重獲自信"
+   },
+   {
+    "k": "invite",
+    "label": "預約資訊"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
+   }
+  ]
+ },
  "one-on-one-zh": {
   "path": "/one/",
   "sections": [
@@ -623,12 +689,12 @@
    {
     "k": "hero",
     "label": "首屏",
-    "title": "衝過終點線之後，下一場賽事就開始了。"
+    "title": "下一場起跑前，先把卡住的結構理順。"
    },
    {
     "k": "compare",
     "label": "方法對照",
-    "title": "痠痛會退，代償會留下。"
+    "title": "不是方法沒用，只是那遠遠不夠用。"
    },
    {
     "k": "what",
@@ -646,7 +712,7 @@
    },
    {
     "k": "check",
-    "label": "賽後狀況"
+    "label": "跑姿訊號清單"
    },
    {
     "k": "stages",
@@ -655,7 +721,7 @@
    {
     "k": "price",
     "label": "價格",
-    "title": "這兩個小時，獻給剛跑完的身體。"
+    "title": "兩個小時，把卡住的地方找出來。"
    },
    {
     "k": "offer",
