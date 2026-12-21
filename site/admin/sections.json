@@ -586,24 +586,28 @@
     "label": "首屏"
    },
    {
-    "k": "insight",
-    "label": "觀念"
+    "k": "stuck",
+    "label": "痛了四五年"
    },
    {
-    "k": "turn",
-    "label": "領悟"
+    "k": "insight",
+    "label": "第一次來凝聚"
    },
    {
     "k": "method",
-    "label": "凝聚怎麼做"
+    "label": "這五年"
    },
    {
     "k": "change",
-    "label": "改變"
+    "label": "第二季之後"
+   },
+   {
+    "k": "lesson",
+    "label": "從 NCAA 到現在"
    },
    {
     "k": "invite",
-    "label": "邀請"
+    "label": "給你"
    }
   ]
  },

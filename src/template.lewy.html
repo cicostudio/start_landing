@@ -58,7 +58,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper
 .turn q{display:block;quotes:none;margin-top:36px;font-size:clamp(23px,6.2vw,32px);font-weight:300;line-height:1.75;letter-spacing:.05em}
 .turn q em{font-style:normal;font-weight:500;color:var(--gold)}
 .turn .by{color:var(--gold)}.turn .by b{color:#EDE9E1}
-.turn .p{margin-top:56px;padding-top:28px;border-top:1px solid rgba(217,194,154,.25);color:#B9B2A5;font-size:15px}
+.turn .lead1{margin-top:36px;color:#B9B2A5;font-size:15px}
+.turn q{margin-top:20px}
 /* 04 方法 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:48px}
 .steps figure{margin:0}
@@ -125,16 +126,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper
       <h1 class="h">每次都會好，<br>為什麼又<em>痛回來</em>？</h1>
       <figure class="pt slot"><span>王律翔人像</span><small>待補：直式 4:5，安靜的球場或訓練中</small></figure>
       <blockquote class="pull">
-        <q>我的膝蓋痛了四五年。<br>很多很多都做過，效果都很短暫。</q>
+        <q>從 NCAA 打到職業，<br>我的膝蓋痛了四五年。</q>
         <div class="by">WANG LU-HSIANG<b>王律翔，職業籃球員</b></div>
       </blockquote>
       <div class="cue" aria-hidden="true"><i></i>SCROLL</div>
     </div>
   </section>
 
-  <section data-section="insight" data-label="觀念" class="col scr">
-    <div class="mk rv"><b>02</b><i></i>THE INSIGHT</div>
-    <h2 class="h rv">痛的地方，<br>常常不是問題<em>開始</em>的地方。</h2>
+  <section data-section="stuck" data-label="痛了四五年" class="col scr">
+    <div class="mk rv"><b>02</b><i></i>痛了四五年</div>
+    <h2 class="h rv">我以為，<br>是我做得<em>還不夠</em>。</h2>
+    <p class="p rv">多休息、多放鬆，再多練一點。膝蓋好了，我就回到球場；過一陣子，它又痛回來。那幾年，我一直在同一個地方打轉。</p>
+  </section>
+
+  <section data-section="insight" data-label="第一次來凝聚" class="col scr">
+    <div class="mk rv"><b>03</b><i></i>第一次來凝聚</div>
+    <h2 class="h rv">原來痛的地方，<br>不是問題<em>開始</em>的地方。</h2>
     <svg class="chain" viewBox="0 0 340 330" role="img" aria-label="力量從腳踝往上傳到膝蓋與髖">
       <defs><linearGradient id="rbv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3E5B78"/><stop offset=".35" stop-color="#6E8B57"/><stop offset=".65" stop-color="#D2A645"/><stop offset="1" stop-color="#A8432F"/></linearGradient></defs>
       <line class="rail" x1="90" y1="30" x2="90" y2="300"/>
@@ -148,45 +155,43 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper
       <text class="en" x="120" y="284">ANKLE</text><text class="lb" x="120" y="304">踝｜力量從這裡上來</text>
       <text class="sm" x="120" y="322">落地、急停、切入</text>
     </svg>
-    <p class="p rv">落地、急停、切入，力量從腳踝一路往上傳，膝蓋只是承受的那一端。動作的方式沒變，鬆開的地方，過幾週又會被拉回原樣。</p>
+
+    <p class="p rv">教練沒有先碰我的膝蓋，而是看我怎麼落地、急停、切入。我才知道，力量從腳踝往上傳，膝蓋只是承受的那一端。不是之前做的沒效，是我動的方式，一直把它拉回原樣。</p>
   </section>
 
-  <section data-section="turn" data-label="領悟" class="turn">
-    <div class="col">
-      <div class="mk rv"><b>03</b><i></i>THE TURN</div>
-      <blockquote style="margin:0" class="rv">
-        <q>「後來我發現，<br>不是之前做的沒效，<br>是我本身的<em>動作模式</em>。」</q>
-        <div class="by">WANG LU-HSIANG<b>王律翔</b></div>
-      </blockquote>
-      <p class="p rv">旅美七年、打進 NCAA 一級的身體，也會被同一個動作困住。</p>
-    </div>
-  </section>
-
-  <section data-section="method" data-label="凝聚怎麼做" class="col scr">
-    <div class="mk rv"><b>04</b><i></i>THE METHOD</div>
-    <h2 class="h rv">先看懂你怎麼動，<br>再決定<em>調哪裡</em>。</h2>
+  <section data-section="method" data-label="這五年" class="col scr">
+    <div class="mk rv"><b>04</b><i></i>這五年</div>
+    <h2 class="h rv">五年來，<br>每次都從<em>看懂</em>開始。</h2>
     <div class="steps">
-      <figure class="rv"><img src="assets/img/flow-1.jpg" alt="錄下動作" loading="lazy"><figcaption><small>01</small>看動作</figcaption></figure>
-      <figure class="rv"><img src="assets/img/flow-2.jpg" alt="徒手調整" loading="lazy"><figcaption><small>02</small>徒手調整</figcaption></figure>
+      <figure class="rv"><img src="assets/img/flow-1.jpg" alt="錄下動作" loading="lazy"><figcaption><small>01</small>先錄下來</figcaption></figure>
+      <figure class="rv"><img src="assets/img/flow-2.jpg" alt="徒手調整" loading="lazy"><figcaption><small>02</small>再調開</figcaption></figure>
       <figure class="rv"><img src="assets/img/flow-3.jpg" alt="整合訓練" loading="lazy"><figcaption><small>03</small>帶回場上</figcaption></figure>
     </div>
-    <blockquote class="pull rv">
-      <q>他會一直跟我們討論：<br>這個動作在場上，對你有沒有幫助？</q>
-      <div class="by">WANG LU-HSIANG<b>王律翔</b></div>
-    </blockquote>
+    <p class="p rv">每次來，先錄下我的動作，一起看哪裡又偏回去。教練用手把卡住的地方調開，再陪我練到新的發力變成習慣。每一個訓練，他都會問我：這個動作在場上，對你有沒有幫助？</p>
   </section>
 
-  <section data-section="change" data-label="改變" class="col scr">
-    <div class="mk rv"><b>05</b><i></i>THE CHANGE</div>
-    <q class="big rv">「我本身不是協調性特別好的球員。<br><em>這些是以前真的不會有的。</em>」</q>
-    <div class="by rv">WANG LU-HSIANG<b>王律翔</b></div>
-    <p class="p rv nb">第二季，他多了很多切入，三分命中率也從 <span>30.0%</span> 到 <span>36.9%</span>。</p>
+  <section data-section="change" data-label="第二季之後" class="col scr">
+    <div class="mk rv"><b>05</b><i></i>第二季之後</div>
+    <q class="big rv">「我本身不是<br>協調性特別好的球員，<br><em>第二季，我多了很多<br>以前不會有的切入。</em>」</q>
+    <p class="p rv nb">三分命中率也從 <span>30.0%</span> 到 <span>36.9%</span>。<br>膝蓋，不再是我上場前最擔心的事。</p>
     <div class="src">數據：PLG 2021–22、2022–23 例行賽</div>
   </section>
 
-  <section id="invite" data-section="invite" data-label="邀請" class="col scr inv">
-    <div class="mk rv"><b>06</b><i></i>INVITATION</div>
-    <h2 class="h rv">聆聽你自己的身體。</h2>
+  <section data-section="lesson" data-label="從 NCAA 到現在" class="turn">
+    <div class="col">
+      <div class="mk rv"><b>06</b><i></i>從 NCAA 到現在</div>
+      <p class="p rv lead1">這些年，我學到最多的一件事：</p>
+      <blockquote style="margin:0" class="rv">
+        <q>「世界頂尖的選手，<br>每一個都在想盡辦法恢復。<br>我沒道理，<br><em>不重視自己的身體</em>。」</q>
+        <div class="by">WANG LU-HSIANG<b>王律翔</b></div>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="invite" data-section="invite" data-label="給你" class="col scr inv">
+    <div class="mk rv"><b>07</b><i></i>給你</div>
+    <h2 class="h rv">凝聚讓我真正聽懂<br>自己的身體，<br>也讓我<em>一路走到現在</em>。</h2>
+    <p class="p rv">如果你也曾被傷病困住很久，<br>我推薦你，來試一次。</p>
     <div class="by rv">WANG LU-HSIANG<b>王律翔</b></div>
     <div class="card rv">
       <div class="mk">YOUR FIRST 120 MINUTES</div>
