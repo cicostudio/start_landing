@@ -34,7 +34,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper) url(/one/assets/img/paper-bg.jpg) center/cover no-repeat;pointer-events:none}
 button{font:inherit;cursor:pointer}
-.page{max-width:560px;margin:0 auto;color:var(--ink);overflow:hidden}
+.page{max-width:560px;margin:0 auto;color:var(--ink);overflow-x:clip}
+@supports not (overflow:clip){.page{overflow-x:hidden}}
 .top{display:flex;justify-content:center;padding:18px 16px 0}
 .en{font-family:var(--fe);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--bzd)}
 .sec{padding:84px 16px 0;text-align:center}
@@ -73,9 +74,6 @@ button{font:inherit;cursor:pointer}
 .scn svg{width:30px;height:30px;fill:none;stroke:var(--bz);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .scn b{display:block;margin-top:10px;font-size:16px;font-weight:900;line-height:1.4}
 .scn span{display:block;margin-top:2px;font-size:13px;color:var(--mute);line-height:1.5}
-.coach{margin-top:18px;text-align:left}
-.coach q{display:block;margin-top:10px;font-size:18px;font-weight:700;line-height:1.65;quotes:none}
-.coach .by{margin-top:14px;font-size:13px;color:#C9C5BC}.coach .by b{color:var(--gold)}
 /* 第 3 屏：點與線流程 */
 .tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:#E6E1D7}
 .tabs button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:15px;font-weight:700;white-space:nowrap}
@@ -111,12 +109,7 @@ button{font:inherit;cursor:pointer}
 .av.slot{display:flex;align-items:center;justify-content:center;border:0;padding:0;font-size:20px;line-height:1;background:#D8CDB8}
 .who > span:last-child b{display:block;font-size:16px}.who > span:last-child span{display:block;font-size:13px;color:var(--bzd);margin-top:1px}
 /* 第 5 屏：職業球員 */
-.pro .ph{aspect-ratio:4/5;border-radius:6px 6px 0 0;box-shadow:none}
-.pro .blk{border-radius:0 0 6px 6px;text-align:left}
-.pro .blk::before{display:none}
-.pro .blk q{display:block;margin-top:10px;font-size:19px;font-weight:900;line-height:1.65;quotes:none}
-.pro .blk .by{margin-top:14px;font-size:13px;color:#C9C5BC}.pro .blk .by b{color:#F5F4F1;font-size:15px;margin-right:6px}
-.vs{margin-top:22px;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
+.vs{margin-top:0;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
 .vs-h,.vs-r{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:6px;padding:14px 16px}
 .vs-h{background:#EDE6D8;font-size:12px;font-weight:700;color:var(--bzd);letter-spacing:.06em}
 .vs-r + .vs-r{border-top:1px solid #ECE7DE}
@@ -124,6 +117,59 @@ button{font:inherit;cursor:pointer}
 .vs-r b{font-size:15px;line-height:1.5}
 .vs-r i{color:var(--bz);font-style:normal;text-align:center}
 .vs-f{padding:12px 16px 14px;border-top:1px dashed #E2D5BE;font-size:12.5px;color:var(--mute);line-height:1.6}
+/* 第 4 屏：林洺威前後對照 */
+.ba{border-radius:18px;overflow:hidden;border:1px solid #E4E0D7;text-align:left;box-shadow:0 12px 30px -16px rgba(44,43,40,.35)}
+.ba q{display:block;quotes:none}
+.ba-t{display:inline-block;font-family:var(--fe);font-weight:600;font-size:10.5px;letter-spacing:.3em}
+.ba-b{padding:20px 20px 30px;background:var(--card)}
+.ba-b .ba-t{color:var(--mute)}
+.ba-b q{margin-top:8px;font-size:15.5px;font-weight:700;line-height:1.7;color:var(--ink2)}
+.ba-b figcaption{margin-top:8px;font-size:12.5px;color:var(--mute)}
+.ba-a{position:relative;padding:26px 20px 22px;background:var(--ink);color:#F5F4F1}
+.ba-a::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--rb)}
+.ba-a::after{content:"↓";position:absolute;left:20px;top:-17px;width:30px;height:30px;border-radius:15px;background:var(--ink);border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold);box-sizing:border-box}
+.ba-a .ba-t{margin-left:42px;color:var(--mus)}
+.ba-a q{margin-top:12px;font-size:19px;font-weight:900;line-height:1.65}
+.ba-a .who > span:last-child span{color:var(--gold)}
+.ba-a .av{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--gold)}
+/* 第 5 屏：王律翔全屏影片（滑動時影片固定，文字滑過，再淡出接力） */
+.film{position:relative;margin:84px 0 -32vh;margin-bottom:-32svh}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1F1E1B;will-change:opacity}
+.film-stage video,.film-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1.5px dashed #6F6656;background:repeating-linear-gradient(135deg,#2A2925 0 12px,#25241F 12px 24px);color:var(--gold);font-size:13px;line-height:1.6;text-align:center}
+.film-ph b{font-size:16px;color:#F5F4F1}.film-ph small{color:#9A9384}
+.film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,.25),rgba(24,23,21,.75));opacity:0}
+.film-copy{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;color:#F5F4F1;text-align:left}
+.film-gap{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 22px 34px;box-sizing:border-box}
+.film-tag{display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.film-tag .en{color:var(--mus);font-size:11px}
+.film-tag b{font-size:22px;font-weight:900;margin-top:4px}
+.film-tag span:last-child{font-size:13px;color:#DCD6CA}
+.film-q{margin:0;padding:22vh 24px 0;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.film-q q{display:block;quotes:none;font-size:27px;font-weight:900;line-height:1.55;letter-spacing:.03em}
+.film-q .q2{margin-top:34vh;font-size:24px}
+.film-q .q2 em{font-style:normal;color:var(--gold)}
+.film-q figcaption{margin-top:14px;font-size:14px;color:#DCD6CA}
+.film-tail{height:100vh;height:100svh}
+.film-snd{position:absolute;z-index:3;right:14px;top:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(245,244,241,.5);background:rgba(31,30,27,.55);color:#F5F4F1;font-size:13px;font-weight:700}
+.film ~ section{position:relative;z-index:1}
+body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opacity:0}
+@media (prefers-reduced-motion:reduce){
+ .film{margin-bottom:0}.film-stage{position:relative;height:70vh}
+ .film-copy{margin-top:0;background:var(--ink);padding-bottom:34px}.film-gap{height:auto;padding-top:24px}
+ .film-q{padding-top:10px}.film-q .q2{margin-top:16px}.film-tail{display:none}
+}
+/* 滑動引導：進度條、逐步浮現 */
+.prog{position:fixed;left:0;right:0;top:0;z-index:30;max-width:560px;margin:0 auto;height:3px;pointer-events:none;transition:opacity .3s}
+.prog i{display:block;height:100%;background:var(--rb);transform-origin:0 50%;transform:scaleX(0)}
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv-on .rv.in{opacity:1;transform:none}
+.rv-on .flow .fn{opacity:0;transform:translateX(-8px)}
+.rv-on .flow.play .fn{animation:fnIn .45s ease forwards}
+.rv-on .flow.play .fn:nth-child(2){animation-delay:.5s}.rv-on .flow.play .fn:nth-child(3){animation-delay:1s}
+.rv-on .flow.play .fn + .fn::before{transform-origin:50% 0;animation:lnIn .4s ease both;animation-delay:inherit}
+@keyframes fnIn{to{opacity:1;transform:none}}
+@keyframes lnIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 /* 第 6 屏：方案 */
 .price{border-radius:18px;background:var(--card);border:1px solid #E4E0D7;box-shadow:0 10px 30px rgba(126,97,57,.10);text-align:left;overflow:hidden}
 .price-top{padding:24px 20px 20px;text-align:center}
@@ -162,6 +208,7 @@ button{font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"><i></i></div>
 <div class="page">
   <div class="top"><img src="/one/assets/img/logo-dark.png?v=5279336c" alt="凝聚運動顧問 CiCO STUDIO" width="141" height="26" style="display: block; height: 26px; width: auto"></div>
 
@@ -186,11 +233,6 @@ button{font:inherit;cursor:pointer}
       <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4v13l-6 7h13l3-4"/><path d="M19 12l4 4M23 12l-4 4" stroke="#A8432F"/></svg><b>變向</b><span>扭傷好了很久，還是不敢用力踩</span></li>
       <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h6v-6h6v-6h6V9h6"/><path d="M24 4v6"/></svg><b>隔天</b><span>打完球隔天，下樓梯要扶欄杆</span></li>
     </ul>
-    <div class="blk coach">
-      <div class="en">EVEN THE PROS</div>
-      <q>「洺威剛來的時候，跑起來其實蠻卡的，腳踝、膝蓋常常不舒服。」</q>
-      <div class="by"><b>宗霖｜Cico</b>・凝聚創辦人，林洺威的訓練師</div>
-    </div>
     <a href="#line" class="hook">這四件事，可能是同一條線<span aria-hidden="true">↓</span></a>
   </section>
 
@@ -231,23 +273,45 @@ button{font:inherit;cursor:pointer}
       <div role="listitem"><img src="/one/assets/img/flow-2.jpg?v=5206227f" alt="" loading="lazy"><p><i>02</i><b>徒手調整</b>撐開緊的、排好亂的</p></div>
       <div role="listitem"><img src="/one/assets/img/flow-3.jpg?v=12012077" alt="" loading="lazy"><p><i>03</i><b>整合訓練</b>讓身體記住新的發力</p></div>
     </div>
-    <figure class="qt" style="margin: 22px 0 0">
-      <q>第一次調完覺得好酷，那種放鬆完全不一樣。現在不管有沒有練球，身體都是順的。</q>
-      <figcaption class="who"><span class="av slot" aria-hidden="true">洺</span><span><b>林洺威</b><span>職業籃球員・桃園璞園領航猿</span></span></figcaption>
+    <figure class="ba" style="margin: 26px 0 0">
+      <div class="ba-b">
+        <span class="ba-t">BEFORE</span>
+        <q>洺威剛來的時候，跑起來其實蠻卡的，腳踝、膝蓋常常不舒服。</q>
+        <figcaption>宗霖｜Cico・林洺威的訓練師</figcaption>
+      </div>
+      <div class="ba-a">
+        <span class="ba-t">AFTER</span>
+        <q>第一次調完覺得好酷，那種放鬆完全不一樣。現在不管有沒有練球，身體都是順的。</q>
+        <div class="who"><span class="av slot" aria-hidden="true">洺</span><span><b>林洺威</b><span>職業籃球員・桃園璞園領航猿</span></span></div>
+      </div>
     </figure>
-    <a href="#pro" class="hook">職業球員，為什麼願意花時間在這上面？<span aria-hidden="true">↓</span></a>
+    <a href="#film" class="hook">職業球員，為什麼願意花時間在這上面？<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="film" data-section="film" data-label="王律翔證言影片" class="film" aria-label="王律翔怎麼看照顧身體">
+    <div class="film-stage">
+      <!-- 有影片後：把下面 film-ph 換成
+      <video src="/one/assets/media/hoop-wang.mp4" poster="/one/assets/media/hoop-wang.jpg" muted playsinline loop preload="metadata"></video>
+      （直式 9:16 或 4:5、10–20 秒、壓到 5MB 內） -->
+      <div class="film-ph" aria-hidden="true"><b>影片待提供</b>王律翔親口說這句話的片段<small>直式・10–20 秒・靜音也看得懂</small></div>
+      <i class="film-shade" aria-hidden="true"></i>
+      <button type="button" class="film-snd" hidden>開聲音</button>
+    </div>
+    <div class="film-copy">
+      <div class="film-gap"><div class="film-tag"><span class="en">PRO PLAYER</span><b>王律翔</b><span>職業籃球員・新竹御嵿攻城獅</span></div></div>
+      <figure class="film-q">
+        <q>「世界頂尖的選手，<br>哪一個不重視身體？」</q>
+        <q class="q2">他們都在想盡辦法恢復，<br><em>沒道理我不需要。</em></q>
+        <figcaption>— 王律翔</figcaption>
+      </figure>
+      <div class="film-tail"></div>
+    </div>
   </section>
 
   <section id="pro" data-section="pro" data-label="職業球員怎麼照顧身體" class="sec pro">
     <div class="en">PRO HABIT</div>
     <h2 class="sh">球能打多久，<br><em>看你怎麼照顧身體。</em></h2>
     <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="ph slot" style="border-radius: 6px 6px 0 0">照片待提供：王律翔<small>建議直式 4:5，在凝聚或球場</small></div>
-    <figure class="blk" style="margin: 0">
-      <div class="en">PRO PLAYER</div>
-      <q>「世界頂尖的選手，哪一個不重視身體？他們都在想盡辦法恢復，沒道理我不需要。」</q>
-      <figcaption class="by"><b>王律翔</b>職業籃球員・新竹御嵿攻城獅</figcaption>
-    </figure>
     <div class="vs">
       <div class="vs-h"><span>多數球友</span><i></i><span>職業球員多做的</span></div>
       <div class="vs-r"><span>打完冰敷、拉一拉</span><i aria-hidden="true">→</i><b>定期檢查身體有沒有偏掉</b></div>
@@ -362,6 +426,8 @@ button{font:inherit;cursor:pointer}
       document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
     });
     if (focus) t.focus();
+    var f = document.getElementById(t.getAttribute('aria-controls'));
+    f.classList.remove('play'); void f.offsetWidth; f.classList.add('play');
   }
   tabs.forEach(function (b, i) {
     b.addEventListener('click', function () { pick(b); if (window.track) track('line_tab', { tab: b.textContent }); });
@@ -370,6 +436,72 @@ button{font:inherit;cursor:pointer}
       if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
+})();
+
+// 滑動引導：逐步浮現、點與線依序出現、進度條、王律翔影片屏
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  var io = 'IntersectionObserver' in window;
+  if (!reduce && io) {
+    document.documentElement.classList.add('rv-on');
+    $$('.sec .sh, .scn li, .steps > div, .ba, .vs, .price, .from, .chips').forEach(function (el) {
+      el.classList.add('rv');
+      var sib = el.parentNode.children, k = [].indexOf.call(sib, el);
+      if (/^(LI|DIV)$/.test(el.tagName) && (el.parentNode.classList.contains('scn') || el.parentNode.classList.contains('steps'))) el.style.transitionDelay = (k * 90) + 'ms';
+    });
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) {
+          e.target.classList.add(e.target.classList.contains('flow') ? 'play' : 'in');
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    $$('.rv, .flow').forEach(function (el) { ro.observe(el); });
+  } else $$('.flow').forEach(function (f) { f.classList.add('play'); });
+
+  var bar = document.querySelector('.prog i');
+  var film = document.getElementById('film');
+  var stage = film && film.querySelector('.film-stage');
+  var shade = film && film.querySelector('.film-shade');
+  var q1 = film && film.querySelector('.film-q q');
+  var q2 = film && film.querySelector('.film-q .q2');
+  var vid = film && film.querySelector('video');
+  var snd = film && film.querySelector('.film-snd');
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var mid = function (el, vh) { var r = el.getBoundingClientRect(); return (r.top + r.height / 2) / vh; };
+  var ticking = false;
+
+  function paint() {
+    ticking = false;
+    var vh = innerHeight, de = document.documentElement;
+    if (bar) bar.style.transform = 'scaleX(' + clamp(scrollY / (de.scrollHeight - vh)) + ')';
+    if (!film || reduce) return;
+    var r = film.getBoundingClientRect(), c1 = mid(q1, vh), c2 = mid(q2, vh);
+    shade.style.opacity = clamp((1.05 - c1) / 0.45);          // 文字進來，影片壓暗
+    stage.style.opacity = clamp((c2 + 0.05) / 0.17);                     // 第二句往上滑走，影片淡出
+    var on = r.top < vh * 0.3 && c2 > 0.05;
+    document.body.classList.toggle('in-film', on);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint();
+
+  if (vid) {
+    if (snd) {
+      snd.hidden = false;
+      snd.addEventListener('click', function () {
+        vid.muted = !vid.muted; snd.textContent = vid.muted ? '開聲音' : '關聲音';
+        if (!vid.muted) vid.play();
+        if (window.track) track('film_sound', { state: vid.muted ? 'off' : 'on' });
+      });
+    }
+    if (io && !reduce) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause();
+    }, { threshold: 0.25 }).observe(stage);
+  }
 })();
 </script>
 <script src="/one/assets/app.js?v=305c1391" defer></script>
