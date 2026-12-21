@@ -578,6 +578,53 @@
    }
   ]
  },
+ "lewy-zh": {
+  "path": "/lewy/",
+  "sections": [
+   {
+    "k": "hero",
+    "label": "首屏",
+    "title": "每次都會好，為什麼又痛回來？"
+   },
+   {
+    "k": "loop",
+    "label": "痛的循環"
+   },
+   {
+    "k": "root",
+    "label": "從根本找問題"
+   },
+   {
+    "k": "together",
+    "label": "一起討論"
+   },
+   {
+    "k": "film_lewy",
+    "label": "第二季影片"
+   },
+   {
+    "k": "season",
+    "label": "第二季數字"
+   },
+   {
+    "k": "price",
+    "label": "首次體驗"
+   },
+   {
+    "k": "stores",
+    "label": "門市"
+   },
+   {
+    "k": "faq",
+    "label": "常見問題"
+   },
+   {
+    "k": "closing",
+    "label": "結尾",
+    "title": "身體的感受，你自己最清楚。"
+   }
+  ]
+ },
  "one-on-one-zh": {
   "path": "/one/",
   "sections": [

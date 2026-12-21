@@ -1,0 +1,430 @@
+<!--@head-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* 律翔版：紙感 × 大地彩虹（ningju-paper-rainbow-style），版型沿用 /hoop/ */
+:root{--paper:#EFEEEA;--card:#FBFAF7;--ink:#2C2B28;--ink2:#4A4740;--mute:#8A857B;--bz:#9C7A4B;--bzd:#6F5332;--gold:#D9C29A;--mus:#D2A645;--red:#A8432F;--grn:#3F7C73;--fe:"Montserrat","Noto Sans TC",sans-serif;
+ --rb:linear-gradient(90deg,#A8432F 0 14.28%,#C77B3B 0 28.57%,#D2A645 0 42.85%,#6E8B57 0 57.14%,#3F7C73 0 71.42%,#3E5B78 0 85.71%,#6C5486 0)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper) url(/one/assets/img/paper-bg.jpg) center/cover no-repeat;pointer-events:none}
+button{font:inherit;cursor:pointer}
+.page{max-width:560px;margin:0 auto;color:var(--ink);overflow-x:clip}
+@supports not (overflow:clip){.page{overflow-x:hidden}}
+.top{display:flex;justify-content:center;padding:18px 16px 0}
+.en{font-family:var(--fe);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--bzd)}
+.sec{padding:84px 16px 0;text-align:center}
+.sh{margin:10px 0 0;font-size:28px;font-weight:900;line-height:1.38;letter-spacing:.04em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.sh em,.hero h1 em{font-style:normal;color:var(--bz)}
+.d7{display:flex;justify-content:center;gap:5px;margin:20px 0 26px}
+.d7 i{width:9px;height:9px;border-radius:50%}
+.d7 i:nth-child(1){background:#A8432F}.d7 i:nth-child(2){background:#C77B3B}.d7 i:nth-child(3){background:#D2A645}.d7 i:nth-child(4){background:#6E8B57}.d7 i:nth-child(5){background:#3F7C73}.d7 i:nth-child(6){background:#3E5B78}.d7 i:nth-child(7){background:#6C5486}
+.lead{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink2)}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;margin-top:22px;border-radius:30px;background:var(--ink);color:#F5F4F1;letter-spacing:.06em}
+.btn span{font-size:17px;font-weight:700}.btn small{font-size:12px;color:#C9C5BC;letter-spacing:.02em}
+.hook{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-size:14px;font-weight:700;color:var(--bzd);letter-spacing:.04em}
+.hook span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.hook span{animation:none}}
+/* 照片：有圖用 img，沒圖用待補框 */
+.ph{position:relative;border-radius:18px;overflow:hidden;background:#E6E1D7;box-shadow:0 14px 30px -18px rgba(44,43,40,.5)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #BFAF92;background:repeating-linear-gradient(135deg,#EAE4D8 0 10px,#E4DDCF 10px 20px);color:var(--bzd);font-size:13px;font-weight:700;line-height:1.5;text-align:center;padding:12px;box-sizing:border-box}
+.slot small{font-weight:400;color:var(--mute)}
+/* 炭黑區塊（頂端七色條） */
+.blk{position:relative;padding:26px 20px 22px;border-radius:6px;background:var(--ink);color:#F5F4F1;overflow:hidden}
+.blk::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--rb)}
+.blk .en{color:var(--mus);font-size:11px}
+/* 首屏 */
+.hero{padding:26px 18px 0;text-align:center}
+.hero h1{margin:14px 0 0;font-size:34px;font-weight:900;line-height:1.32;letter-spacing:.05em;text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.hero .ph{margin:22px 0 0;aspect-ratio:4/3}
+.trust{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:13.5px;color:var(--ink2)}
+.trust i{display:flex;font-style:normal}
+.trust i b{width:26px;height:26px;border-radius:13px;margin-left:-6px;background:#D8CDB8;border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--bzd)}
+.trust i b:first-child{margin-left:0}
+/* 第 2 屏：場景卡 */
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.scn li{list-style:none;padding:16px 14px;border-radius:16px;background:var(--card);border:1px solid #E4E0D7;box-shadow:0 8px 22px rgba(126,97,57,.07)}
+.scn svg{width:30px;height:30px;fill:none;stroke:var(--bz);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scn b{display:block;margin-top:10px;font-size:16px;font-weight:900;line-height:1.4}
+.scn span{display:block;margin-top:2px;font-size:13px;color:var(--mute);line-height:1.5}
+/* 第 3 屏：點與線流程 */
+.tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:#E6E1D7}
+.tabs button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:15px;font-weight:700;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#F5F4F1}
+.flow{position:relative;margin-top:18px;padding:22px 18px;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;text-align:left}
+.flow[hidden]{display:none}
+.fn{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px}
+.fn + .fn{margin-top:34px}
+.fn + .fn::before{content:"";position:absolute;left:31px;top:-34px;width:3px;height:34px;background:repeating-linear-gradient(180deg,var(--c1) 0 5px,transparent 5px 9px)}
+.fn:nth-child(2){--c1:#C77B3B}.fn:nth-child(3){--c1:#6E8B57}
+.fn .dot{flex:0 0 36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.fn .dot svg{width:20px;height:20px;fill:none;stroke:#F5F4F1;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fn small{display:block;font-family:var(--fe);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--mute)}
+.fn b{display:block;font-size:18px;font-weight:900;margin-top:1px}
+.fn.pain .dot{background:var(--red)}
+.fn.mid .dot{background:var(--bz)}
+.fn.src{background:#E7F0EC;border:1.5px solid #9CC2B5}.fn.src .dot{background:var(--grn)}.fn.src b{color:#1F4A3B;font-size:20px}
+.note{margin:14px 0 0;font-size:12.5px;line-height:1.7;color:var(--mute)}
+.note a{color:var(--mute);text-decoration:underline}
+/* 第 4 屏：先調後練 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps div{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid #E4E0D7;text-align:left}
+.steps img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.steps p{margin:0;padding:10px 10px 12px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.steps p b{display:block;font-size:15px;color:var(--ink)}
+.steps p i{font-style:normal;font-family:var(--fe);font-weight:800;color:var(--bz);font-size:11px;letter-spacing:.1em}
+.qt{position:relative;margin-top:22px;padding:30px 20px 22px;border-radius:18px;background:var(--card);border:1px solid rgba(156,122,75,.35);text-align:left}
+.qt::before{content:"\201C";position:absolute;left:16px;top:-8px;font-size:64px;font-weight:900;line-height:1;color:var(--bz)}
+.qt q{display:block;font-size:19px;font-weight:900;line-height:1.65;quotes:none}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.av{flex:0 0 56px;height:56px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--bz)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.slot{display:flex;align-items:center;justify-content:center;border:0;padding:0;font-size:20px;line-height:1;background:#D8CDB8}
+.who > span:last-child b{display:block;font-size:16px}.who > span:last-child span{display:block;font-size:13px;color:var(--bzd);margin-top:1px}
+/* 第 5 屏：職業球員 */
+.vs{margin-top:0;border-radius:18px;background:var(--card);border:1px solid #E4E0D7;overflow:hidden;text-align:left}
+.vs-h,.vs-r{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:6px;padding:14px 16px}
+.vs-h{background:#EDE6D8;font-size:12px;font-weight:700;color:var(--bzd);letter-spacing:.06em}
+.vs-r + .vs-r{border-top:1px solid #ECE7DE}
+.vs-r span{font-size:14px;color:var(--mute);line-height:1.5}
+.vs-r b{font-size:15px;line-height:1.5}
+.vs-r i{color:var(--bz);font-style:normal;text-align:center}
+.vs-f{padding:12px 16px 14px;border-top:1px dashed #E2D5BE;font-size:12.5px;color:var(--mute);line-height:1.6}
+/* 全屏影片滑動屏（林洺威、王律翔）：背景影片靜音循環，字滑過後淡出，下一屏接力 */
+.film{position:relative;margin:84px 0 -32vh;margin-bottom:-32svh}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1F1E1B;will-change:opacity}
+.film-stage video,.film-stage img,.film-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1.5px dashed #6F6656;background:repeating-linear-gradient(135deg,#2A2925 0 12px,#25241F 12px 24px);color:var(--gold);font-size:13px;line-height:1.6;text-align:center}
+.film-ph b{font-size:16px;color:#F5F4F1}.film-ph small{color:#9A9384}
+.film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,.25),rgba(24,23,21,.75));opacity:0}
+.film-copy{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 24px;color:#F5F4F1;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.film-gap{height:58vh;height:58svh}
+.film-tag{display:flex;flex-direction:column;gap:2px;margin-bottom:22px}
+.film-tag .en{color:var(--mus);font-size:11px}
+.film-tag b{font-size:20px;font-weight:900;margin-top:4px}
+.film-tag span:last-child{font-size:13px;color:#DCD6CA}
+.fq{margin:0}
+.fq q{display:block;quotes:none;font-size:26px;font-weight:900;line-height:1.55;letter-spacing:.03em}
+.fq + .fq{margin-top:12vh}
+.fq q em{font-style:normal;color:var(--gold)}
+.fq figcaption{margin-top:12px;font-size:14px;color:#DCD6CA}
+.fq .lb{display:block;margin-bottom:8px;font-family:var(--fe);font-weight:600;font-size:11px;letter-spacing:.3em;color:#B9B2A4}
+.fq.after .lb{color:var(--mus)}
+.fq.before q{font-size:21px;font-weight:700;color:#E4DFD5}
+.film-tail{height:100vh;height:100svh}
+.film ~ section,.film ~ .film{position:relative;z-index:1}
+body.in-film .sticky,body.in-film .prog{transform:translateY(110%)!important;opacity:0}
+@media (prefers-reduced-motion:reduce){
+ .film{margin-bottom:0}.film-stage{position:relative;height:60vh}
+ .film-copy{margin-top:0;background:var(--ink);padding-top:24px;padding-bottom:34px}.film-gap,.film-tail{display:none}
+ .fq + .fq{margin-top:20px}
+}
+/* 滑動引導：進度條、逐步浮現 */
+.prog{position:fixed;left:0;right:0;top:0;z-index:30;max-width:560px;margin:0 auto;height:3px;pointer-events:none;transition:opacity .3s}
+.prog i{display:block;height:100%;background:var(--rb);transform-origin:0 50%;transform:scaleX(0)}
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv-on .rv.in{opacity:1;transform:none}
+.rv-on .flow .fn{opacity:0;transform:translateX(-8px)}
+.rv-on .flow.play .fn{animation:fnIn .45s ease forwards}
+.rv-on .flow.play .fn:nth-child(2){animation-delay:.5s}.rv-on .flow.play .fn:nth-child(3){animation-delay:1s}
+.rv-on .flow.play .fn + .fn::before{transform-origin:50% 0;animation:lnIn .4s ease both;animation-delay:inherit}
+@keyframes fnIn{to{opacity:1;transform:none}}
+@keyframes lnIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* 第 6 屏：方案 */
+.price{border-radius:18px;background:var(--card);border:1px solid #E4E0D7;box-shadow:0 10px 30px rgba(126,97,57,.10);text-align:left;overflow:hidden}
+.price-top{padding:24px 20px 20px;text-align:center}
+.price-top .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#ECE4D3;font-size:13px;color:var(--bzd);font-weight:700}
+.price-top .num{margin-top:12px;font-family:var(--fe);font-size:48px;font-weight:800;letter-spacing:0;white-space:nowrap}
+.price-top .num small{font-size:20px;margin-right:2px}
+.price-top s{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.price ul{list-style:none;margin:0;padding:20px;border-top:1.5px dashed #D9D1C1;display:flex;flex-direction:column;gap:14px}
+.price li{display:flex;gap:12px;align-items:center}
+.price li i{flex:0 0 36px;height:36px;border-radius:18px;background:#ECE4D3;display:flex;align-items:center;justify-content:center}
+.price li svg{width:18px;height:18px;fill:none;stroke:var(--bzd);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.price li b{display:block;font-size:15.5px}.price li span{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.fine{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-size:13px;color:var(--ink2)}
+/* 第 7 屏：門市 */
+.from{margin-top:0;text-align:center}
+.from .qt{text-align:center}
+.from .qt::before{left:50%;transform:translateX(-50%)}
+.from .who{justify-content:center;text-align:left}
+.route{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--fe);font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--bzd)}
+.route i{width:44px;height:2px;background:var(--rb)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.chips span{padding:6px 12px;border-radius:999px;background:#ECE4D3;color:var(--bzd);font-size:14px;font-weight:700}
+.page details.store a{background:var(--ink)!important}
+.page details.store summary b{color:var(--grn)!important}
+.sec[data-section="stores"] > div[style*="FBFAF8"]{text-align:left}
+/* 常見問題 */
+.sec[data-section="faq"] > div{text-align:left}
+/* 結尾 */
+.closing{padding:96px 18px 110px;text-align:center}
+.closing .sh{font-size:30px}
+.closing .foot{margin-top:56px;font-size:12px;color:var(--mute)}
+.closing .foot a{color:var(--mute);text-decoration:underline}
+.sticky{max-width:560px;margin:0 auto}
+.sticky a[data-cta]{background:var(--ink)!important}
+@media (min-width:561px){.page{box-shadow:0 0 0 1px rgba(156,122,75,.18)}}
+/* 律翔版：痛的循環 */
+.loop{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;padding:8px 4px;text-align:left}
+.loop::before{content:"";position:absolute;inset:38px 25%;border:2px dashed #C9B48E;border-radius:50%;pointer-events:none}
+.lp{position:relative;z-index:1;padding:14px 12px;border-radius:14px;background:var(--card);border:1px solid #E4E0D7;box-shadow:0 8px 22px rgba(126,97,57,.08)}
+.lp small{display:block;font-family:var(--fe);font-weight:800;font-size:11px;letter-spacing:.1em;color:var(--bz)}
+.lp b{display:block;margin-top:4px;font-size:15px;line-height:1.45}
+.lp.hot{background:#F6E7E2;border-color:#E3B9AC}.lp.hot small{color:var(--red)}
+.lp.ok{background:#E7F0EC;border-color:#9CC2B5}.lp.ok small{color:var(--grn)}
+.loop .ar{position:absolute;z-index:2;width:26px;height:26px;border-radius:13px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px}
+.loop .a1{left:50%;top:24%;transform:translate(-50%,-50%)}
+.loop .a2{right:24%;top:50%;transform:translate(50%,-50%)}
+.loop .a3{left:50%;top:76%;transform:translate(-50%,-50%)}
+.loop .a4{left:24%;top:50%;transform:translate(-50%,-50%)}
+.loop-c{margin:14px 0 0;font-size:13px;color:var(--mute)}
+/* 律翔原話卡 */
+.say{position:relative;margin:22px 0 0;padding:28px 20px 20px;border-radius:18px;background:var(--card);border:1px solid rgba(156,122,75,.35);text-align:left}
+.say::before{content:"\201C";position:absolute;left:16px;top:-8px;font-size:64px;font-weight:900;line-height:1;color:var(--bz)}
+.say q{display:block;quotes:none;font-size:18px;font-weight:900;line-height:1.7}
+.say q + q{margin-top:12px}
+.say figcaption{margin-top:12px;font-size:13px;color:var(--bzd)}
+.say.dk{background:var(--ink);border:0;color:#F5F4F1}.say.dk::before{color:var(--gold)}.say.dk figcaption{color:var(--gold)}
+.say.dk::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:18px 18px 0 0;background:var(--rb)}
+/* 第二季數字 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{padding:16px 14px 14px;border-radius:16px;background:var(--card);border:1px solid #E4E0D7;text-align:left}
+.st small{display:block;font-size:12.5px;color:var(--mute)}
+.st .n{display:flex;align-items:baseline;gap:6px;margin-top:6px;font-family:var(--fe);white-space:nowrap}
+.st .n s{font-size:15px;font-weight:600;color:#B3AC9F;text-decoration:none}
+.st .n i{font-style:normal;color:var(--bz);font-size:13px}
+.st .n b{font-size:28px;font-weight:800;color:var(--ink)}
+.st .n u{text-decoration:none;font-size:13px;font-weight:600;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"><i></i></div>
+<div class="page">
+  <div class="top"><img src="assets/img/logo-dark.png" alt="凝聚運動顧問 CiCO STUDIO" width="141" height="26" style="display: block; height: 26px; width: auto"></div>
+
+  <section data-section="hero" aria-label="開場" class="hero">
+    <div class="en">LEWY'S STORY</div>
+    <h1>每次都會好，<br><em>為什麼又痛回來？</em></h1>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="lead">職業籃球員王律翔，膝蓋痛了四五年。<br>這是他找到答案的過程。</p>
+    <div class="ph slot" style="aspect-ratio: 4 / 3; margin-top: 22px">照片待提供：王律翔<small>球場或在凝聚訓練，橫式 4:3</small></div>
+    <a href="<!--@booking_url-->" data-cta="hero" class="btn"><span>預約首次體驗 NT$<!--@price_first--></span><small><s>原價 NT$<!--@price_regular--></s>・120 分鐘・一對一</small></a>
+    <div class="trust"><i aria-hidden="true"><b>律</b></i>王律翔・職業籃球員・新竹御嵿攻城獅 #8</div>
+    <a href="#loop" class="hook">他先做的，是一直問為什麼<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="loop" data-section="loop" data-label="痛的循環" class="sec">
+    <div class="en">THE LOOP</div>
+    <h2 class="sh">一個月、一個半月，<br><em>又開始痛。</em></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loop" role="list" aria-label="痛的循環">
+      <div class="lp hot" role="listitem"><small>01</small><b>膝蓋痛</b></div>
+      <div class="lp" role="listitem"><small>02</small><b>處理完，<br>當下好了</b></div>
+      <div class="lp hot" role="listitem"><small>04</small><b>又痛回來</b></div>
+      <div class="lp" role="listitem"><small>03</small><b>回到場上，<br>照原本的方式用力</b></div>
+      <span class="ar a1" aria-hidden="true">→</span><span class="ar a2" aria-hidden="true">↓</span><span class="ar a3" aria-hidden="true">←</span><span class="ar a4" aria-hidden="true">↑</span>
+    </div>
+    <p class="loop-c">律翔說，他就這樣痛了四五年。</p>
+    <figure class="say">
+      <q>我是一個很尋求 why 的人，我會一直問為什麼。</q>
+      <q>後來發現，不是之前做的沒有效，是我本身的動作模式。</q>
+      <figcaption>— 王律翔</figcaption>
+    </figure>
+    <a href="#root" class="hook">於是他換了一個方向找<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="root" data-section="root" data-label="從根本找問題" class="sec">
+    <div class="en">BACK TO THE ROOT</div>
+    <h2 class="sh">想從根本上，<br><em>去找問題。</em></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <figure class="say" style="margin-top: 0">
+      <q>在 IG 上看到一些選手在這裡練，我想說就來體驗看看。最主要是沒有損失，試一次。</q>
+      <figcaption>— 王律翔</figcaption>
+    </figure>
+    <div class="steps" role="list" style="margin-top: 22px">
+      <div role="listitem"><img src="assets/img/flow-1.jpg" alt="" loading="lazy"><p><i>01</i><b>先看動作</b>力線往哪偏</p></div>
+      <div role="listitem"><img src="assets/img/flow-2.jpg" alt="" loading="lazy"><p><i>02</i><b>徒手調整</b>結構卡住的先解開</p></div>
+      <div role="listitem"><img src="assets/img/flow-3.jpg" alt="" loading="lazy"><p><i>03</i><b>整合訓練</b>練整體的協調</p></div>
+    </div>
+    <p class="note" style="text-align: left">「他來，我們還是會先看他的動作，看是不是結構先卡住了。」— 宗霖｜Cico，律翔的訓練師</p>
+    <a href="#together" class="hook">讓他留下來的，是另一件事<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="together" data-section="together" data-label="一起討論" class="sec">
+    <div class="en">NOT JUST ORDERS</div>
+    <h2 class="sh">他不會因為是訓練師，<br><em>就做所有的決定。</em></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <figure class="say dk" style="margin-top: 0">
+      <q>他會一直跟我們討論：這個動作在場上，對你有沒有幫助？最近覺得不順的動作，我們拿來模擬看看。</q>
+      <q>會想繼續留在這裡，是因為不只我在進步，他也在進步。</q>
+      <figcaption>— 王律翔</figcaption>
+    </figure>
+    <a href="#film-lewy" class="hook">到了第二季<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="film-lewy" data-section="film_lewy" data-label="第二季影片" class="film" aria-label="律翔的第二季">
+    <div class="film-stage" aria-hidden="true">
+      <!-- 有素材後：把下面 film-ph 換成靜音循環的背景影片或動圖，例如
+      <video src="assets/media/lewy-court.mp4" poster="assets/media/lewy-court.jpg" muted autoplay playsinline loop preload="metadata"></video>
+      （直式、5–10 秒可無縫循環、5MB 內） -->
+      <div class="film-ph"><b>背景影片待提供</b>律翔在球場切入的畫面，靜音循環<small>直式・5–10 秒・可無縫循環</small></div>
+      <i class="film-shade"></i>
+    </div>
+    <div class="film-copy">
+      <div class="film-gap"></div>
+      <div class="film-tag"><span class="en">SEASON 2</span><b>王律翔</b><span>職業籃球員</span></div>
+      <figure class="fq"><q>「我本身不是<br>協調性特別好的球員。」</q></figure>
+      <figure class="fq"><q>第二季多了很多切入，<br><em>這些是以前真的不會有的。</em></q><figcaption>— 王律翔</figcaption></figure>
+      <div class="film-tail"></div>
+    </div>
+  </section>
+
+  <section id="season" data-section="season" data-label="第二季數字" class="sec">
+    <div class="en">BY THE NUMBERS</div>
+    <h2 class="sh">上場更久，<br><em>也投得更準。</em></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stats">
+      <div class="st"><small>出賽</small><div class="n"><s>23</s><i>→</i><b>39</b><u>場</u></div></div>
+      <div class="st"><small>平均上場</small><div class="n"><s>19.7</s><i>→</i><b>25.8</b><u>分鐘</u></div></div>
+      <div class="st"><small>平均得分</small><div class="n"><s>5.8</s><i>→</i><b>8.5</b><u>分</u></div></div>
+      <div class="st"><small>三分命中率</small><div class="n"><s>30.0</s><i>→</i><b>36.9</b><u>%</u></div></div>
+    </div>
+    <p class="note" style="text-align: left">PLG 高雄鋼鐵人 2021–22 與 2022–23 例行賽數據。（<a href="https://en.wikipedia.org/wiki/2022%E2%80%9323_Kaohsiung_17LIVE_Steelers_season" target="_blank" rel="noopener">資料來源</a>）</p>
+    <a href="#price" class="hook">他最想讓你知道的一句話<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="price" data-section="price" data-label="首次體驗" class="sec">
+    <div class="en">NOT SPONSORED</div>
+    <h2 class="sh">這不是業配，<br><em>我每一堂課都有付錢。</em></h2>
+    <p class="note" style="margin: 8px 0 0">— 王律翔</p>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="price">
+      <div class="price-top"><span class="tag">首次體驗價</span><div class="num"><small>NT$</small><!--@price_first--></div><s>原價 NT$<!--@price_regular--></s></div>
+      <ul>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></i><span><b>動作錄影評估</b><span>錄下跑動和起跳，看得到自己的力線</span></span></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 12.5a1.5 1.5 0 012.5-1.5L8 13"/></svg></i><span><b>徒手結構調整</b><span>撐開緊的、排好亂的</span></span></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c2-6 4-9 8-9s6 3 8 9"/><circle cx="12" cy="5" r="2"/></svg></i><span><b>整合訓練</b><span>讓身體記住新的發力方式</span></span></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></i><span><b>你的身體說明書</b><span>告訴你卡在哪、接下來怎麼安排</span></span></li>
+      </ul>
+    </div>
+    <a href="<!--@booking_url-->" data-cta="price" class="btn"><span>預約首次體驗</span><small>線上選擇門市與時段</small></a>
+    <div class="fine"><span>全程一對一</span><span aria-hidden="true">·</span><span>可刷卡</span><span aria-hidden="true">·</span><span>體驗後再付款</span><span aria-hidden="true">·</span><span><!--@reschedule--></span></div>
+    <a href="#stores" class="hook">離你最近的那一間在哪？<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="stores" data-section="stores" data-label="門市" class="sec">
+    <div class="en">TAIPEI ・ BANQIAO</div>
+    <h2 class="sh">搭捷運、開車騎車，<br><em>都很方便。</em></h2>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="chips"><span>台北｜善導寺站 6 號出口</span><span>板橋｜新埔站 3 號出口</span></div>
+    <!--@stores-->
+    <a href="#faq" class="hook">還有疑問？<span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="faq" data-section="faq" data-label="常見問題" class="sec">
+    <div class="en">Q &amp; A</div>
+    <h2 class="sh">上場前，<br><em>先把疑問放下。</em></h2>
+    <!--@faq-->
+  </section>
+
+  <section data-section="closing" class="closing">
+    <div class="en">LISTEN TO YOUR BODY</div>
+    <div class="d7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="sh">身體的感受，<br><em>你自己最清楚。</em></h2>
+    <p class="lead" style="margin-top: 14px">「每個人都要找到最適合自己的方式。」<br>— 王律翔</p>
+    <a href="<!--@booking_url-->" data-cta="closing" class="btn"><span>預約首次體驗</span><small>120 分鐘・NT$<!--@price_first--></small></a>
+    <div class="foot">© 凝聚運動顧問 · <a href="privacy.html">隱私權政策</a></div>
+  </section>
+
+  <div class="sticky" style="display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(239,238,234,0.96); border-top: 1px solid #E4E0D7">
+    <a href="<!--@line_url-->" data-track="line_click" target="_blank" rel="noopener" aria-label="LINE 客服諮詢" style="display: flex; flex: 0 0 56px; height: 56px; border-radius: 28px; border: 1.5px solid #2C2B28; box-sizing: border-box; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">LINE</a>
+    <a href="<!--@booking_url-->" data-cta="sticky" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-radius: 28px; color: #F5F4F1"><span style="font-size: 16px; font-weight: 700">預約首次體驗</span><span style="font-size: 11px; color: #C9C5BC">120 分鐘・NT$<!--@price_first--></span></a>
+  </div>
+</div>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('#line [role="tab"]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    var f = document.getElementById(t.getAttribute('aria-controls'));
+    f.classList.remove('play'); void f.offsetWidth; f.classList.add('play');
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b); if (window.track) track('line_tab', { tab: b.textContent }); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+})();
+
+// 滑動引導：逐步浮現、點與線依序出現、進度條、王律翔影片屏
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  var io = 'IntersectionObserver' in window;
+  if (!reduce && io) {
+    document.documentElement.classList.add('rv-on');
+    $$('.sec .sh, .scn li, .steps > div, .vs, .price, .from, .chips, .lp, .say, .st').forEach(function (el) {
+      el.classList.add('rv');
+      var sib = el.parentNode.children, k = [].indexOf.call(sib, el);
+      if (/^(LI|DIV)$/.test(el.tagName) && (/^(scn|steps|loop|stats)$/.test(el.parentNode.className))) el.style.transitionDelay = (k * 90) + 'ms';
+    });
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) {
+          e.target.classList.add(e.target.classList.contains('flow') ? 'play' : 'in');
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    $$('.rv, .flow').forEach(function (el) { ro.observe(el); });
+  } else $$('.flow').forEach(function (f) { f.classList.add('play'); });
+
+  var bar = document.querySelector('.prog i');
+  var films = $$('.film').map(function (f) {
+    var qs = f.querySelectorAll('.fq');
+    return { el: f, stage: f.querySelector('.film-stage'), shade: f.querySelector('.film-shade'), q1: qs[0], q2: qs[qs.length - 1], vid: f.querySelector('video') };
+  });
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var mid = function (el, vh) { var r = el.getBoundingClientRect(); return (r.top + r.height / 2) / vh; };
+  var ticking = false;
+
+  function paint() {
+    ticking = false;
+    var vh = innerHeight, de = document.documentElement;
+    if (bar) bar.style.transform = 'scaleX(' + clamp(scrollY / (de.scrollHeight - vh)) + ')';
+    if (reduce) return;
+    var any = false;
+    films.forEach(function (f) {
+      var r = f.el.getBoundingClientRect(), c1 = mid(f.q1, vh), c2 = mid(f.q2, vh);
+      f.shade.style.opacity = clamp((1.05 - c1) / 0.45);          // 文字進來，影片壓暗
+      f.stage.style.opacity = clamp((c2 + 0.05) / 0.17);           // 最後一句滑走，影片淡出
+      if (r.top < vh * 0.3 && c2 > 0.05) any = true;
+    });
+    document.body.classList.toggle('in-film', any);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint();
+
+  // 背景影片：靜音循環，看得到才播
+  films.forEach(function (f) {
+    if (!f.vid) return;
+    f.vid.muted = true;
+    if (reduce) { f.vid.removeAttribute('autoplay'); f.vid.pause(); return; }
+    if (io) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = f.vid.play(); if (p && p.catch) p.catch(function () {}); } else f.vid.pause();
+    }, { threshold: 0.1 }).observe(f.stage);
+  });
+})();
+</script>
+<!--@foot-->

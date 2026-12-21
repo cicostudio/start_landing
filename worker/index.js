@@ -30,10 +30,10 @@ import {
 export { dayOf };
 
 // 頁面（page_id → 網址）。新增頁面時在這裡加一行，並在 LINES 指定它屬於哪條產品線。
-const PAGES = { 'one-on-one-zh': '/one/', 'run-zh': '/run/', 'run-direct-zh': '/two/', 'three-zh': '/three/', 'central-zh': '/central/', 'rejoin-zh': '/rejoin/', 'gentle-zh': '/gentle/', 'yuanli-zh': '/yuanli/', 'cert-zh': '/certification/', 'race-zh': '/race/', 'race-check-zh': '/race-check/', 'race-pb-zh': '/race-pb/', 'relax-zh': '/relax/', 'hoop-zh': '/hoop/' };
+const PAGES = { 'one-on-one-zh': '/one/', 'run-zh': '/run/', 'run-direct-zh': '/two/', 'three-zh': '/three/', 'central-zh': '/central/', 'rejoin-zh': '/rejoin/', 'gentle-zh': '/gentle/', 'yuanli-zh': '/yuanli/', 'cert-zh': '/certification/', 'race-zh': '/race/', 'race-check-zh': '/race-check/', 'race-pb-zh': '/race-pb/', 'relax-zh': '/relax/', 'hoop-zh': '/hoop/', 'lewy-zh': '/lewy/' };
 // 產品線：各自的頁面與 Meta 廣告帳號（帳號編號放在 Cloudflare 變數，名稱見 acct）
 export const LINES = {
-  one:   { name: '一對一',              pages: ['one-on-one-zh', 'run-zh', 'run-direct-zh', 'three-zh', 'central-zh', 'rejoin-zh', 'gentle-zh', 'race-zh', 'race-check-zh', 'race-pb-zh', 'relax-zh', 'hoop-zh'], acct: 'META_AD_ACCOUNT_ID' },
+  one:   { name: '一對一',              pages: ['one-on-one-zh', 'run-zh', 'run-direct-zh', 'three-zh', 'central-zh', 'rejoin-zh', 'gentle-zh', 'race-zh', 'race-check-zh', 'race-pb-zh', 'relax-zh', 'hoop-zh', 'lewy-zh'], acct: 'META_AD_ACCOUNT_ID' },
   group: { name: '團班課',              pages: [],                          acct: 'META_AD_ACCOUNT_GROUP' },
   cert:  { name: '認證課／工作坊／講座', pages: ['yuanli-zh', 'cert-zh'],               acct: 'META_AD_ACCOUNT_CERT' },
 };
