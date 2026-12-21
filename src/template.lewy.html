@@ -9,7 +9,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper) url(/one/assets/img/paper-bg.jpg) center/cover no-repeat;pointer-events:none}
 .page{overflow-x:clip;max-width:none;background:transparent;padding-bottom:0}
-.page section[data-section="hero"]{height:auto!important}
+.page section[data-section="hero"]{height:100vh!important;height:100svh!important;min-height:600px}
 @supports not (overflow:clip){.page{overflow-x:hidden}}
 .col{max-width:600px;margin:0 auto;padding:0 26px;box-sizing:border-box}
 .col.scr{padding:140px 26px 0}
@@ -39,6 +39,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper
 .cue{display:flex;flex-direction:column;align-items:center;gap:12px;margin:72px 0 0;font-family:var(--fe);font-size:10px;font-weight:500;letter-spacing:.4em;color:var(--mute)}
 .cue i{width:1px;height:46px;background:linear-gradient(180deg,var(--bz),transparent);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* 01 封面：滿版暗調人像，字壓在下方 */
+.cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#1C1B18;color:#F1EDE5}
+.cv-bg{position:absolute;inset:0}
+.cv-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-bg.slot{display:flex;align-items:flex-start;justify-content:center;padding-top:24vh;box-sizing:border-box;background:radial-gradient(120% 70% at 60% 25%,#4A4438 0%,#2A2823 55%,#1C1B18 100%);color:rgba(241,237,229,.35);font-size:12px;letter-spacing:.06em;text-align:center}
+.cv-bg.slot span{max-width:240px;line-height:1.7}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.55) 0%,rgba(20,19,17,0) 22%,rgba(20,19,17,0) 40%,rgba(20,19,17,.88) 78%);pointer-events:none}
+.cv-top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:center;padding:24px 0 0}
+.cv-top img{height:24px;width:auto;opacity:.92}
+.cv-in{position:relative;z-index:2;width:100%;padding-bottom:40px}
+.cover .mk{color:var(--gold)}
+.cover .h{margin-top:22px;font-size:clamp(32px,9vw,52px);line-height:1.42;color:#F5F2EC;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.cover .h em{color:var(--gold)}
+.cv-sub{margin:20px 0 0;font-size:15px;font-weight:300;line-height:1.8;letter-spacing:.06em;color:#CFC8BA}
+.cv-cue{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:12px 0;color:#F1EDE5;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.24em}
+.cv-cue i{position:relative;width:1px;height:34px;background:rgba(217,194,154,.35);overflow:hidden}
+.cv-cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.cv-cue i::after{animation:none;top:25%}}
+.cover .rv{opacity:1}
+.cv-in > *{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.cv-in > :nth-child(2){animation-delay:.15s}.cv-in > :nth-child(3){animation-delay:.45s}.cv-in > :nth-child(4){animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.cv-in > *{animation:none}}
 /* 02 力量路線 */
 .chain{display:block;width:100%;max-width:340px;margin:48px auto 0;overflow:visible}
 .chain text{font-family:"Noto Sans TC",sans-serif}
@@ -132,17 +156,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper
 <body>
 <div class="page">
 
-  <section data-section="hero" data-label="首屏" class="col">
-    <div class="top"><img src="assets/img/logo-dark.png" alt="凝聚運動顧問"></div>
-    <div class="hero">
+  <section data-section="hero" data-label="首屏" class="cover">
+    <div class="cv-bg slot" aria-hidden="true"><span>待補：律翔直式人像或場上畫面（暗調、留出下方空間放字）</span></div>
+    <div class="cv-top"><img src="assets/img/logo-white.png" alt="凝聚運動顧問"></div>
+    <div class="cv-in col">
       <div class="mk"><b>01</b><i></i>A PLAYER'S NOTE</div>
       <h1 class="h">傷好了，<br>為什麼球還是<br><em>打不回來</em>？</h1>
-      <figure class="pt slot"><span>王律翔人像</span><small>待補：直式 4:5，安靜的球場或訓練中</small></figure>
-      <div class="cue" aria-hidden="true"><i></i>SCROLL</div>
+      <p class="cv-sub">一位職業球員，花了五年才想通這件事。</p>
+      <a class="cv-cue" href="#who">讀他的答案<i aria-hidden="true"></i></a>
     </div>
   </section>
 
-  <section data-section="who" data-label="人物出場" class="col scr">
+  <section id="who" data-section="who" data-label="人物出場" class="col scr">
     <div class="mk rv"><b>02</b><i></i>WHO I AM</div>
     <h2 class="h rv">我是王律翔，<br>一名<em>職業籃球員</em>。</h2>
     <p class="p rv">我從 NCAA 一級打到職業聯賽，<br>膝蓋的傷曾經困擾我長達五年。<br>我試過很多方法——</p>
