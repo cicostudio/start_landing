@@ -23,7 +23,7 @@ import { handleRelax, rxMigrate, rxOps } from './relax.js';
 import {
   addDays, dayOf, resolveRange, rebuildDayFromDb, statsFromRollupRows, dataNote,
   TODAY_CACHE_MS, HISTORY_CACHE_MS, BACKFILL_GAP_MS,
-  YDAY_GRACE_MS, CHANNELS, yesterdayNeedsRebuild, nextIdleDelay,
+  YDAY_GRACE_MS, CHANNELS, pageOfLp, yesterdayNeedsRebuild, nextIdleDelay,
   SQL_HAS_SESSION, SQL_HAS_CONV,
 } from './rollup.js';
 
@@ -207,7 +207,7 @@ export class Analytics extends DurableObject {
         const vid = String(e.vid || a.vid || '').slice(0, 64);
         const id = n === 'liff_open' ? 'o:' + (vid || sid || now) + ':' + day : 'b:' + String(e.key || vid + now).slice(0, 80);
         this.sql.exec(`INSERT OR IGNORE INTO conv(id,ts,day,kind,vid,page,cta,src,med,camp) VALUES(?,?,?,?,?,?,?,?,?,?)`,
-          id, now, day, n === 'liff_open' ? 'liff' : 'booked', vid, String(a.lp || page || '').slice(0, 40), String(a.cta || '').slice(0, 40),
+          id, now, day, n === 'liff_open' ? 'liff' : 'booked', vid, pageOfLp(a.lp || page), String(a.cta || '').slice(0, 40),
           String(a.utm_source || (a.fbclid ? 'facebook' : '') || (a.gclid ? 'google' : '')).slice(0, 80),
           String(a.utm_medium || (a.fbclid || a.gclid ? 'paid' : '')).slice(0, 80), String(a.utm_campaign || '').slice(0, 120));
         continue;
