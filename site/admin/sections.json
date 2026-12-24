@@ -97,20 +97,8 @@
     "base": "view-yuanli"
    },
    {
-    "k": "yuanli-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-yuanli"
-   },
-   {
     "k": "yuanli-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-yuanli"
-   },
-   {
-    "k": "yuanli-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -121,8 +109,8 @@
     "base": "view-yuanli"
    },
    {
-    "k": "yuanli-teacher",
-    "label": "本課講師",
+    "k": "yuanli-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -135,6 +123,12 @@
    {
     "k": "yuanli-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-yuanli"
+   },
+   {
+    "k": "yuanli-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-yuanli"
    },
@@ -180,20 +174,8 @@
     "base": "view-anmo"
    },
    {
-    "k": "anmo-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-anmo"
-   },
-   {
     "k": "anmo-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-anmo"
-   },
-   {
-    "k": "anmo-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-anmo"
    },
@@ -204,8 +186,8 @@
     "base": "view-anmo"
    },
    {
-    "k": "anmo-teacher",
-    "label": "本課講師",
+    "k": "anmo-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-anmo"
    },
@@ -218,6 +200,12 @@
    {
     "k": "anmo-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-anmo"
+   },
+   {
+    "k": "anmo-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-anmo"
    },
@@ -263,20 +251,8 @@
     "base": "view-shunshi"
    },
    {
-    "k": "shunshi-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-shunshi"
-   },
-   {
     "k": "shunshi-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-shunshi"
-   },
-   {
-    "k": "shunshi-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -287,8 +263,8 @@
     "base": "view-shunshi"
    },
    {
-    "k": "shunshi-teacher",
-    "label": "本課講師",
+    "k": "shunshi-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -301,6 +277,12 @@
    {
     "k": "shunshi-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-shunshi"
+   },
+   {
+    "k": "shunshi-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-shunshi"
    },
@@ -346,20 +328,8 @@
     "base": "view-xunlian"
    },
    {
-    "k": "xunlian-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-xunlian"
-   },
-   {
     "k": "xunlian-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-xunlian"
-   },
-   {
-    "k": "xunlian-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -370,8 +340,8 @@
     "base": "view-xunlian"
    },
    {
-    "k": "xunlian-teacher",
-    "label": "本課講師",
+    "k": "xunlian-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -384,6 +354,12 @@
    {
     "k": "xunlian-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-xunlian"
+   },
+   {
+    "k": "xunlian-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-xunlian"
    },
@@ -429,20 +405,8 @@
     "base": "view-shoufa"
    },
    {
-    "k": "shoufa-ebstrip",
-    "label": "超早鳥倒數條",
-    "sub": true,
-    "base": "view-shoufa"
-   },
-   {
     "k": "shoufa-who",
     "label": "為誰而開",
-    "sub": true,
-    "base": "view-shoufa"
-   },
-   {
-    "k": "shoufa-take",
-    "label": "帶走三件事",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -453,8 +417,8 @@
     "base": "view-shoufa"
    },
    {
-    "k": "shoufa-teacher",
-    "label": "本課講師",
+    "k": "shoufa-take",
+    "label": "帶走三件事",
     "sub": true,
     "base": "view-shoufa"
    },
@@ -467,6 +431,12 @@
    {
     "k": "shoufa-path",
     "label": "認證進程",
+    "sub": true,
+    "base": "view-shoufa"
+   },
+   {
+    "k": "shoufa-teacher",
+    "label": "本課講師",
     "sub": true,
     "base": "view-shoufa"
    },
