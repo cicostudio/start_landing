@@ -1,6 +1,13 @@
 /* Marketing tags + first-party attribution. Loaded in <head>; exposes window.track(). */
 (function () {
   var S = window.SITE || {};
+  // 本機與預覽網址（*.workers.dev）不送 GA4／Meta／LINE，測試點擊才不會混進廣告數據。
+  // 第一方事件照送，但寫進各自的測試資料庫，不會進正式後台。
+  var TEST = /(^localhost|^[\d.]+|\.local|\.workers\.dev)$/.test(location.hostname);
+  if (TEST) {
+    if (S.ga4) window['ga-disable-' + S.ga4] = true;
+    S = Object.assign({}, S, { ga4: '', pixel: '', lineTag: '' });
+  }
   var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
              set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
