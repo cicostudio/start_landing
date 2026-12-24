@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import {
   CHANNELS, SQL_EVENTS, SQL_SESSIONS, SQL_CONV,
-  addDays, channelOf, dataNote, dayOf, nextIdleDelay, rebuildDayFromDb, resolveRange,
+  addDays, channelOf, dataNote, dayOf, nextIdleDelay, pageOfLp, rebuildDayFromDb, resolveRange,
   statsFromRollupRows, yesterdayNeedsRebuild,
 } from './rollup.js';
 
@@ -318,4 +318,12 @@ test('每日彙總與舊版 stats() 的數字一致，且預設不含今天', ()
   assert.equal(all.sources[0].camp, 'extra-22');
   assert.equal(all.sources.some((x) => x.camp === 'extra-01'), false);
   assert.equal(all.sources.some((x) => x.camp === 'extra-03'), true);
+});
+
+test('預約回報的 lp 換成後台的 page_id', () => {
+  assert.equal(pageOfLp('cert'), 'cert-zh');
+  assert.equal(pageOfLp('yuanli'), 'yuanli-zh');
+  assert.equal(pageOfLp('one-on-one-zh'), 'one-on-one-zh');
+  assert.equal(pageOfLp('constructor'), 'constructor');
+  assert.equal(pageOfLp(undefined), '');
 });
