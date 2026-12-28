@@ -1,0 +1,12 @@
+{
+  "extends": "zh-hoop",
+  "meta": {
+    "path": "/lewy/",
+    "page_id": "lewy-zh",
+    "template": "lewy",
+    "indexable": false,
+    "testimonial_position": "none",
+    "title": "傷好了，為什麼球還是打不回來？｜王律翔｜凝聚運動顧問",
+    "description": "從 NCAA 一級打到職業聯賽，王律翔的膝蓋傷困擾了他五年。他說：要拼職業，沒道理不重視自己的身體。一對一 120 分鐘首次體驗。"
+  }
+}
