@@ -518,8 +518,14 @@ def build(name='zh'):
     return c['meta']['site_url'].rstrip('/') + c['meta']['path'] if c['meta'].get('indexable') else None
 
 
+# 線上版已直接改在 site/ 的頁面：不從 src/ 重新產生，否則會把線上內容蓋回舊版。
+# /race/ 從「台北馬賽後恢復版」（#11）起屬於這一類；zh-race.json 仍是 race-check、race-pb 的母版。
+HAND_EDITED = {'zh-race'}
+
+
 def build_all():
-    names = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'src', 'content')) if f.endswith('.json'))
+    names = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'src', 'content'))
+                   if f.endswith('.json') and f[:-5] not in HAND_EDITED)
     urls = [u for u in (build(n) for n in names) if u]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
