@@ -1,11 +1,11 @@
 # 凝聚｜一對一服務介紹 Landing Page
 
-靜態網站，部署在 Cloudflare Pages。
+靜態網站加一支 Worker，部署在 Cloudflare Workers。**合併到 `main` 就會自動上線**，修改流程見 [docs/workflow.md](docs/workflow.md)。
 
 ## 結構
 
 ```
-site/                  ← Cloudflare Pages 的輸出資料夾（直接部署這個）
+site/                  ← 部署到線上的資料夾
   index.html           ← 由 tools/build.py 產生，不要手改
   privacy.html
   assets/site.css      ← 全站樣式（RWD、固定按鈕列）
@@ -18,13 +18,7 @@ src/
 tools/build.py         ← template + content → site/index.html
 ```
 
-改內容：編輯 `src/content/zh.json` → `python3 tools/build.py` → commit。
-
-## Cloudflare Pages 設定
-
-- Framework preset：None
-- Build command：（留空）
-- Build output directory：`site`（頁面在 `site/one/`，網址 cico.tw/one/）
+改內容：編輯 `src/content/zh.json` → `npm run build` → commit。
 
 ## 追蹤事件（GA4 事件名稱 → Meta / LINE）
 
@@ -63,7 +57,7 @@ LIFF 端可讀取這些參數，於預約完成時回傳 Conversions API。
   每個區塊用 `<section data-section="代號">`，想指定後台顯示的名稱就加 `data-label="名稱"`；
   同一頁的代號不要重複，改版時盡量沿用舊代號，前後期才比得起來。
   - 選用：祕密 `GA_SA_KEY`（服務帳戶 JSON）＋ 變數 `GA4_PROPERTY_ID`（GA4 對照）
-- 本機測試：`.dev.vars` 放 `ADMIN_PASSWORD="..."`，執行 `npx wrangler dev`。
+- 本機測試：`.dev.vars` 放 `ADMIN_PASSWORD="..."`，執行 `npm run dev`。
 
 ## Claude 連接器（MCP，唯讀）
 
