@@ -340,3 +340,10 @@ export function statsFromRollupRows(rows, opts) {
   const prevDocs = docsFromRows(rows, r.pfrom, r.pto, opts.today, false);
   return statsFromDocs(curDocs, prevDocs, opts);
 }
+
+// 認證課兩頁的預約連結帶的是短代碼（lp=cert、lp=yuanli），換成後台用的 page_id 才會算進認證課
+const LP_ALIAS = { cert: 'cert-zh', yuanli: 'yuanli-zh' };
+export function pageOfLp(lp) {
+  const v = String(lp || '').slice(0, 40);
+  return Object.hasOwn(LP_ALIAS, v) ? LP_ALIAS[v] : v;
+}
