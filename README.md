@@ -72,7 +72,7 @@ LINE 推播 → 活動頁（倒數＋剩餘名額）→ 預約系統回呼。操
 ## 2027 五大認證課落地頁（cico.tw/certification/）
 
 - `site/certification/index.html`：單一 HTML（圖片內嵌），含選課分流、五門課、報名方式；用網址 `#yuanli`、`#anmo`、`#shunshi`、`#xunlian`、`#shoufa`、`#signup` 切換。
-- 追蹤：page_id 為 `cert-zh`（歸在「認證課」產品線）；報名連結會帶 `lp=cert`、`utm_*`、`utm_content`（按鈕位置）。
+- 追蹤：page_id 為 `cert-zh`（歸在「認證課」產品線）；報名連結會帶 `utm_*`、`utm_content`、`cta`（按鈕位置）、`vid`；不帶 `lp`，因為預約系統的 `/m/` 網址收到 `lp` 會回 400。
 - 價格、日期、報名連結由產生器寫入，不要手改這個檔；要更新請重新產生後整檔覆蓋。
 
 ## 放鬆工具教學頁（cico.tw/relax/）
